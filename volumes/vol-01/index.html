@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fetal Medicine: A Radiologist's Companion — Volume 1 Motion Comic</title>
+<style>
+  :root {
+    --paper: #FBF9F4;
+    --paper-deep: #F2EDE2;
+    --surface: #FFFFFF;
+    --ink: #1A2228;
+    --ink-soft: #435059;
+    --teal: #0E6B74;
+    --teal-dark: #094D54;
+    --teal-soft: #E5F3F4;
+    --amber-bg: #FDF3D7;
+    --amber-border: #D49B2A;
+    --coral: #C84B31;
+    --coral-bg: #FDF0EC;
+    --border: #D9D2C5;
+    --shadow: 0 4px 18px rgba(26, 34, 40, 0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1B242A;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Centered Mobile-First Shell */
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(0,0,0,0.35);
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px 8px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .icon-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .icon-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .progress-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--paper-deep);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-width: 44px;
+    text-align: right;
+  }
+
+  /* Main Stage */
+  .stage {
+    flex: 1;
+    padding: 12px 12px 84px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .panel.card-anim {
+    animation: panelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes panelEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .panel-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .panel-art-wrap {
+    position: relative;
+    background: #142026;
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+
+  .panel-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .sfx-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--coral);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    transform: rotate(4deg);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .panel-body {
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Cover Typography */
+  .cover-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 2px 0 0;
+  }
+
+  .cover-hook {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--teal);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .start-btn:hover { background: var(--teal-dark); }
+
+  /* Narration Box (Warm Amber-Gold) */
+  .narration-box {
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-border);
+    border-left: 4px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  /* Speech Bubbles */
+  .bubbles-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bubble {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.48;
+    position: relative;
+    max-width: 94%;
+    box-shadow: 2px 2px 0 rgba(26,34,40,0.12);
+  }
+
+  .bubble.left { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .bubble.right { align-self: flex-end; border-bottom-right-radius: 3px; background: var(--teal-soft); }
+
+  .speaker-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--teal);
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .bubble.right .speaker-pill { background: var(--ink); }
+
+  /* Action / Beat Reference Cards */
+  .beat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+
+  .beat-card.alert {
+    background: var(--coral-bg);
+    border-color: #E7BFB4;
+    border-top-color: var(--coral);
+  }
+
+  .beat-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 0 0 8px;
+  }
+
+  .beat-card.alert .beat-title { color: var(--coral); }
+
+  .beat-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .beat-list li::marker { color: var(--teal); font-weight: 700; }
+  .beat-card.alert .beat-list li::marker { color: var(--coral); }
+
+  .series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .series-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+  }
+
+  .series-row.current {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .series-badge {
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .series-row.current .series-badge { background: var(--teal); }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+  }
+
+  /* Sticky Bottom Nav Bar (Card Mode) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(251, 249, 244, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .nav-btn.primary {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Slide-Out Drawer (Chapters & Glossary) */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 33, 0.55);
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    padding: 14px 16px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 17px;
+  }
+
+  .drawer-close {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    padding: 12px 14px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toc-item {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .toc-item.current {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+
+  .glossary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .glossary-term {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--teal-dark);
+    margin-bottom: 3px;
+  }
+
+  .glossary-def {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel.card-anim { animation: none; }
+    .progress-fill { transition: none; }
+  }
+
+  /* Series navigation injected cleanly */
+  .series-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.78rem;
+  }
+  .series-bar a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(14, 107, 116, 0.22);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .series-bar a:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+  .series-bar a.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .series-bar .vol-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .series-bar .vol-tag {
+    color: var(--ink-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .series-bar .vol-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="series-bar"><a href="../../">← All Volumes</a><span class="vol-tag">Volume 1 of 8 · 22 Panels</span><div class="vol-switch"><span style="opacity:.35;font-weight:600;padding:3px 6px;">‹ Prev</span><a href="../vol-02/">Vol 2 ›</a></div></div>
+    <div class="topbar-row">
+      <div class="brand-title" id="topChapter">Fetal Medicine · Vol 1</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnGlossary" type="button" title="Plain-English Decoder">Decoder</button>
+        <button class="icon-btn" id="btnMode" type="button" title="Switch Card / Webtoon Scroll">Scroll</button>
+        <button class="icon-btn" id="btnSound" type="button" title="Toggle Soundtrack & SFX">Sound Off</button>
+        <button class="icon-btn" id="btnMenu" type="button" title="Jump to Chapter">Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 22</div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Panel navigation">
+    <button class="nav-btn" id="btnPrev" type="button">← Back</button>
+    <button class="nav-btn primary" id="btnNext" type="button">Next →</button>
+  </nav>
+</div>
+
+<!-- Chapter Menu Drawer -->
+<div class="drawer-backdrop hidden" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Chapters">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 1 Chapters (22 Panels)</h2>
+      <button class="drawer-close" id="closeMenu" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+  </div>
+</div>
+
+<!-- Quick Decoder Glossary Drawer -->
+<div class="drawer-backdrop hidden" id="glossaryDrawer" role="dialog" aria-modal="true" aria-label="Plain-English Decoder">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Plain-English Quick Decoder</h2>
+      <button class="drawer-close" id="closeGlossary" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="glossaryList"></div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none" src="../../assets/audio/bg-music.mp3"></audio>
+
+<script>
+const IMG_URIS = {"cover": "../../assets/images/vol-01/cover.jpg", "prologue": "../../assets/images/vol-01/prologue.jpg", "ch1_clock": "../../assets/images/vol-01/ch1_clock.jpg", "ch1_ectopic": "../../assets/images/vol-01/ch1_ectopic.jpg", "ch2_nt": "../../assets/images/vol-01/ch2_nt.jpg", "ch2_sweep": "../../assets/images/vol-01/ch2_sweep.jpg", "ch3_brain": "../../assets/images/vol-01/ch3_brain.jpg", "ch3_fossa": "../../assets/images/vol-01/ch3_fossa.jpg", "ch4_face": "../../assets/images/vol-01/ch4_face.jpg", "ch5_heart": "../../assets/images/vol-01/ch5_heart.jpg", "ch5_matrix": "../../assets/images/vol-01/ch5_matrix.jpg", "ch5_thorax": "../../assets/images/vol-01/ch5_thorax.jpg"};
+const PANELS = [{"id": "cover", "chapter": "Volume 1 \u00b7 Cover", "chapterShort": "Cover", "img": "cover", "isCover": true, "title": "Fetal Medicine: A Radiologist's Companion", "subtitle": "Volume 1 of 5 \u00b7 The Rising Sea, First Trimester, Brain, Face & Heart", "hook": "Stop memorizing endless cutoffs in panic \u2014 learn the living physics of fluid, blood flow, and time that makes every fetal scan click.", "narration": "What this story is about: Follow Dr. Meera and resident Dr. Arjun inside an Indian tertiary fetal medicine scan room as they turn 19 dense pages of fellowship radiology (Prologue + Parts I & II) into crystal-clear everyday intuition \u2014 keeping every single threshold, formula, and Indian statutory rule intact.", "seriesMap": [["Vol 1 (Now)", "Prologue + Parts I\u2013II (pp. 1\u201319): Five Questions, Early Pregnancy, 11\u201314w, Brain/Spine, Face/Airway, Heart/Thorax"], ["Vol 2 (Next)", "Part III (pp. 20\u201328): GI/Abdominal Wall, Kidneys/GU, Skeletal Dysplasias & Endemic Infections"], ["Vol 3 (Next)", "Part IV (pp. 29\u201336): Fetal Growth, TRUFFLE Dopplers, Twins & Placenta Accreta"], ["Vol 4 (Next)", "Part V (pp. 37\u201347): Prenatal Genetics, Serial Follow-Up Roadmap, Indian Law & Counselling"], ["Vol 5 (Next)", "Parts VI\u2013VII (pp. 48\u201380): Nomogram Atlas, All 60 Clinical Vignettes & Evidence Library"]]}, {"id": "prologue-1", "chapter": "Prologue \u00b7 The Rising Sea", "chapterShort": "Prologue", "img": "prologue", "sfx": "AHA!", "narration": "Chennai, Delhi, Hyderabad, or a quiet district hospital \u2014 a radiologist watches a 2-cm heart beat 150 times a minute while an anxious family waits outside. Memorizing isolated numbers triggers panic. Mathematician Alexander Grothendieck offered a better way: the 'rising sea.' Instead of smashing a hard walnut with a chisel, you submerge it patiently in rising water until the shell opens by itself.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "In fetal medicine, Arjun, that rising sea is physiology. A bright bowel, a keyhole bladder, or a clubfoot isn't random trivia \u2014 it's the acoustic shadow of embryology, pressure, blood flow, or mechanical squeeze."}, {"speaker": "Dr. Arjun", "side": "right", "text": "So before I open a single centile chart, I ask five grounding questions?"}], "cards": [{"title": "The 5 Unifying Questions That Solve Every Fetal Scan", "items": ["1. What physical force or milestone built this sign? Is bright bowel real inspissated meconium (cystic fibrosis, CMV, ischemia) or just high-frequency harmonics brightening normal lining? Is posterior brain fluid tearing the vermis apart (Dandy-Walker) or simply a normal vermis lifted by an un-popped Blake's pouch? Is clubfoot stiff from an open spine, or a healthy kicker tucked against the wall?", "2. Is the fluid pathway open or blocked \u2014 upstream & downstream? Blocked urine climbs backward into a thick-walled keyhole bladder, twisted ureters, scarred kidneys, and an empty amniotic pool that starves lungs of stretch. A thin-walled giant bladder with normal fluid is muscular dysplasia \u2014 a shunt helps nobody.", "3. How does time transform this? A fetus is a movie, not a static adult CT. Normal midgut bulge vanishes after 11+6w; the brain's midline box (CSP) finishes by 18w; heterozygous achondroplasia hides behind a normal 20w femur until >24w; a borderline 18w aortic arch can tighten into critical coarctation by 24w.", "4. Isolated organ or tip of an iceberg? One bright heart spot (EIF) in a low-risk pregnancy is acoustic noise; next to an unossified nasal bone or duodenal atresia, it tells a chromosomal story. Big bright kidneys + normal bladder + normal fluid? Scan the parents' bellies for 5 minutes \u2014 it may be familial ADPKD!", "5. What does Indian clinical & legal reality demand right now? Strict PCPNDT Act 1994 (zero fetal sex disclosure, even indirectly), MTP Amendment Act 2021 brackets (<=20w, 20\u201324w, >24w State/UT Medical Board), IRIA wording ('unossified nasal bone', never 'absent'; defer 'short cervix'/'low-lying placenta' until >14w), 35% consanguinity & beta/alpha-thalassemia burden, and NABH critical verbal read-back."]}], "note": "Clinical & Statutory Notice: Educational companion using synthetic teaching constructs. Every exam in India is governed by the PCPNDT Act (1994) and MTP Amendment Act (2021)."}, {"id": "ch1-1", "chapter": "Ch 1 \u00b7 Early Pregnancy (0\u201310+6w)", "chapterShort": "Ch 1: Early Clock", "img": "ch1_clock", "narration": "Think of the first ten weeks as a Swiss watch. Parental height, diet, or placental differences barely touch early embryo size \u2014 so transvaginal ultrasound (TVUS) reveals a predictable new landmark roughly every 3.5 days.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Between 7+0 and 10+0 weeks, Crown-Rump Length (CRL) nails the due date within \u00b13 days. Easy bedside rule: Weeks \u2248 6.5 + CRL in cm (formalized by Robinson-Fleming & Hadlock)."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And once that early CRL locks the Estimated Date of Delivery (EDD), we NEVER change it later \u2014 even if the baby looks small at 32 weeks!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Exactly! Shifting a CRL-locked due date in the third trimester erases true fetal growth restriction."}], "cards": [{"title": "The Every-3.5-Day Early Milestone Clock (TVUS)", "items": ["5.0 weeks: Intradecidual gestational sac (MSD ~2 mm); early double decidual sac sign (~10 mm by ~5.5w).", "5.5 weeks: Yolk sac appears (MSD ~6\u20138 mm) \u2014 proves a true intrauterine pregnancy and rules out an ectopic decidual pseudosac.", "6.0 weeks: Embryonic pole + cardiac flicker (MSD ~10 mm, CRL ~3 mm; serum hCG ~13,700\u201318,900 IU/L on 1st IRP).", "7.0 weeks: Distinct amniotic membrane encircling embryo (MSD ~18\u201319 mm, CRL ~9.5\u201310 mm).", "8.0 weeks: MSD ~26 mm, CRL ~16 mm \u2014 the rhombencephalic vesicle (future 4th ventricle) appears. TRAP: Never mistake this normal hindbrain bubble for a posterior fossa cyst!", "Dating Lock Rule: Reassign LMP only if early ultrasound disagrees by >=7 days (or >=5 days under conservative 7\u201310w protocols). IVF embryo-transfer date or early CRL locks EDD permanently."]}]}, {"id": "ch1-2", "chapter": "Ch 1 \u00b7 Miscarriage Safety Cutoffs", "chapterShort": "Ch 1: Viability", "img": "ch1_clock", "sfx": "WAIT!", "narration": "Ending a wanted, slow-starting early pregnancy by mistake is one of the most unforgiving errors in medicine. Because machines and uterine angles vary slightly, international safety rules build in a generous biological cushion before anyone ever calls a miscarriage.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "What if I see a 5.5 mm embryo with no heartbeat yet, or an empty 20 mm sac?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Never rush! Call it 'early intrauterine gestation of uncertain viability' and rescan in 7\u201314 days. Time is the safest diagnostic tool you own."}], "cards": [{"title": "3 Absolute Cutoffs to Diagnose Miscarriage (Zero Guesswork)", "type": "alert", "items": ["1. No embryonic heartbeat at CRL >= 7.0 mm (measured transvaginally).", "2. Empty gestational sac (no embryo) with Mean Sac Diameter (MSD) >= 25.0 mm.", "3. Time-interval failure: No embryo with heartbeat >= 14 days after a scan showing an empty sac (no yolk sac), OR >= 11 days after a sac WITH a yolk sac. If an embryo <7.0 mm had no heartbeat initially, wait 7\u201313 days before declaring demise.", "Uncertain Viability Zone: CRL < 7 mm without heartbeat, or empty MSD 16\u201324 mm -> repeat scan in 7\u201314 days.", "Poor Prognostic Signs (closer watch, NOT immediate intervention): MSD minus CRL < 5 mm, irregular sac margins, subchorionic hematoma > 2/3 of sac circumference, or slow heart rate < 90 bpm at 6\u20137w."]}]}, {"id": "ch1-3", "chapter": "Ch 1 \u00b7 Ectopics & Scar Pregnancies", "chapterShort": "Ch 1: Ectopic/CSP", "img": "ch1_ectopic", "sfx": "STOP D&C!", "narration": "When a pregnancy test is positive but the womb looks empty and no side mass is seen, that's a Pregnancy of Unknown Location (PUL). Think of it as an unopened envelope \u2014 never prescribe methotrexate blindly until 48-hour beta-hCG trends and repeat TVUS reveal whether it's an early healthy pregnancy, a failing PUL, or an ectopic.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "The color Doppler shows a bright 'ring of fire' next to the ovary \u2014 must be a tubal ectopic, right?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Classic trap! Both a normal corpus luteum and a tubal ectopic have a 'ring of fire.' Use gentle probe pressure (the sliding sign): a corpus luteum sits inside the ovary and moves WITH it; a tubal ectopic slides SEPARATELY!"}, {"speaker": "Dr. Meera", "side": "left", "text": "And in India's rising C-section population, ALWAYS check the front lower scar niche for Cesarean Scar Pregnancy (CSP) \u2014 the direct ancestor of fatal Placenta Accreta!"}], "cards": [{"title": "PUL, Sliding Sign & Cesarean Scar Pregnancy (CSP)", "type": "alert", "items": ["Discriminatory Zone Myth: Traditional 1,000\u20132,000 mIU/mL is NOT absolute; healthy intrauterine sacs have appeared above 2,000\u20133,000 mIU/mL.", "Emergency Check: Sweep Pouch of Douglas AND Morison's pouch (liver-kidney recess) for echogenic hemoperitoneum -> clotted pelvic blood = immediate NABH verbal read-back & emergency surgery.", "CSP Diagnostic Triad: (1) Empty upper uterine cavity, (2) Empty endocervical canal (excludes cervical ectopic), (3) Sac/trophoblast embedded anteriorly in the lower-segment C-section niche with thinned Residual Myometrial Thickness (RMT < 2\u20133 mm), hypervascular ring, and negative sliding-organ sign.", "Type I (Endogenic) vs Type II (Exogenic): Type I grows inward toward cavity (RMT > 2\u20133 mm, slightly safer for guided hysteroscopic/suction rescue). Type II bulges outward toward bladder wall (RMT <= 1\u20132 mm) -> extreme risk of catastrophic rupture & bladder invasion!", "ABSOLUTE BAN: Blind D&C or unsupervised outpatient misoprostol is STRICTLY CONTRAINDICATED in CSP! Refer immediately for inpatient care (US-guided intragestational MTX/KCl, laparoscopic/hysteroscopic niche excision & repair, or UAE/balloon tamponade standby)."]}]}, {"id": "ch1-4", "chapter": "Ch 1 \u00b7 RPOC, AVM & Molar Placentas", "chapterShort": "Ch 1: RPOC/Mole", "img": "ch1_ectopic", "narration": "After a miscarriage or termination, thick lining inside the womb isn't always harmless leftover tissue. Picture the difference between a dry sponge (blood clot), a garden hose connected to the wall (vascular retained tissue), and a pressurized burst fire-hydrant buried inside the muscle itself (uterine AVM).", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "If you do a D&C on a high-velocity myometrial AVM, you unleash torrential hemorrhage. Color Doppler plus a serum hCG is mandatory before any curettage!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And what if I see a giant bubbly 'snowstorm' placenta next to a completely normal, healthy-looking live fetus?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Halt! Don't rush to terminate as a molar pregnancy \u2014 check Placental Mesenchymal Dysplasia (PMD) first!"}], "cards": [{"title": "Post-Loss Bleeding & Abnormal Early Placentas", "items": ["Avascular Thick Endometrium (<10\u201315 mm, no vascular stalk): Usually resolves conservatively with misoprostol or observation.", "Vascular RPOC (Gutenberg Type 2\u20133) / EMV: Focal echogenic intracavitary mass with an arterial-venous feeding stalk crossing the muscle-lining junction (or subinvolution / Enhanced Myometrial Vascularity).", "True Uterine AVM: Lies STRICTLY inside the myometrium (empty endometrium, negative hCG) with high-velocity low-resistance aliasing (PSV > 40\u201360 cm/s). NEVER perform blind D&C!", "Complete Hydatidiform Mole (46,XX paternal diploidy): No fetus/amnion, vesicular 'snowstorm' endometrium (2\u201310 mm cysts later), hCG > 100,000 mIU/mL, bilateral multilocular theca-lutein ovarian cysts (15\u201330%).", "Partial Mole (69,XXX/XXY triploidy): Thickened cystic placenta + severely growth-restricted, malformed fetus (3\u20134 syndactyly, CNS/cardiac defects).", "Placental Mesenchymal Dysplasia (PMD) Rescue: Thickened multicystic placenta + structurally NORMAL symmetric live fetus -> halt molar evacuation -> amniocentesis (SNP-CMA + 11p15.5 Beckwith-Wiedemann methylation)!"]}]}, {"id": "ch2-1", "chapter": "Ch 2 \u00b7 11\u201314w NT & Combined Screen", "chapterShort": "Ch 2: NT Screen", "img": "ch2_nt", "narration": "Between 11+0 and 13+6 weeks (CRL 45.0\u201384.0 mm), the drainage pipes (lymphatics) behind the baby's neck haven't finished plugging into the main veins yet. If the tiny heart strains, collagen is altered (Trisomy 21), the aorta narrows, or severe anemia hits, fluid backs up into a clear pocket \u2014 Nuchal Translucency (NT).", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Zoom in so the true midsagittal neutral-head profile fills >=75% of the screen, separate fetal skin cleanly from the amnion, and measure inner-to-inner. Pair with maternal age + PAPP-A + free beta-hCG (10+0\u201313+6w)."}, {"speaker": "Dr. Arjun", "side": "right", "text": "Should I check Ductus Venosus and Tricuspid Regurgitation in every single low-risk patient?"}, {"speaker": "Dr. Meera", "side": "left", "text": "No! Remember Abuhamad & Chaoui's rule: routine DV and TR in low-risk scans inflate false positives from color aliasing. Reserve them for intermediate risk or suspected heart/aneuploidy issues!"}], "cards": [{"title": "Exact 11\u201314w Combined Risk & NT >= 3.5 mm Gate", "items": ["Low Risk (< 1 in 1,000) & NT < 95th centile: Routine 18\u201322w TIFFA anomaly scan.", "Intermediate Risk (1:251 to 1:1,000): Check secondary markers \u2014 Unossified Nasal Bone, Tricuspid Regurgitation (TR > 60 cm/s for >=50% systole), and Ductus Venosus absent/reversed a-wave. If still 1:251\u20131:1,000 -> NIPS (cfDNA) or Anomaly + Quad screen; if >=1:250 -> NIPS or CVS/Amnio.", "NT 95th\u201399th centile (< 3.5 mm): Detailed early anatomy + combined test; if high risk/anomalous -> CVS (<14w); if low risk -> 18\u201320w TIFFA + Fetal Echo.", "ABSOLUTE CUTOFF \u2014 NT >= 3.5 mm (> 99th centile): Do NOT rely on NIPS alone! Direct diagnostic CVS (11\u201313+6w: QF-PCR + SNP-CMA + DNA storage). Even if normal: recall at 16w & 18\u201320w + Fetal Echo + MANDATORY 23\u201325w Repeat Echo! Screen TORCH/Parvovirus B19 if edema persists; evaluate RASopathy (Noonan), skeletal dysplasias, CDH, SMA/FADS if hydrops evolves.", "Honest Counselling Numbers: If euploid NT >= 3.5 mm resolves cleanly with normal 16w & 20w anatomy/echo -> ~95% healthy outcome. Overall euploid NT > 3.5 mm cohorts carry ~10% perinatal death/genetic syndrome risk & 3\u20135% neurodevelopmental delay (pediatric follow-up to age 5)."]}]}, {"id": "ch2-2", "chapter": "Ch 2 \u00b7 Indian Nasal Bone & PGT-A", "chapterShort": "Ch 2: NB & PGT-A", "img": "ch2_nt", "sfx": "WORDING MATTERS!", "narration": "Words in a radiology report carry emotional gravity. In India, writing 'absent nasal bone' causes families to picture a baby born without a nose \u2014 triggering unbearable panic over a tiny bridge bone that simply hasn't calcified yet.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "NEVER write 'absent nasal bone' in patient-facing reports! ALWAYS write 'unossified / non-ossified nasal bone' and explicitly state that the external nasal tip and skin are completely intact!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And what about IVF patients who bring a 'PGT-A euploid blastocyst' certificate? Can they skip the NT scan or invasive testing?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Never! PGT-A samples just a few outer placental cells. It's a wide-angle satellite photo \u2014 it misses tiny DNA deletions, single-gene syndromes, and structural heart defects!"}], "cards": [{"title": "Indian Nasal Bone Rules & PGT-A Blind Spots", "items": ["Nasal Bone Technique: Midsagittal 45\u00b0 beam showing the crisp 'equal-sign' (skin/tip above echogenic bone) at 11\u201313+6w (CRL 45\u201384 mm). Unossified NB + thick NT carries a dramatic T21 likelihood ratio.", "Indian Nomograms (16\u201326w): Use Narayani & Radhakrishnan Indian mid-trimester curves \u2014 Indian fetal nasal bridges run slightly shorter than Western reference cohorts.", "PGT-A Blind Spots: ~1\u20132% mosaicism false-negatives; CANNOT detect submicroscopic CNVs (<5\u201310 Mb, e.g., 22q11.2); misses monogenic syndromes (WES); cannot screen structural defects (~2\u20133% baseline + IVF-enriched CHD + 11p15.5 Beckwith-Wiedemann).", "Mandatory PGT-A Protocol: Every PGT-A pregnancy STILL needs standard 11\u201314w NT + Preeclampsia screen, 18\u201322w TIFFA, Fetal Echo, and direct CVS/Amnio CMA (NOT repeat NIPS!) whenever NT >= 3.5 mm or any malformation appears."]}]}, {"id": "ch2-3", "chapter": "Ch 2 \u00b7 11\u201314w Mini-Anomaly Sweep", "chapterShort": "Ch 2: Mini-Anomaly", "img": "ch2_sweep", "narration": "A sharp 11\u201314 week sweep catches half of all major lethal and severe malformations months before the 20-week scan \u2014 just by reading symmetry, fluid pressure, and simple size thresholds.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Look at the screen, Arjun. Inside the head, two bright choroid wings form a crisp 'butterfly.' Lose the midline divider and you've spotted Alobar Holoprosencephaly immediately."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And in the exact NT profile plane, I see three fluid spaces stacked behind the sphenoid \u2014 brainstem, 4th ventricle (IT), and cisterna magna!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Right! If an open spina bifida leaks spinal fluid out the back, intracranial pressure drops and the brainstem sinks backward \u2014 wiping out IT and flipping the BS/BSOB ratio to >= 1.0!"}], "cards": [{"title": "First-Trimester Mini-Anomaly Checklist (11\u201314w)", "items": ["Acrania\u2013Exencephaly\u2013Anencephaly: Absent skull ossification (>10\u201311w minimum before any irreversible termination!) with bilobed 'Mickey Mouse' brain exposed to amniotic fluid.", "Alobar Holoprosencephaly (HPE): Absent midline falx + absent 'butterfly' choroid plexuses (single fused ventricle + fused thalami) -> strongly linked to Trisomy 13.", "1st-Tri Open Spina Bifida (OSBD) \u2014 4 Linked Markers: (1) Reduced/absent Intracranial Translucency (IT, 4th ventricle), (2) Thickened Brainstem (BS) + compressed BS-to-Occipital Bone (BSOB) giving BS/BSOB >= 1.0 (normal < 0.9), (3) Shortened AOS-to-Occiput on tilted axial midbrain view, (4) Parallel cerebral peduncles. Conversely, elevated Midbrain:Falx ratio hints early at Agenesis of Corpus Callosum (ACC).", "Abdominal Wall: Physiological midgut herniation is bowel-only, <=7\u20138 mm, and NEVER persists past CRL > 45 mm / 12+0w. Call 1st-tri Omphalocele reliably only if GA > 12w (CRL > 45 mm), sac > 7 mm, OR contains solid echogenic liver (check Pentalogy of Cantrell if heart outside; Body Stalk Anomaly if severe kyphoscoliosis + absent free cord stuck to placenta).", "1st-Tri Megacystis (longitudinal bladder >= 7 mm): 7\u201315 mm has high T13/T18/T21 risk yet ~90% resolve if euploid; >= 15 mm almost universally progresses to severe LUTO (strictly PCPNDT gender-neutral phrasing!)."]}]}, {"id": "ch2-4", "chapter": "Ch 2 \u00b7 Preeclampsia & The 4 Bans", "chapterShort": "Ch 2: PE & 4 Bans", "img": "ch2_sweep", "sfx": "ASPIRIN <16W!", "narration": "Every 11\u201314 week scan in India is a golden chance to prevent preterm preeclampsia before high blood pressure ever strikes \u2014 like reinforcing a dam while the river is still calm.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Combine Maternal Mean Arterial Pressure (MAP), Mean Uterine Artery PI (>95th Gomez curve), history (HDP-Gestosis score), and PAPP-A (<0.5 MoM). If risk hits >= 1:150, start low-dose Aspirin 150 mg at bedtime BEFORE 16+0 weeks through 36 weeks!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "What if I see an isolated early diastolic notch in the uterine artery at 12 weeks?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Ignore isolated notching at 11\u201313w \u2014 it's NOT significant alone (unlike persistent high PI/notching at 20\u201324w). And tattoo IRIA's Four Mandatory <14w Bans on your console!"}], "cards": [{"title": "IRIA's Four Mandatory <14w Do-Not-Report Rules", "type": "alert", "items": ["1. NEVER measure or report 'short cervix' before 14+0 completed weeks (the developing uterine isthmus mimics shortening; start TVCL only >= 14w).", "2. NEVER write 'low-lying placenta' before 14+0 weeks (use 'placenta praevia' ONLY if directly covering the internal cervical os).", "3. NEVER issue a 1st-trimester report without archived images (CRL, NT, Nasal Bone).", "4. NEVER omit assigning twin chorionicity & amnionicity (Lambda vs T-sign) < 13+6w \u2014 accuracy is ~100% ONLY in the first trimester!"]}]}, {"id": "ch3-1", "chapter": "Ch 3 \u00b7 Brain Hydrodynamics & 10 Planes", "chapterShort": "Ch 3: 10 Planes", "img": "ch3_brain", "narration": "Picture the developing fetal brain as a sealed, gently pressurized glass dome filled with cerebrospinal fluid (CSF). Positive fluid pressure expands the brain and drives cortical folding. Poke a leak at the bottom (open spina bifida) and the dome loses pressure \u2014 sucking the cerebellum into a 'banana' and denting the forehead into a 'lemon.' Block the exit pipe (aqueduct) and fluid swells behind the closed box.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Belly scans keep getting blocked by skull bone shadows near the back of the brain!"}, {"speaker": "Dr. Meera", "side": "left", "text": "That's why transabdominal axial planes are only a screening sieve. Whenever CSP, a ventricle, posterior fossa, or head size looks questionable, switch to the transvaginal multiplanar neurosonogram (ISUOG / SFM Neurocon 2024 / B.S. Ramamurthy) \u2014 it's the microscope that turns silhouettes into anatomy!"}], "cards": [{"title": "Two Probes, Ten Classic Neurosonography Planes + 1st-Tri Checks", "items": ["3 Axial Planes (Screening): Transventricular (anterior horns, CSP, genu of CC, parieto-occipital sulcus, posterior atrium), Transthalamic (BPD/HC, thalami, hippocampi, 3V, Sylvian fissure), Transcerebellar (hemispheres, vermis, 4V, cisterna magna).", "4 Coronal Planes (TVS front-to-back sweep; or abdominal linear/fundal pressure if breech): Transfrontal (interhemispheric fissure, frontal lobes, orbits), Transcaudate (frontal horns around caudate heads, box-like CSP under CC, lateral fissures), Transthalamic (narrow 3V, hippocampi, optic chiasm, tentorium), Transcerebellar (folia, vermian height/primary fissure, calcarine sulci).", "3 Sagittal Planes: True Midsagittal (THE decisive view uniting rostrum, genu, body & splenium of CC + pericallosal artery C-loop on color Doppler + CSP/vergae + aqueduct + pons + fastigium + primary fissure + CM) & Bilateral Parasagittal (white matter, caudothalamic germinal matrix hemorrhage watch, cortical gyration).", "1st-Tri Neurosonography (11+0\u201313+6w, CRL 45\u201384 mm): Axial Butterfly Sign (lost in alobar HPE + low BPD); Complete Calvarial Ring (>11w; no irreversible call <10+0w); Midsagittal BS/BSOB >= 1.0 + absent IT + AOS-to-occiput < 1.7\u20132.1 mm (OSBD); elevated Midbrain:Falx (early ACC)."]}]}, {"id": "ch3-2", "chapter": "Ch 3 \u00b7 Normative Brain Benchmarks", "chapterShort": "Ch 3: Brain Table", "img": "ch3_brain", "narration": "Every measurement in fetal neurosonography has a strict plane and an exact escalation trigger \u2014 think of these as your cockpit flight instruments from SFM Neurocon 2024 and ISUOG.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Two huge Indian exam & bedside pearls here: NEVER use narrow Hadlock 2 SD bands to call microcephaly \u2014 use Chervenak 1984 SD bands! And for quick bedside cerebellum checks in the 2nd trimester: TCD in mm \u2248 GA in weeks!"}], "cards": [{"title": "Complete SFM Neurocon 2024 & ISUOG Brain Benchmarks", "items": ["Lateral Ventricular Atrium (axial, perpendicular to choroid glomus/POS, inner-to-inner): < 10.0 mm constant (14\u201340w; mean ~6\u20137.6 mm). Mild VM: 10.0\u201312.0 mm | Moderate: 12.1\u201315.0 mm | Severe: > 15.0 mm (SMFM #45).", "Third Ventricle (axial transthalamic): 16w 1.2 (90th 1.3), 24w 1.5 (1.6), 32w 2.0 mm. > 3.5 mm at ANY gestation = Abnormal (suspect aqueductal obstruction).", "Cavum Septi Pellucidi (CSP, consistently visible 18\u201337w): Falco 20w 3.2\u20135.8 (mean 4.5), 28w 4.3\u20138.3 mm (Sichtiu 50th: 3.6\u20136.2 mm). Absent 18\u201337w = lead sign for HPE, ACC, SOD, schizencephaly; length/width ratio < 1.5 or box-like fusion -> TVS midsagittal CC.", "Corpus Callosum (CC, true midsagittal TVS): 18\u201319w 16.9\u00b12.4 mm | 22\u201323w 23.3\u00b13.0 | 26\u201327w 33.7\u00b12.4 | 34\u201335w 40.6\u00b16.4 mm. Absent/short (<5th)/thick/missing splenium -> pericallosal artery, CMA+WES, 26\u201330w MRI.", "Head Circumference (Chervenak 1984 SD bands): 18w 151 (-2SD 122 / -3SD 107) | 22w 198 (169/154) | 26w 242 (213/198) | 34w 312 (283/268) mm. HC <= -2 SD = SFM Mandatory immediate NSG + rescan 3\u20134w; <= -3 SD = suspect true microcephaly.", "Sylvian Fissure (far hemisphere depth INTERGROWTH-21st + angle SFA): 5th/50th: 16w 1.13/2.65 | 20w 3.51/5.85 | 24w 5.82/8.60 | 28w 7.95/11.00 mm. SFA flips positive obtuse (18w) -> negative acute (30w). Shallow <5th or wide un-operculated >20\u201324w = lissencephaly/cortical malformation.", "TCD (outer-to-outer): 16w 1.65 cm (5th 1.46) | 20w 2.04 (1.77) | 24w 2.50 (2.25) | 32w 3.95 (3.44). <5th = hypoplasia/aneuploidy/Joubert/RES.", "Vermis & Pons (midsagittal posterior fontanelle TVS): Cignini height = -4.85 + 0.73\u00d7GA; 21\u201322w AP 10.6, CC 11.1 mm; Pons AP 5th/50th: 19\u201320w 4.2/6.8 | 23\u201324w 7.2/8.2 | 29\u201330w 9.9/11.4 mm; fastigial angle ~41\u201346\u00b0. Flattened pons / dorsal 'Z-kink' = Walker-Warburg / PCH.", "Cisterna Magna (CM): Normal 2.0\u201310.0 mm (20w 4.5, 28w 6.0, 36w 6.7). <2 mm = Chiari II (open NTD!); >10 mm = MCM vs Blake's pouch vs DWM.", "Fourth Ventricle Index (4VI, 45\u00b0 posterior axial LLD/APD): Normal ALWAYS > 1 (mean 1.75\u20132.40). 4VI < Mean-2SD AND < 1 (closed 4V) = severe vermian dysgenesis (Joubert, RES, PCH) -> mandatory Fetal MRI.", "Optic Chiasma (Vinals 2016 coronal suprasellar): 21w 5.6/6.0 | 24w 5.74/6.5 | 28w 7.1/7.85 mm. Hypoplastic (<5th) + absent CSP supports SOD (normal OC does NOT exclude SOD)."]}]}, {"id": "ch3-3a", "chapter": "Ch 3 \u00b7 Ventriculomegaly & Mimics", "chapterShort": "Ch 3: VM & Mimics", "img": "ch3_brain", "narration": "Measuring 10.0\u201312.0 mm at the lateral ventricle isn't a final diagnosis \u2014 it's a starting gun. Roughly 5% stem from congenital infection (CMV/Toxoplasma), 5\u201310% carry chromosomal CNVs or monogenic variants, and 10\u201315% reveal hidden brain-folding or callosal issues only later in pregnancy.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Run the crisp sequence every time: TA+TVS neurosonogram + amniocentesis (>=20\u201321w for optimal CMV PCR + SNP-CMA) + maternal CMV/Toxo serology + 2\u20133 serial NSGs (q2\u20134w) + 26\u201330w Fetal Brain MRI. If truly isolated, euploid, CMV-negative, and stable, isolated mild unilateral VM (10\u201312 mm) has ~90\u201395% normal neurodevelopment (~86\u201399% with clean MRI)!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "What are the three high-stakes mimics I must never miss?"}], "cards": [{"title": "3 Lethal or High-Recurrence Ventriculomegaly Mimics", "type": "alert", "items": ["1. Walker-Warburg Syndrome (POMT1/POMT2/FKRP \u2014 25% AR): Severe hydrocephalus (>15 mm) + consanguinity or prior affected sibling -> check midsagittal brainstem & eyes! Sharply kinked Z-shaped brainstem + smooth cobblestone cortex + vermian hypoplasia + bilateral microphthalmia or funnel retinal detachment ('V-sign') -> STAT Trio WES & pre-formalin DNA banking!", "2. Hydranencephaly vs Extreme Obstructive Hydrocephalus: Both fill the skull with fluid. Hydranencephaly (bilateral carotid occlusion) wipes out ACA/MCA cortex completely while the falx waves freely between unfused thalami + intact brainstem/cerebellum. Extreme aqueductal hydrocephalus keeps a thin continuous cortical ribbon on T2 MRI that can re-expand after postnatal shunting! (Alobar HPE has no falx + fused thalami.) NEVER call hydranencephaly without Fetal MRI!", "3. Porencephaly / Clastic Hemorrhage (COL4A1/COL4A2 & NAIT): Smooth unilateral 3rd-trimester cavity after a normal 20w scan, open to ventricle, bright hemosiderin rim, ZERO positive mass effect (unlike arachnoid cyst) -> T1/SWI MRI + parental platelet typing (NAIT) + CMV + Trio WES for COL4A1/COL4A2 (50% AD -> planned C-section to avoid birth trauma; screen parents' eyes, kidneys, brain MRI)."]}]}, {"id": "ch3-3b", "chapter": "Ch 3 \u00b7 Absent CSP & Posterior Fossa", "chapterShort": "Ch 3: CSP & Fossa", "img": "ch3_fossa", "sfx": "4V-CP TRAP!", "narration": "Why do so many scans misdiagnose Dandy-Walker? Because on routine belly views, the fourth ventricle's tiny feathery choroid plexus (4V-CP, Bochdalek's flower basket) blends into the bottom of the vermis and fakes a bigger vermis (Paladini 2021). High-frequency TVS 3D neurosonography slices clean through the illusion!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "When the midline CSP box is missing at 18\u201337w, check two things: the frontal horn shape and whether the corpus callosum bridge is intact. Box-like fused frontal horns with a COMPLETELY INTACT corpus callosum means Septo-Optic Dysplasia \u2014 and booking Day-1 Pediatric Endocrinology prevents a fatal newborn adrenal crisis!"}], "cards": [{"title": "Absent CSP Split & Posterior Fossa Quartet", "items": ["Complete ACC: Absent CSP, teardrop colpocephaly, parallel 'steerhorn' frontal horns, absent CC, radiating pericallosal artery (no C-loop); check interhemispheric cyst & pericallosal lipoma.", "Partial ACC (pACC): Short dysplastic CSP (ratio < 1.5), asymmetric frontal horns, misaligned interhemispheric fissure, truncated posterior splenium -> q2\u20134w NSG + 26\u201328w MRI (~70\u201375% favorable if strictly isolated).", "Septo-Optic Dysplasia (SOD) vs Isolated Septal Agenesis: Absent CSP + flat-roofed squared fused frontal horns ('point-down') + INTACT CC -> 26\u201328w MRI (pituitary stalk, ectopic neurohypophysis, optic chiasm Vinals curve) + MANDATORY Day-1 Ped Endocrinology (cortisol, glucose, TSH/fT4) + Ped Ophthalmology.", "Holoprosencephaly (Alobar -> Semilobar -> Lobar): Midline face clues (proboscis, cyclopia, median cleft, hypotelorism IOD/OOD < -2 SD). Normal karyotype + normal face does NOT exclude AD SHH/ZIC2.", "1. Mega Cisterna Magna: CM > 10 mm (18w+), normal vermis/fastigium/primary fissure, brainstem-vermis (BV) angle ~6\u201310\u00b0, normal 4V -> overwhelmingly normal.", "2. Blake's Pouch Cyst (BPC): Finger-like 4V protrusion lifting an intact normal vermis (BV angle ~25\u201335\u00b0), two crisp bridging walls, 4V-CP on superolateral neck -> ~1/3 fenestrate spontaneously (BV drops <10\u00b0), ~90%+ normal if isolated & euploid.", "3. Dandy-Walker Malformation (DWM): Cystic 4V, hypoplastic rotated vermis (no fastigium/primary fissure; BV angle > 45\u201380\u00b0), splayed hemispheres, elevated tentorium/torcular -> CMA + Trio WES + MRI.", "4. Closed-4V Vermian Anomalies (4VI < 1): Rhombencephalosynapsis (RES: small globular cerebellum TCD <5th, absent vermis, continuous horizontal folia across midline, tiny keyhole 4V, normal CM 4\u20135 mm \u2014 NOT DWM!, often severe aqueductal hydrocephalus >15 mm) & Joubert Syndrome (25% AR: molar tooth sign, batwing 4V, anteriorly pointed floor, 4VI < 1 -> check kidneys & polydactyly!)."]}]}, {"id": "ch3-3c", "chapter": "Ch 3 \u00b7 Spine & Brain Vascular Lakes", "chapterShort": "Ch 3: Spine/VGAM", "img": "ch3_fossa", "narration": "A giant blood-filled lake inside the fetal brain looks terrifying on color Doppler \u2014 yet two completely different conditions wear that disguise, and mixing them up flips prognosis upside down.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Think of Vein of Galen (VGAM) as a high-pressure firehose deep in the center of the brain flooding the heart into failure. By contrast, a Torcular Dural Sinus Malformation (DSM) is a slow-swirling back-of-the-head venous lagoon with a clot \u2014 drop your PRF to see it! Many DSMs clot off spontaneously with favorable neurodevelopment!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And in the spine, if I see a bony spur splitting the cord in two, but the skin is completely closed and there's NO Chiari II?"}, {"speaker": "Dr. Meera", "side": "left", "text": "That's Pang Type I Diastematomyelia \u2014 a closed split-cord malformation with vastly better walking prognosis than open spina bifida!"}], "cards": [{"title": "Spine Dysraphisms, Teratomas & VGAM vs DSM", "items": ["Open Spina Bifida (Chiari II): Effaced CM + banana cerebellum + lemon skull -> map splayed laminae, deficient skin, placode/sac, gibbus, uppermost bony level, ankle CTEV & lower-limb movement (Carreras grading -> amnio CMA + fetal MMC surgery candidacy <26w).", "Pang Type I Diastematomyelia: Coronal interpedicular widening + central echogenic bony spur splitting 2 symmetric hemicords, INTACT overlying skin, NORMAL posterior fossa -> postnatal spur resection & untethering.", "Sacrococcygeal Teratoma (SCT, usually NO Chiari II): Altman Types I (external), II (external + intrapelvic dumbbell), III (mostly pelvic/abdominal), IV (purely presacral -> pelvic MRI for bladder/rectum!). Avascular cystic (better) vs hypervascular solid (steal -> high-output heart failure: CTAR > 0.50, MCA-PSV > 1.50 MoM, hydrops, TFR > 0.12 before 24w). Diagnosis >30w does better; planned C-section if tumor >= 5 cm to prevent rupture hemorrhage!", "Vein of Galen (VGAM): Deep central midline (pineal/velum interpositum) high-velocity turbulent arterialized sac -> falcine sinus -> high-output heart failure (CTAR > 0.50, reversed DV a-wave, hydrops) & encephalomalacia -> urgent MRI + echo + neuro-interventional triage.", "Torcular Dural Sinus Malformation (DSM): Giant posterior occipital triangular torcular/transverse sinus lake, SLOW low-velocity swirling venous flow (drop PRF!) + eccentric mural thrombus. Normal CTAR + no MRI infarction -> spontaneous thrombosis & favorable outcome!"]}]}, {"id": "ch4-1", "chapter": "Ch 4 \u00b7 Face, Nose & Cleft Assembly", "chapterShort": "Ch 4: Face/Cleft", "img": "ch4_face", "narration": "Every face is built by two halves migrating inward to zip up a midline seam: the upper lip & primary palate fuse at 5\u20137 weeks, and the roof of the mouth (secondary palate) closes at 8\u201310 weeks above the descending tongue. If the lower jaw stays tiny, the tongue can't drop \u2014 wedging upward to carve a U-shaped cleft palate and falling back into the throat (Pierre Robin sequence).", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Never forget one non-negotiable newborn rule, Arjun: term human newborns are OBLIGATE NASAL BREATHERS for their first weeks! Any mass blocking both nasal passages or pushing the tongue back turns a benign cyst into a delivery-room suffocation emergency unless WE warn the airway team beforehand."}], "cards": [{"title": "Nasal Bone Norms & 3-Plane Cleft Audit", "items": ["Indian Nasal Bone Norms (Narayani & Radhakrishnan 5th/50th): 18w 2.87/4.20 mm | 20w 3.63/4.90 mm | 22w 4.30/5.70 mm | 24w 4.68/6.40 mm (shorter than Caucasian Sonek norms). Mild isolated hypoplasia in a low-risk combined/NIPS pregnancy should NOT trigger panic; truly unossified NB carries Agathokleous isolated LR 6.58 for T21.", "IRIA Wording Mandate: Beam perpendicular (~45\u201390\u00b0) showing 'equal-sign.' ALWAYS write 'unossified / non-ossified nasal bone' (never 'absent').", "Cleft Screening: 11\u201313+6w coronal Retronasal Triangle (RNT) catches early palatal gaps; >18w pair coronal upper lip (philtrum + nostrils) with angled axial/sagittal alveolar ridge & soft-palate sweeps.", "Unilateral vs Bilateral vs Median Cleft: Isolated unilateral = low chromosomal risk, excellent plastic surgery outcome; Bilateral (protruding premaxilla) = higher T13/T18 risk; Median cleft lip = almost ALWAYS Holoprosencephaly (Trisomy 13) until midline brain is proven normal!"]}]}, {"id": "ch4-2", "chapter": "Ch 4 \u00b7 Jaw Geometry & Airway Masses", "chapterShort": "Ch 4: Jaw/Airway", "img": "ch4_face", "sfx": "EXIT READY!", "narration": "Eyeballing a 'small chin' fails clinically. Between 18 and 28 weeks, three sharp geometric angles replace guesswork \u2014 and in the neck, exact anatomical compartment decides whether a lump is a calm elective excision or a placenta-bypass EXIT-to-Airway delivery.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "So I shouldn't call every fluid-filled side-neck cyst a 'cystic hygroma'?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Never! Calling a solitary anterolateral branchial cyst a 'cystic hygroma' triggers needless Turner/aneuploidy terror. Use the Compartment Rule \u2014 and always check whether the baby is swallowing fluid normally (stomach + AFI)!"}], "cards": [{"title": "Quantitative Micrognathia (18\u201328w) & Neck/Orbit Matrix", "items": ["Inferior Facial Angle (IFA, midsagittal): Normal > 65.5\u00b0 | Pathologic < 49\u00b0 (<50\u00b0) -> evaluate Pierre Robin, Stickler (COL2A1), Treacher Collins, 22q11.2, T18.", "Mandibular/Maxillary Width (MD/MX, axial): Mean 1.071 | Pathologic < 0.785 -> check bilateral symmetry (hemifacial microsomia / Goldenhar).", "Jaw Index ((AP Mandibular Diameter / BPD) \u00d7 100): Normal >= 23 (>=0.23) | Pathologic < 23 (100% sens, 98.1% spec) -> book 26\u201330w Fetal Airway MRI + serial 28w/32w stomach & AFI swallowing checks.", "Bilateral Dacryocystocele (inferomedial orbit, >28\u201330w, 8\u201315 mm): Smooth anechoic cyst with INTACT skull (immediately rule out anterior frontoethmoidal encephalocele!). ~50\u201375% resolve before term, YET bilateral intranasal Hasner extension risks acute newborn nasal distress -> alert Neonatology + Ped ENT!", "Cervical Cystic Compartment Rule: Anterior border of SCM unilocular cyst = 2nd Branchial Cleft Cyst | Strict midline hyoid/tongue base = Thyroglossal Duct Cyst | Tracking to anterior mediastinum = Cervical Thymic Cyst | Multiseptate trans-spatial posterior/lateral = Lymphatic Malformation. Fetal Neck MRI + normal AFI + straight trachea = standard delivery + elective ENT excision.", "Epignathus (Oropharyngeal Teratoma): Mixed solid-cystic vascular/calcified mass protruding from palate/sphenoid + absent stomach + severe polyhydramnios -> STAT MRI (exclude intracranial dumbbell!) -> EXIT-to-Airway on placental bypass (unmonitored birth = fatal asphyxia).", "Fetal Goiter: Symmetric bilobed solid vascular anterior neck (>90th, >16.5\u201321.7 mm at 36w) -> audit maternal Graves/PTU/carbimazole + fetal bone age; consider intra-amniotic L-thyroxine (hypothyroid) vs maternal antithyroid titration + EXIT standby.", "Ocular Dysplasia (Microphthalmia/Cataract): Orbit < 5th (Trout curves), echogenic lens plaque, funnel retinal V-sign (avoid oblique shadow artifact) -> TORCH (Rubella/CMV/Toxo), Walker-Warburg, PHACES, Trio WES."]}]}, {"id": "ch5-1", "chapter": "Ch 5 \u00b7 Heart: Flow Drives Growth", "chapterShort": "Ch 5: Heart Flow", "img": "ch5_heart", "narration": "Before memorizing a single heart valve cutoff, absorb the master theorem of fetal cardiology: FLOW DRIVES GROWTH. Like a river carving its canyon, blood entering a fetal chamber stretches and grows it. Narrow a valve and the downstream chamber starves (aortic stenosis at 18w shrinks into HLHS by 32w). Force extra blood into a vein and it widens.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Because the placenta supplies oxygen and two fetal bypasses (foramen ovale & ductus arteriosus) keep blood pressure up, lethal duct-dependent heart defects (HLHS, CoA, IAA, PA-IVS, d-TGA) look deceptively healthy in utero \u2014 then collapse hours after birth when the ductus closes!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And why can't we discharge a mild ventricular size difference or a diabetic mother after a 'normal' 19-week echo?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Because coarctation and diabetic septal hypertrophy evolve late! The 23\u201325w (and 30\u201332w) repeat fetal echoes are NON-NEGOTIABLE."}], "cards": [{"title": "Standardized Echo Sweeps, Repeat Timing & Global Ratios", "items": ["Sequential Sweep: Upper abdomen -> 4CV -> LVOT -> RVOT/SAX -> 3VV -> 3VT -> sagittal arches & bicaval. Keep CTAR <= 0.50 circumference (0.25\u20130.35 area) & cardiac axis 45\u00b120\u00b0 (1st-tri 35\u201357\u00b0).", "1st-Tri Echo (>=12w3d): Confirm concordant situs (stomach left + apex left), symmetric dual grayscale/color 4CV, 3VT forward 'V-sign.' NT >= 3.5 mm, suspect CHD, or pregestational DM -> 16w echo + 18\u201320w baseline echo + MANDATORY 23\u201325w Repeat Echo (+ 30\u201332w for DM/CoA).", "AV Valve Offset & AVL Ratio: Tricuspid sits more apical than mitral; loss of offset + AVL > 0.6 predicts AVSD (83% sens; 58% T21 if isolated).", "VSD / Aorta < 0.5 (<3 mm): <=80% close spontaneously by age 2. Dropout artifact shows NO bright edges and vanishes on lateral perpendicular view.", "Mechanical PR Interval (Andelfinger/AHA 2024): Normal 90\u2013150 ms. >150 ms = 1st-degree AV block -> weekly surveillance 16\u201326w in anti-Ro/SSA mothers.", "3rd-Tri Ductal Constriction (3VT Aliasing): PSV > 140 cm/s, EDV > 30\u201345 cm/s, PI < 1.9 -> IMMEDIATELY audit maternal NSAIDs (indomethacin/diclofenac/ibuprofen) AND polyphenol-rich herbal teas, dark chocolate, coffee, or berries!"]}]}, {"id": "ch5-2a", "chapter": "Ch 5 \u00b7 Cardiac Matrix: Chambers", "chapterShort": "Ch 5: Chambers", "img": "ch5_matrix", "narration": "A normal four-chamber view (4CV) can lull even experienced scanners into a false sense of security. Four major killers \u2014 IAA Type B, d-TGA, Tetralogy of Fallot, and PA-VSD \u2014 routinely hide behind a near-normal 4CV until you sweep upward into the outflow tracts and 3VT!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Lock in two ironclad rules: Tricuspid Atresia NEVER has an intact ventricular septum; HLHS NEVER has a VSD (if you see a VSD, rethink Mitral Atresia + VSD or unbalanced AVSD!)."}], "cards": [{"title": "Septal/AV, Hypoplastic Right & Hypoplastic Left Heart", "items": ["AVSD: Linear AV hinge, absent crux ('central hole'), color Y-splitting (AVL > 0.6). Isolated = 58% T21; with heterotaxy = normal karyotype (check situs!).", "Ebstein vs Tricuspid Dysplasia: Ebstein = apically displaced septal/posterior TV leaflets, deep intra-RV TR jet (>200 cm/s), Celermajer Grade 4 (>=1.5) = critical mortality; watch lithium & WPW/SVT & check PR for fatal circular shunt (Ao->DA->PA->RV->RA->FO->LV). Tricuspid Dysplasia keeps normal annular insertion (T18 risk).", "PA-IVS vs Tricuspid Atresia: PA-IVS = imperforate PV, retrograde DA, thick hypokinetic RV (RV/LV < 0.5), TV Z < -3.0 predicts single-ventricle palliation; MUST exclude VCAC coronary sinusoids (1/3 cases, 50\u2013150 cm/s) before neonatal decompression! TA = dense echogenic TV plate, zero inflow, obligatory VSD (PGE1 + Glenn/Fontan).", "HLHS: Tiny/atretic LV (<3 mm Ao root), RV forms apex, reversed L->R FO + retrograde aortic arch. Immediate PGE1 at cardiac center.", "Coarctation (CoA): RV/LV > 1.69, isthmus:duct < 0.74, transverse arch < 3 mm, contraductal shelf (forward flow; retrograde only if critical). Mild 3rd-tri RV>LV (<1.6) can be normal (ISUOG 2024), <0.6 L/R warns CoA -> 23\u201325w & 30\u201332w echoes. Turner/Shone/Williams.", "IAA Type B: Gap between LCCA & LSA, straight vertical ascending Ao ending at 2 neck vessels, malalignment VSD (90%) -> ~50\u201380% 22q11.2 + absent thymus! Mandatory SNP-CMA / 22q11 FISH + PGE1."]}]}, {"id": "ch5-2b", "chapter": "Ch 5 \u00b7 Great Arteries, Rings & Rhythms", "chapterShort": "Ch 5: Arteries/Rhythm", "img": "ch5_matrix", "sfx": "CHECK THYMUS!", "narration": "Imagine normal great arteries crossing like an 'X' as they leave the heart. When they run straight like parallel train tracks instead, oxygen-rich and oxygen-poor blood stay trapped in separate loops (d-TGA) \u2014 requiring emergency prostaglandin and balloon atrial septostomy minutes after birth!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "And don't fall for the DILV Color Pitfall: two parallel inflow streams create an optical 'virtual septum' on color Doppler \u2014 always prove the ventricular septum is absent on grayscale!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And in Supracardiac TAPVC vs PLSVC, direction of flow tells them apart instantly: TAPVC vertical vein flows UPWARD (cardiofugal), while PLSVC flows DOWNWARD (cardiopetal) into a dilated coronary sinus!"}], "cards": [{"title": "Conotruncal, Vascular Rings/Veins & Arrhythmias/Tumors", "items": ["Conotruncal (22q11.2 rates): TOF (subaortic VSD + overriding Ao Y-sign; 10\u201315% 22q11, 25% if RAA); APVS (giant 'bow-tie' PAs + to-and-fro flow + bronchomalacia; 20\u201350%); PA-VSD (retrograde DA \u00b1 44% MAPCAs; 20%, 10x in DM); DORV (>50% both vessels from RV; Taussig-Bing = subpulmonic VSD + CoA); Truncus (single truncal valve + VSD; 30\u201340%) vs AP Window (TWO separate semilunar valves -> low 22q11, early surgical cure!).", "d-TGA & ccTGA: d-TGA = branching PA from LV, parallel vessels (reverse boomerang / I-sign on 3VT; 1st-tri 4CV looks normal -> tilt oblique!), rare chromosomal risk, EMERGENT PGE1 + BAS + arterial switch. ccTGA = double discordance (AV+VA), 25% mesocardia, watch complete heart block.", "Vascular Rings & Veins: RAA-LDA = U-sign behind trachea (8.5% 22q11 -> offer CMA); DAA = tight Lambda ring (stridor); ARSA = retrotracheal 4th branch (10\u201315 cm/s PRF; isolated ARSA or PLSVC alone = insufficient for invasive testing \u2014 check thymus & arch!). TAPVC = absent LA PV entry, smooth small LA, twig sign, post-LA space > DAo, flat PV Doppler > 50 cm/s = Level-IV immediate surgical emergency!", "Heterotaxy: RAI (asplenia, midline stomach, ipsilateral juxtaposed IVC+DAo, unbalanced AVSD, TAPVC -> poor prognosis) vs LAI (polysplenia, interrupted IVC + azygos 'double-vessel sign' opposite flow, AVSD + CHB -> high hydrops risk).", "Tumors & Arrhythmias (AHA 2024): Diverticulum (narrow contractile apex + effusion -> exclude Pentalogy of Cantrell) vs aneurysm; Rhabdomyoma (>90% Tuberous Sclerosis if multiple -> brain NSG/MRI tubers!). Anti-Ro/La CHB (PR >150 ms -> complete AV block <55 bpm -> dex/terbutaline); SVT (>220\u2013240 bpm -> maternal oral flecainide 1st-line) / Atrial Flutter (400\u2013500 2:1 -> sotalol; check maternal ECG/QTc + inpatient start)."]}]}, {"id": "ch5-3", "chapter": "Ch 5 \u00b7 Fetal Thorax & Lung Rescue", "chapterShort": "Ch 5: Thorax/Lungs", "img": "ch5_thorax", "sfx": "FETO RESCUE!", "narration": "Every chest mass injures the baby in two simple mechanical ways: crowding out developing lung buds (pulmonary hypoplasia) and shoving the heart sideways \u2014 kinking the main return vein (IVC/DV) and squashing the food pipe to trigger hydrops and excess amniotic fluid.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Wait \u2014 in severe Congenital Diaphragmatic Hernia, doctors actually place a tiny balloon inside the baby's windpipe before birth?!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Yes! That's FETO (from the TOTAL Trial). Trapping the lungs' own fluid inside gently stretches and grows the lungs back out \u2014 then the balloon is removed around 34 weeks! And for microcystic CPAM with CVR > 1.6, two courses of maternal betamethasone rescue ~80% of hydropic babies!"}], "cards": [{"title": "CDH (TOTAL Trial), CPAM, BPS, Chylothorax & CHAOS", "items": ["Congenital Diaphragmatic Hernia (CDH: 85% Left, 13% Right, 2% Bilateral): Heart shifted away, stomach/bowel or liver (color Doppler hepatic/portal vessels curving above diaphragm \u2014 crucial in right CDH!) in chest, small flat belly. Separate Morgagni anterior sac & Diaphragmatic Eventration (intact dome + blunted M-mode). Stratify by O/E LHR (trace contralateral lung at 4CV) + liver-up/down + MRI O/E TFLV: Extreme (<15% or <25% liver-up -> FETO 27\u201329+6w, removed ~34w); Moderate (25\u201334.9% or 35\u201344.9% liver-up -> 30\u201331+6w trials); Mild (>=35\u201345% liver-down -> ~85\u201390%+ survival; 10\u201330% CMA/Pallister-Killian 12p/Fryns -> amnio CMA + Trio WES).", "CPAM (CCAM): Microcystic (solid bright) vs macrocystic (>5 mm). CVR = (L\u00d7W\u00d7AP\u00d70.52)/HC. CVR > 1.6 predicts ~75\u201380% hydrops! Macrocystic hydrops = thoracoamniotic shunt; Microcystic hydrops (CVR > 1.6) = maternal betamethasone (2 courses, ~80% rescue). Peaks 26\u201328w, then plateaus/'disappears' \u2014 STILL needs postnatal CT at 1\u20133 months!", "BPS (Sequestration): Solid triangular bright lower-left mass (above/below diaphragm) with a systemic feeding artery directly from descending aorta on color Doppler (hybrids with CPAM common!).", "Primary Hydrothorax (Chylothorax): Crescentic pleural fluid pushing lungs medially (confirm intact diaphragm; check Noonan/T21). Isolated unilateral hydrops/tension = thoracoamniotic shunt (avoid repeated simple taps \u2014 refills in 24\u201348h!).", "CHAOS (Congenital High Airway Obstruction): Huge bright hyperexpanded lungs, flattened/everted diaphragms, squashed vertical tubular heart, dilated trachea/bronchi, severe ascites/hydrops -> ALWAYS check Fraser Syndrome (cryptophthalmos, syndactyly, renal agenesis \u2014 25% AR FRAS1/FREM2)."]}]}, {"id": "finale", "chapter": "Volume 1 \u00b7 Complete!", "chapterShort": "Vol 1 Finale", "img": "cover", "isFinale": true, "title": "Volume 1 Complete!", "narration": "You just mastered the entire first quarter of Fetal Medicine: A Radiologist's Companion (Pages 1\u201319) \u2014 zero cutoffs skipped, zero jargon left unexplained, every Indian clinical and legal safeguard intact.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "You've got the Rising Sea, the Early Clock, the 11\u201314w Mini-Anomaly Sweep, Multiplanar Brain Hydrodynamics, Airway Readiness, and Flow-Driven Fetal Cardiology under your belt."}, {"speaker": "Dr. Arjun", "side": "right", "text": "Ready for Volume 2? Next up: Belly walls, blocked kidneys, skeletal dysplasias, Indian consanguinity DNA rules, and endemic infections (Pages 20\u201328)!"}], "cards": [{"title": "Your 5-Volume Complete Series Roadmap", "items": ["Volume 1 (Completed): Prologue + Part I (Ch 1\u20132) + Part II (Ch 3\u20135) \u2014 Pages 1\u201319.", "Volume 2 (Ask anytime!): Part III (Ch 6\u20138) \u2014 GI & Abdominal Wall, Kidneys/GU & PCPNDT Neutrality, Skeletal Dysplasias & Endemic Indian Infections/Teratogens (Pages 20\u201328).", "Volume 3: Part IV (Ch 9\u201310) \u2014 Fetal Growth, TRUFFLE Dopplers, Twins (TTTS/TAPS/sGR/TRAP) & Placenta Accreta Spectrum (Pages 29\u201336).", "Volume 4: Part V (Ch 11\u201313) \u2014 Prenatal Genetics, Serial Follow-Up Roadmap, MDT Roster, PCPNDT/MTP 2021 Law & Compassionate Scripts (Pages 37\u201347).", "Volume 5: Parts VI\u2013VII & Appendix (Ch 14\u201316) \u2014 Quick-Reference Nomogram Atlas, All 60 Worked Clinical Vignettes & Evidence Library (Pages 48\u201380)."]}]}];
+const GLOSSARY = [["CRL (Crown-Rump Length)", "Head-to-bottom length of the tiny embryo \u2014 like measuring a curled-up caterpillar from nose to tail to lock in the exact birthday."], ["MSD (Mean Sac Diameter)", "Average width of the little fluid bubble (gestational sac) that houses the early pregnancy."], ["TVUS / TVS", "Transvaginal ultrasound \u2014 a slender internal probe placed close to the uterus so it acts like a microscope instead of peeking through abdominal layers."], ["NT (Nuchal Translucency)", "A tiny, temporary pocket of fluid behind the baby's neck at 11\u201314 weeks \u2014 like a check-engine light for early heart, chromosome, or lymphatic stress."], ["CSP (Cesarean Scar Pregnancy)", "When a new pregnancy implants directly inside an old C-section scar pocket instead of the main uterine cavity."], ["CSF & Closed-Box Hydrodynamics", "Cerebrospinal fluid \u2014 the clear liquid cushioning the brain and spine. Think of the early brain as a gently pressurized water balloon: leaks collapse it; blockages swell it."], ["CSP (Brain: Cavum Septi Pellucidi)", "A tiny fluid-filled rectangular box sitting dead-center between the brain's two halves from 18\u201337 weeks \u2014 the master landmark proving midline wiring formed properly."], ["4V-CP (Fourth Ventricular Choroid Plexus)", "A tiny feathery fluid-maker sitting at the roof of the back brain cavity \u2014 often mistaken for part of the cerebellum on routine belly scans."], ["CTAR (Cardiothoracic Area Ratio)", "How much of the baby's chest the heart fills \u2014 normally half the chest width (<=0.50) or a quarter to a third of its area (0.25\u20130.35)."], ["O/E LHR & CVR", "Size-adjusted lung scores: O/E LHR compares a squeezed lung to expected size in diaphragmatic hernia; CVR measures a lung mass relative to head size to predict heart strain."], ["PCPNDT Act 1994 & MTP Act 2021", "India's binding laws: absolute zero disclosure of fetal sex (even indirectly), and clear gestational windows (<=20w, 20\u201324w, >24w Medical Board) for lawful termination decisions."]];
+
+let currentIndex = 0;
+let viewMode = "card"; // "card" | "scroll"
+let soundOn = false;
+let audioCtx = null;
+
+const stage = document.getElementById("stage");
+const bottomNav = document.getElementById("bottomNav");
+const topChapter = document.getElementById("topChapter");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+const btnMode = document.getElementById("btnMode");
+const btnSound = document.getElementById("btnSound");
+const btnMenu = document.getElementById("btnMenu");
+const btnGlossary = document.getElementById("btnGlossary");
+const menuDrawer = document.getElementById("menuDrawer");
+const glossaryDrawer = document.getElementById("glossaryDrawer");
+const tocList = document.getElementById("tocList");
+const glossaryList = document.getElementById("glossaryList");
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.28;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function playTurnSfx() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.06);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+function setSound(enable) {
+  soundOn = enable;
+  if (soundOn) {
+    bgMusic.play().catch(() => {});
+    btnSound.textContent = "Sound On";
+    btnSound.classList.add("active");
+  } else {
+    bgMusic.pause();
+    btnSound.textContent = "Sound Off";
+    btnSound.classList.remove("active");
+  }
+}
+
+function buildPanelHtml(p, idx, isCard) {
+  const sfxHtml = p.sfx ? `<div class="sfx-stamp">${escapeHtml(p.sfx)}</div>` : "";
+  let bodyParts = [];
+
+  if (p.isCover) {
+    bodyParts.push(`<div><h1 class="cover-title">${escapeHtml(p.title)}</h1><div class="cover-sub">${escapeHtml(p.subtitle)}</div></div>`);
+    bodyParts.push(`<p class="cover-hook">${escapeHtml(p.hook)}</p>`);
+    bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    if (isCard) {
+      bodyParts.push(`<button class="start-btn" type="button" onclick="startReading()">Start Reading Volume 1 (with Soundtrack) →</button>`);
+    }
+    if (p.seriesMap) {
+      const rows = p.seriesMap.map((r, i) => `
+        <div class="series-row ${i === 0 ? 'current' : ''}">
+          <span class="series-badge">${escapeHtml(r[0])}</span>
+          <span>${escapeHtml(r[1])}</span>
+        </div>`).join("");
+      bodyParts.push(`<div class="beat-card"><div class="beat-title">5-Volume Zero-Omission Series Plan (All 80 Pages)</div><div class="series-list">${rows}</div></div>`);
+    }
+  } else {
+    if (p.title) {
+      bodyParts.push(`<h2 class="cover-title" style="font-size:20px">${escapeHtml(p.title)}</h2>`);
+    }
+    if (p.narration) {
+      bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    }
+    if (p.bubbles && p.bubbles.length) {
+      const bHtml = p.bubbles.map(b => `
+        <div class="bubble ${b.side === 'right' ? 'right' : 'left'}">
+          <div class="speaker-pill">${escapeHtml(b.speaker)}</div>
+          <div>${escapeHtml(b.text)}</div>
+        </div>`).join("");
+      bodyParts.push(`<div class="bubbles-wrap">${bHtml}</div>`);
+    }
+    if (p.cards && p.cards.length) {
+      p.cards.forEach(c => {
+        const items = c.items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+        bodyParts.push(`<div class="beat-card ${c.type === 'alert' ? 'alert' : ''}"><div class="beat-title">${escapeHtml(c.title)}</div><ul class="beat-list">${items}</ul></div>`);
+      });
+    }
+    if (p.note) {
+      bodyParts.push(`<div class="footnote">${escapeHtml(p.note)}</div>`);
+    }
+  }
+
+  return `
+    <article class="panel ${isCard ? 'card-anim' : ''}" id="panel-${idx}">
+      <div class="panel-header">
+        <span>${escapeHtml(p.chapter)}</span>
+        <span>${idx + 1} / ${PANELS.length}</span>
+      </div>
+      <div class="panel-art-wrap">
+        <img class="panel-art" decoding="async" src="${IMG_URIS[p.img]}" alt="${escapeHtml(p.chapter)} illustration" loading="${idx < 2 ? 'eager' : 'lazy'}">
+        ${sfxHtml}
+      </div>
+      <div class="panel-body">
+        ${bodyParts.join("")}
+      </div>
+    </article>
+  `;
+}
+
+function updateHeader() {
+  const p = PANELS[currentIndex];
+  topChapter.textContent = p.chapterShort;
+  const pct = ((currentIndex + 1) / PANELS.length) * 100;
+  progressFill.style.width = pct.toFixed(1) + "%";
+  progressLabel.textContent = `${currentIndex + 1} / ${PANELS.length}`;
+  btnPrev.disabled = currentIndex === 0;
+  btnNext.textContent = currentIndex === PANELS.length - 1 ? "Restart ↺" : "Next →";
+}
+
+function render() {
+  if (viewMode === "card") {
+    bottomNav.classList.remove("hidden");
+    btnMode.textContent = "Scroll";
+    btnMode.classList.remove("active");
+    stage.innerHTML = buildPanelHtml(PANELS[currentIndex], currentIndex, true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    bottomNav.classList.add("hidden");
+    btnMode.textContent = "Cards";
+    btnMode.classList.add("active");
+    stage.innerHTML = PANELS.map((p, i) => buildPanelHtml(p, i, false)).join("");
+    const target = document.getElementById(`panel-${currentIndex}`);
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  updateHeader();
+}
+
+function goTo(index) {
+  currentIndex = Math.max(0, Math.min(PANELS.length - 1, index));
+  playTurnSfx();
+  render();
+}
+
+window.startReading = function() {
+  setSound(true);
+  goTo(1);
+};
+
+btnPrev.addEventListener("click", () => {
+  if (currentIndex > 0) goTo(currentIndex - 1);
+});
+
+btnNext.addEventListener("click", () => {
+  if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  else goTo(0);
+});
+
+btnMode.addEventListener("click", () => {
+  viewMode = viewMode === "card" ? "scroll" : "card";
+  render();
+});
+
+btnSound.addEventListener("click", () => setSound(!soundOn));
+
+function renderToc() {
+  tocList.innerHTML = PANELS.map((p, i) => `
+    <button class="toc-item ${i === currentIndex ? 'current' : ''}" type="button" onclick="jumpFromMenu(${i})">
+      <span>${i + 1}. ${escapeHtml(p.chapter)}</span>
+      <span style="font-size:12px;color:#435059">${escapeHtml(p.chapterShort)}</span>
+    </button>`).join("");
+}
+
+window.jumpFromMenu = function(i) {
+  menuDrawer.classList.add("hidden");
+  goTo(i);
+};
+
+btnMenu.addEventListener("click", () => {
+  renderToc();
+  menuDrawer.classList.remove("hidden");
+});
+
+document.getElementById("closeMenu").addEventListener("click", () => menuDrawer.classList.add("hidden"));
+menuDrawer.addEventListener("click", (e) => { if (e.target === menuDrawer) menuDrawer.classList.add("hidden"); });
+
+glossaryList.innerHTML = GLOSSARY.map(([t, d]) => `
+  <div class="glossary-card">
+    <div class="glossary-term">${escapeHtml(t)}</div>
+    <div class="glossary-def">${escapeHtml(d)}</div>
+  </div>`).join("");
+
+btnGlossary.addEventListener("click", () => glossaryDrawer.classList.remove("hidden"));
+document.getElementById("closeGlossary").addEventListener("click", () => glossaryDrawer.classList.add("hidden"));
+glossaryDrawer.addEventListener("click", (e) => { if (e.target === glossaryDrawer) glossaryDrawer.classList.add("hidden"); });
+
+// Swipe gestures in Card Mode
+let touchStartX = 0;
+let touchStartY = 0;
+stage.addEventListener("touchstart", (e) => {
+  if (viewMode !== "card" || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+stage.addEventListener("touchend", (e) => {
+  if (viewMode !== "card" || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+    else if (dx > 0 && currentIndex > 0) goTo(currentIndex - 1);
+  }
+}, { passive: true });
+
+// Keyboard support
+document.addEventListener("keydown", (e) => {
+  if (viewMode !== "card") return;
+  if (!menuDrawer.classList.contains("hidden") || !glossaryDrawer.classList.contains("hidden")) {
+    if (e.key === "Escape") {
+      menuDrawer.classList.add("hidden");
+      glossaryDrawer.classList.add("hidden");
+    }
+    return;
+  }
+  if (e.key === "ArrowRight") {
+    if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  } else if (e.key === "ArrowLeft") {
+    if (currentIndex > 0) goTo(currentIndex - 1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

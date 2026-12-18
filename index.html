@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fetal Medicine: A Radiologist's Companion — Motion Comic Library</title>
+  <meta name="description" content="Volume-wise interactive motion comic series for Fetal Medicine: A Radiologist's Companion. 8 volumes, 110 panels, 59 custom illustrations, Core & Extended Editions.">
+  <style>
+    :root {
+      --paper: #FBF9F4;
+      --paper-deep: #F2EDE2;
+      --surface: #FFFFFF;
+      --ink: #1A2228;
+      --ink-soft: #4A5963;
+      --teal: #0E6B74;
+      --teal-dark: #094D54;
+      --teal-soft: #E5F3F4;
+      --amber-bg: #FDF3D7;
+      --amber-border: #D49B2A;
+      --amber-ink: #7A5408;
+      --coral: #C84B31;
+      --coral-bg: #FDF0EC;
+      --border: #DDD6C8;
+      --shadow: 0 6px 24px rgba(26, 34, 40, 0.08);
+      --shadow-hover: 0 12px 32px rgba(14, 107, 116, 0.14);
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* Header / Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(14, 107, 116, 0.12), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(212, 155, 42, 0.12), transparent 38%),
+        linear-gradient(180deg, #F5EFE3 0%, var(--paper) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid rgba(14, 107, 116, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-sub {
+      margin: 0 0 24px;
+      max-width: 720px;
+      color: var(--ink-soft);
+      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(26, 34, 40, 0.04);
+    }
+    .stat strong {
+      color: var(--teal-dark);
+      font-size: 1rem;
+      margin-right: 4px;
+    }
+    /* Controls */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 249, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+    .filter-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(14, 107, 116, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+    /* Grid */
+    main {
+      padding: 28px 0 48px;
+    }
+    .result-note {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(14, 107, 116, 0.45);
+    }
+    .card-cover-link {
+      display: block;
+      text-decoration: none;
+    }
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--paper-deep);
+      overflow: hidden;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .cover-wrap img {
+      transform: scale(1.03);
+    }
+    .vol-pill {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: rgba(26, 34, 40, 0.88);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .edition-badge {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .badge-core {
+      background: rgba(229, 243, 244, 0.96);
+      color: var(--teal-dark);
+      border: 1px solid rgba(14, 107, 116, 0.25);
+    }
+    .badge-ext {
+      background: rgba(253, 243, 215, 0.96);
+      color: var(--amber-ink);
+      border: 1px solid rgba(212, 155, 42, 0.45);
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 18px 18px;
+    }
+    .part-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      line-height: 1.28;
+    }
+    .card-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--teal-dark); }
+    .card-hook {
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      background: var(--paper-deep);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .chip-more {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: rgba(14, 107, 116, 0.2);
+      font-weight: 600;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      padding-top: 10px;
+      margin-top: auto;
+      border-top: 1px dashed var(--border);
+    }
+    .size-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+    .open-btn:hover {
+      background: var(--teal-dark);
+    }
+    .visited-dot {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber-ink);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--ink-soft);
+    }
+    .info-strip {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(212, 155, 42, 0.45);
+      border-radius: 14px;
+      font-size: 0.9rem;
+      color: #5C4007;
+    }
+    .info-strip strong { color: var(--ink); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--paper-deep);
+      padding: 22px 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 28px 0 22px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Interactive Motion Comic Series · 8 Standalone Volumes</div>
+      <h1>Fetal Medicine: A Radiologist's Companion</h1>
+      <p class="hero-sub">
+        A fast, volume-wise static library designed for instant loading on mobile and desktop.
+        Each volume opens as its own lightweight page with lazy-loaded illustrations, optional
+        soundtrack, Card / Webtoon scroll modes, chapter menu, and quick clinical decoder.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>8</strong>Volumes (5 Core + 3 Extended)</div>
+        <div class="stat"><strong>110</strong>Story &amp; Clinical Panels</div>
+        <div class="stat"><strong>59</strong>Unique Plates</div>
+        <div class="stat"><strong>1</strong>Shared Cached Audio Track</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="wrap controls-inner">
+      <div class="filters" role="tablist" aria-label="Filter volumes">
+        <button class="filter-btn active" type="button" data-filter="all">All Volumes (8)</button>
+        <button class="filter-btn" type="button" data-filter="core">Core Series · Vol 1–5</button>
+        <button class="filter-btn" type="button" data-filter="extended">Extended Edition · Vol 6–8</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search chapter, topic, Doppler, MRI…" aria-label="Search volumes and topics">
+        <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">×</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="result-note" id="resultNote">Showing all 8 volumes — select any volume to start reading.</p>
+    <section class="grid" id="volumeGrid">
+      
+      <article class="card" data-edition="core" data-vol="1" data-search="volume 1 vol 1 core series the rising sea, first trimester, brain, face &amp; heart volume 1 of 5 · the rising sea, first trimester, brain, face &amp; heart stop memorizing endless cutoffs in panic — learn the living physics of fluid, blood flow, and time that makes every fetal scan click. fetal medicine: a radiologist&#x27;s companion volume 1 complete! prologue ch 1: early clock ch 1: viability ch 1: ectopic/csp ch 1: rpoc/mole ch 2: nt screen ch 2: nb &amp; pgt-a ch 2: mini-anomaly ch 2: pe &amp; 4 bans ch 3: 10 planes ch 3: brain table ch 3: vm &amp; mimics ch 3: csp &amp; fossa ch 3: spine/vgam ch 4: face/cleft ch 4: jaw/airway ch 5: heart flow ch 5: chambers ch 5: arteries/rhythm ch 5: thorax/lungs vol 1 finale">
+        <a class="card-cover-link" href="./volumes/vol-01/" aria-label="Open Volume 1: The Rising Sea, First Trimester, Brain, Face &amp; Heart">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-01/cover.jpg" alt="Volume 1 cover art" loading="eager" decoding="async">
+            <span class="vol-pill">Vol 1</span>
+            <span class="edition-badge badge-core">Core Series</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Core · Vol 1 of 5 · Ch 1–5</div>
+          <h2 class="card-title"><a href="./volumes/vol-01/">The Rising Sea, First Trimester, Brain, Face &amp; Heart</a></h2>
+          <p class="card-hook">Stop memorizing endless cutoffs in panic — learn the living physics of fluid, blood flow, and time that makes every fetal scan click.</p>
+          <div class="chip-row"><span class="chip">Prologue</span><span class="chip">Ch 1: Early Clock</span><span class="chip">Ch 1: Viability</span><span class="chip">Ch 1: Ectopic/CSP</span><span class="chip">Ch 1: RPOC/Mole</span><span class="chip chip-more">+16 more</span></div>
+          <div class="card-meta">
+            <span><strong>22</strong> panels · <strong>12</strong> plates</span>
+            <span class="size-pill">77 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-01/">Read Volume 1 →</a>
+            <span class="visited-dot" data-visited="1" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="core" data-vol="2" data-search="volume 2 vol 2 core series gi tract, kidneys, skeleton &amp; endemic syndromes volume 2 of 5 · part iii: gi, kidneys, skeleton &amp; endemic syndromes follow the lumens, fluid back-pressure, bone density, and indian consanguinity dna rules — every cutoff from pages 20–28 made intuitive. fetal medicine: a radiologist&#x27;s companion volume 2 complete! ch 6: belly wall ch 6: bowel obst. ch 6: echo bowel ch 6: liver/cysts ch 7: utd a1/a2-3 ch 7: cystic kidneys ch 7: luto/pcpndt ch 8: limb triage ch 8: mineralization ch 8: bowing/larsen ch 8: ctev/fads ch 8: dna &amp; infections ch 8: teratogens vol 2 finale">
+        <a class="card-cover-link" href="./volumes/vol-02/" aria-label="Open Volume 2: GI Tract, Kidneys, Skeleton &amp; Endemic Syndromes">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-02/vol2_cover.jpg" alt="Volume 2 cover art" loading="eager" decoding="async">
+            <span class="vol-pill">Vol 2</span>
+            <span class="edition-badge badge-core">Core Series</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Core · Vol 2 of 5 · Part III · Ch 6–8</div>
+          <h2 class="card-title"><a href="./volumes/vol-02/">GI Tract, Kidneys, Skeleton &amp; Endemic Syndromes</a></h2>
+          <p class="card-hook">Follow the lumens, fluid back-pressure, bone density, and Indian consanguinity DNA rules — every cutoff from Pages 20–28 made intuitive.</p>
+          <div class="chip-row"><span class="chip">Ch 6: Belly Wall</span><span class="chip">Ch 6: Bowel Obst.</span><span class="chip">Ch 6: Echo Bowel</span><span class="chip">Ch 6: Liver/Cysts</span><span class="chip">Ch 7: UTD A1/A2-3</span><span class="chip chip-more">+9 more</span></div>
+          <div class="card-meta">
+            <span><strong>15</strong> panels · <strong>9</strong> plates</span>
+            <span class="size-pill">62 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-02/">Read Volume 2 →</a>
+            <span class="visited-dot" data-visited="2" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="core" data-vol="3" data-search="volume 3 vol 3 core series growth, dopplers, twins &amp; placenta accreta volume 3 of 5 · part iv: growth, dopplers, twins &amp; placenta accreta decode placental traffic jams, truffle delivery timing, shared-placenta twin emergencies, and the 11 pas signs — every cutoff from pages 29–36 made intuitive. fetal medicine: a radiologist&#x27;s companion end of volume 3 · part iv mastered! ch 9: early vs late ch 9: truffle ch 9: doppler table ch 9: anemia/iria ch 9: 5 pitfalls ch 10: twins 101 ch 10: ttts/taps ch 10: sgr/trap ch 10: 11 pas signs ch 10: pas mdt ch 10: previa/vasa ch 10: cord/cervix vol 3 complete">
+        <a class="card-cover-link" href="./volumes/vol-03/" aria-label="Open Volume 3: Growth, Dopplers, Twins &amp; Placenta Accreta">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-03/vol3_cover.jpg" alt="Volume 3 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 3</span>
+            <span class="edition-badge badge-core">Core Series</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Core · Vol 3 of 5 · Part IV · Ch 9–10</div>
+          <h2 class="card-title"><a href="./volumes/vol-03/">Growth, Dopplers, Twins &amp; Placenta Accreta</a></h2>
+          <p class="card-hook">Decode placental traffic jams, TRUFFLE delivery timing, shared-placenta twin emergencies, and the 11 PAS signs — every cutoff from Pages 29–36 made intuitive.</p>
+          <div class="chip-row"><span class="chip">Ch 9: Early vs Late</span><span class="chip">Ch 9: TRUFFLE</span><span class="chip">Ch 9: Doppler Table</span><span class="chip">Ch 9: Anemia/IRIA</span><span class="chip">Ch 9: 5 Pitfalls</span><span class="chip chip-more">+8 more</span></div>
+          <div class="card-meta">
+            <span><strong>14</strong> panels · <strong>8</strong> plates</span>
+            <span class="size-pill">64 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-03/">Read Volume 3 →</a>
+            <span class="visited-dot" data-visited="3" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="core" data-vol="4" data-search="volume 4 vol 4 core series genetics, surveillance, indian law &amp; therapeutics volume 4 of 5 · part v: genetics, surveillance, indian law &amp; therapeutics decode prenatal genetics, build exact week-by-week flight plans, master pcpndt &amp; mtp 2021 law, and deliver compassionate care — every rule from pages 37–47. fetal medicine: a radiologist&#x27;s companion ch 11: dna rooms ch 11: screens ch 11: invasive ch 11: assays ch 11: soft markers ch 12: timing ch 12: schedule 1 ch 12: schedule 2 ch 12: mdt ch 13: pcpndt ch 13: mtp 2021 ch 13: defense ch 13: therapy ch 13: scripts a–d ch 13: script e">
+        <a class="card-cover-link" href="./volumes/vol-04/" aria-label="Open Volume 4: Genetics, Surveillance, Indian Law &amp; Therapeutics">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-04/vol4_cover.jpg" alt="Volume 4 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 4</span>
+            <span class="edition-badge badge-core">Core Series</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Core · Vol 4 of 5 · Part V · Ch 11–13</div>
+          <h2 class="card-title"><a href="./volumes/vol-04/">Genetics, Surveillance, Indian Law &amp; Therapeutics</a></h2>
+          <p class="card-hook">Decode prenatal genetics, build exact week-by-week flight plans, master PCPNDT &amp; MTP 2021 law, and deliver compassionate care — every rule from Pages 37–47.</p>
+          <div class="chip-row"><span class="chip">Ch 11: DNA Rooms</span><span class="chip">Ch 11: Screens</span><span class="chip">Ch 11: Invasive</span><span class="chip">Ch 11: Assays</span><span class="chip">Ch 11: Soft Markers</span><span class="chip chip-more">+10 more</span></div>
+          <div class="card-meta">
+            <span><strong>16</strong> panels · <strong>9</strong> plates</span>
+            <span class="size-pill">70 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-04/">Read Volume 4 →</a>
+            <span class="visited-dot" data-visited="4" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="core" data-vol="5" data-search="volume 5 vol 5 core series nomogram atlas, all 60 vignettes &amp; cloud library volume 5 of 5 · parts vi–vii &amp; appendix: nomogram atlas, all 60 vignettes &amp; cloud library every indian &amp; international biometry/doppler cutoff, all 60 bedside 5-pm referral vignettes (sections a–p), rapid pubmed/google evidence verification, and 30 cloud textbooks + 9 masterclasses — zero omissions from pages 48–80. fetal medicine: a radiologist&#x27;s companion ch 14: tvs &amp; nt ch 14: biometry ch 14: organ cutoffs ch 14: doppler/rad vignettes 1–3 vignettes 4–7 vignettes 8–13 vignettes 14–16 vignettes 17–23 vignettes 24–27 vignettes 28–31 vignettes 32–35 vignettes 36–38 vignettes 39–42 vignettes 43–47 vignettes 48–52 vignettes 53–54 vignettes 55–56 vignettes 57–58 vignettes 59–60 ch 16: evidence appendix library">
+        <a class="card-cover-link" href="./volumes/vol-05/" aria-label="Open Volume 5: Nomogram Atlas, All 60 Vignettes &amp; Cloud Library">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-05/vol5_cover.jpg" alt="Volume 5 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 5</span>
+            <span class="edition-badge badge-core">Core Series</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Core · Vol 5 of 5 · Parts VI–VII &amp; Appendix</div>
+          <h2 class="card-title"><a href="./volumes/vol-05/">Nomogram Atlas, All 60 Vignettes &amp; Cloud Library</a></h2>
+          <p class="card-hook">Every Indian &amp; international biometry/Doppler cutoff, all 60 bedside 5-PM referral vignettes (Sections A–P), rapid PubMed/Google evidence verification, and 30 cloud textbooks + 9 masterclasses — zero omissions from Pages 48–80.</p>
+          <div class="chip-row"><span class="chip">Ch 14: TVS &amp; NT</span><span class="chip">Ch 14: Biometry</span><span class="chip">Ch 14: Organ Cutoffs</span><span class="chip">Ch 14: Doppler/Rad</span><span class="chip">Vignettes 1–3</span><span class="chip chip-more">+17 more</span></div>
+          <div class="card-meta">
+            <span><strong>23</strong> panels · <strong>10</strong> plates</span>
+            <span class="size-pill">156 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-05/">Read Volume 5 →</a>
+            <span class="visited-dot" data-visited="5" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="extended" data-vol="6" data-search="volume 6 vol 6 extended edition fetal mri mastery &amp; hydrops / iut volume 6 (extra part viii) · chapters 17–18: fetal mri mastery &amp; fetal hydrops / iut step beyond the acoustic shadow into ultra-fast fetal mri, then master the fluid-overflow crisis of fetal hydrops and womb-side blood transfusion. fetal medicine: a radiologist&#x27;s companion ch 17: mri indications ch 17: mri sequences ch 17: sulcation clock ch 18: hydrops ch 18: rh &amp; kell ch 18: iut protocol">
+        <a class="card-cover-link" href="./volumes/vol-06/" aria-label="Open Volume 6: Fetal MRI Mastery &amp; Hydrops / IUT">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-06/vol6_cover.jpg" alt="Volume 6 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 6</span>
+            <span class="edition-badge badge-ext">Extended Edition</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Extended · Part VIII · Ch 17–18</div>
+          <h2 class="card-title"><a href="./volumes/vol-06/">Fetal MRI Mastery &amp; Hydrops / IUT</a></h2>
+          <p class="card-hook">Step beyond the acoustic shadow into ultra-fast fetal MRI, then master the fluid-overflow crisis of fetal hydrops and womb-side blood transfusion.</p>
+          <div class="chip-row"><span class="chip">Ch 17: MRI Indications</span><span class="chip">Ch 17: MRI Sequences</span><span class="chip">Ch 17: Sulcation Clock</span><span class="chip">Ch 18: Hydrops</span><span class="chip">Ch 18: Rh &amp; Kell</span><span class="chip chip-more">+1 more</span></div>
+          <div class="card-meta">
+            <span><strong>7</strong> panels · <strong>4</strong> plates</span>
+            <span class="size-pill">36 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-06/">Read Volume 6 →</a>
+            <span class="visited-dot" data-visited="6" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="extended" data-vol="7" data-search="volume 7 vol 7 extended edition fetal arrhythmias &amp; fetal tumors / exit volume 7 (extra part ix) · chapters 19–20: fetal arrhythmias &amp; fetal tumors / exit read the electrical metronome of the fetal heart with m-mode and doppler, then outsmart vascular-steal tumors and plan life-saving exit deliveries. fetal medicine: a radiologist&#x27;s companion ch 19: m-mode &amp; pr ch 19: tachyarrhythmias ch 19: heart block ch 20: sct &amp; steal ch 20: vgam &amp; steal ch 20: rhabdomyoma &amp; exit">
+        <a class="card-cover-link" href="./volumes/vol-07/" aria-label="Open Volume 7: Fetal Arrhythmias &amp; Fetal Tumors / EXIT">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-07/vol7_cover.jpg" alt="Volume 7 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 7</span>
+            <span class="edition-badge badge-ext">Extended Edition</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Extended · Part IX · Ch 19–20</div>
+          <h2 class="card-title"><a href="./volumes/vol-07/">Fetal Arrhythmias &amp; Fetal Tumors / EXIT</a></h2>
+          <p class="card-hook">Read the electrical metronome of the fetal heart with M-mode and Doppler, then outsmart vascular-steal tumors and plan life-saving EXIT deliveries.</p>
+          <div class="chip-row"><span class="chip">Ch 19: M-Mode &amp; PR</span><span class="chip">Ch 19: Tachyarrhythmias</span><span class="chip">Ch 19: Heart Block</span><span class="chip">Ch 20: SCT &amp; Steal</span><span class="chip">Ch 20: VGAM &amp; Steal</span><span class="chip chip-more">+1 more</span></div>
+          <div class="card-meta">
+            <span><strong>7</strong> panels · <strong>4</strong> plates</span>
+            <span class="size-pill">36 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-07/">Read Volume 7 →</a>
+            <span class="visited-dot" data-visited="7" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-edition="extended" data-vol="8" data-search="volume 8 vol 8 extended edition fetal interventions, 3d/4d mastery &amp; alara safety volume 8 (extra part x) · chapters 21–22: fetal interventions, 3d/4d mastery &amp; alara safety master in-plane invasive needle mechanics, fetoscopic rescues, clinical 3d/4d ultrasound, acoustic artifact traps, and thermal safety indices. fetal medicine: a radiologist&#x27;s companion ch 21: amnio &amp; cvs ch 21: fetal therapy ch 22: 3d/4d mastery ch 22: artifacts ch 22: alara safety">
+        <a class="card-cover-link" href="./volumes/vol-08/" aria-label="Open Volume 8: Fetal Interventions, 3D/4D Mastery &amp; ALARA Safety">
+          <div class="cover-wrap">
+            <img src="./assets/images/vol-08/vol8_cover.jpg" alt="Volume 8 cover art" loading="lazy" decoding="async">
+            <span class="vol-pill">Vol 8</span>
+            <span class="edition-badge badge-ext">Extended Edition</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="part-label">Extended · Part X · Ch 21–22</div>
+          <h2 class="card-title"><a href="./volumes/vol-08/">Fetal Interventions, 3D/4D Mastery &amp; ALARA Safety</a></h2>
+          <p class="card-hook">Master in-plane invasive needle mechanics, fetoscopic rescues, clinical 3D/4D ultrasound, acoustic artifact traps, and thermal safety indices.</p>
+          <div class="chip-row"><span class="chip">Ch 21: Amnio &amp; CVS</span><span class="chip">Ch 21: Fetal Therapy</span><span class="chip">Ch 22: 3D/4D Mastery</span><span class="chip">Ch 22: Artifacts</span><span class="chip">Ch 22: ALARA Safety</span></div>
+          <div class="card-meta">
+            <span><strong>6</strong> panels · <strong>3</strong> plates</span>
+            <span class="size-pill">35 KB HTML</span>
+          </div>
+          <div class="card-actions">
+            <a class="open-btn" href="./volumes/vol-08/">Read Volume 8 →</a>
+            <span class="visited-dot" data-visited="8" hidden>Opened</span>
+          </div>
+        </div>
+      </article>
+    </section>
+    <div class="empty-state" id="emptyState">
+      No volumes matched your search. Try keywords like <strong>Doppler</strong>, <strong>MRI</strong>, <strong>Heart</strong>, <strong>Twins</strong>, <strong>PCPNDT</strong>, or <strong>ALARA</strong>.
+    </div>
+    <div class="info-strip">
+      <strong>Optimized for fast loading:</strong> Embedded base64 images and duplicated background audio were extracted into clean shared static assets — reducing total HTML payload from <strong>36.6 MB</strong> across single-file bundles to just <strong>536 KB</strong> across all 8 volume pages, with deduplicated media cached automatically by your browser.
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Fetal Medicine: A Radiologist's Companion · Volumes 1–8 · Built as a fast, zero-dependency static GitHub Pages library.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const resultNote = document.getElementById('resultNote');
+      const emptyState = document.getElementById('emptyState');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.style.display = q ? 'block' : 'none';
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchesEd = activeFilter === 'all' || card.dataset.edition === activeFilter;
+          const matchesQ = !q || card.dataset.search.includes(q);
+          const show = matchesEd && matchesQ;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+        resultNote.textContent = visible === cards.length
+          ? `Showing all ${visible} volumes — select any volume to start reading.`
+          : `Showing ${visible} of ${cards.length} volumes.`;
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+
+      // Track recently opened volumes in localStorage
+      try {
+        const visited = JSON.parse(localStorage.getItem('fetalmed_visited') || '{}');
+        document.querySelectorAll('.card a[href]').forEach((link) => {
+          link.addEventListener('click', () => {
+            const card = link.closest('.card');
+            if (!card) return;
+            visited[card.dataset.vol] = Date.now();
+            localStorage.setItem('fetalmed_visited', JSON.stringify(visited));
+          });
+        });
+        document.querySelectorAll('.visited-dot').forEach((el) => {
+          if (visited[el.dataset.visited]) el.hidden = false;
+        });
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

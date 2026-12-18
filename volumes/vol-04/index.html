@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fetal Medicine: A Radiologist's Companion — Volume 4 Motion Comic</title>
+<style>
+  :root {
+    --paper: #FBF9F4;
+    --paper-deep: #F2ECE0;
+    --surface: #FFFFFF;
+    --ink: #1A2228;
+    --ink-soft: #435059;
+    --teal: #0E6B74;
+    --teal-dark: #094D54;
+    --teal-soft: #E6F3F4;
+    --amber-bg: #FDF3D7;
+    --amber-border: #D49B2A;
+    --coral: #C84B31;
+    --coral-bg: #FCECE8;
+    --border: #D9D2C5;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(26, 34, 40, 0.08);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EAE4D8;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .app-shell {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 32px rgba(26, 34, 40, 0.14);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px 8px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .icon-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .icon-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .progress-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--paper-deep);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-width: 44px;
+    text-align: right;
+  }
+
+  .stage {
+    flex: 1;
+    padding: 12px 12px 84px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .panel.card-anim {
+    animation: panelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes panelEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .panel-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .panel-art-wrap {
+    position: relative;
+    background: #142026;
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+
+  .panel-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .sfx-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--coral);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    transform: rotate(4deg);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .panel-body {
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cover-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 2px 0 0;
+  }
+
+  .cover-hook {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--teal);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .start-btn:hover { background: var(--teal-dark); }
+
+  .narration-box {
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-border);
+    border-left: 4px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  .bubbles-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bubble {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.48;
+    position: relative;
+    max-width: 94%;
+    box-shadow: 2px 2px 0 rgba(26,34,40,0.12);
+  }
+
+  .bubble.left { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .bubble.right { align-self: flex-end; border-bottom-right-radius: 3px; background: var(--teal-soft); }
+
+  .speaker-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--teal);
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .bubble.right .speaker-pill { background: var(--ink); }
+
+  .beat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+
+  .beat-card.alert {
+    background: var(--coral-bg);
+    border-color: #E7BFB4;
+    border-top-color: var(--coral);
+  }
+
+  .beat-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 0 0 8px;
+  }
+
+  .beat-card.alert .beat-title { color: var(--coral); }
+
+  .beat-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .beat-list li::marker { color: var(--teal); font-weight: 700; }
+  .beat-card.alert .beat-list li::marker { color: var(--coral); }
+
+  .series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .series-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+  }
+
+  .series-row.current {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .series-badge {
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .series-row.current .series-badge { background: var(--teal); }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(251, 249, 244, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .nav-btn.primary {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hidden { display: none !important; }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 33, 0.55);
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    padding: 14px 16px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 17px;
+  }
+
+  .drawer-close {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    padding: 12px 14px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toc-item {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .toc-item.current {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+
+  .glossary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .glossary-term {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--teal-dark);
+    margin-bottom: 3px;
+  }
+
+  .glossary-def {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel.card-anim { animation: none; }
+    .progress-fill { transition: none; }
+  }
+
+  /* Series navigation injected cleanly */
+  .series-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.78rem;
+  }
+  .series-bar a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(14, 107, 116, 0.22);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .series-bar a:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+  .series-bar a.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .series-bar .vol-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .series-bar .vol-tag {
+    color: var(--ink-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .series-bar .vol-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="series-bar"><a href="../../">← All Volumes</a><span class="vol-tag">Volume 4 of 8 · 16 Panels</span><div class="vol-switch"><a href="../vol-03/">‹ Vol 3</a><a href="../vol-05/">Vol 5 ›</a></div></div>
+    <div class="topbar-row">
+      <div class="brand-title" id="topChapter">Fetal Medicine · Vol 4</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnGlossary" type="button" title="Plain-English Decoder">Decoder</button>
+        <button class="icon-btn" id="btnMode" type="button" title="Switch Card / Webtoon Scroll">Scroll</button>
+        <button class="icon-btn" id="btnSound" type="button" title="Toggle Soundtrack & SFX">Sound Off</button>
+        <button class="icon-btn" id="btnMenu" type="button" title="Jump to Chapter">Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 16</div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Panel navigation">
+    <button class="nav-btn" id="btnPrev" type="button">← Back</button>
+    <button class="nav-btn primary" id="btnNext" type="button">Next →</button>
+  </nav>
+</div>
+
+<div class="drawer-backdrop hidden" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Chapters">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 4 Chapters (16 Panels)</h2>
+      <button class="drawer-close" id="closeMenu" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+  </div>
+</div>
+
+<div class="drawer-backdrop hidden" id="glossaryDrawer" role="dialog" aria-modal="true" aria-label="Plain-English Decoder">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 4 Quick Decoder</h2>
+      <button class="drawer-close" id="closeGlossary" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="glossaryList"></div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none" src="../../assets/audio/bg-music.mp3"></audio>
+
+<script>
+const IMG_URIS = {"vol4_cover": "../../assets/images/vol-04/vol4_cover.jpg", "ch11_compartments": "../../assets/images/vol-04/ch11_compartments.jpg", "ch11_windows": "../../assets/images/vol-04/ch11_windows.jpg", "ch11_ladder": "../../assets/images/vol-04/ch11_ladder.jpg", "ch11_softmarkers": "../../assets/images/vol-04/ch11_softmarkers.jpg", "ch12_flightplan": "../../assets/images/vol-04/ch12_flightplan.jpg", "ch12_mdt": "../../assets/images/vol-04/ch12_mdt.jpg", "ch13_law": "../../assets/images/vol-04/ch13_law.jpg", "ch13_therapy_care": "../../assets/images/vol-04/ch13_therapy_care.jpg"};
+const PANELS = [{"id": "vol4-cover", "chapter": "Volume 4 \u00b7 Cover", "chapterShort": "Vol 4 Cover", "img": "vol4_cover", "isCover": true, "title": "Fetal Medicine: A Radiologist's Companion", "subtitle": "Volume 4 of 5 \u00b7 Part V: Genetics, Surveillance, Indian Law & Therapeutics", "hook": "Decode prenatal genetics, build exact week-by-week flight plans, master PCPNDT & MTP 2021 law, and deliver compassionate care \u2014 every rule from Pages 37\u201347.", "narration": "What this volume covers: Dr. Meera and resident Dr. Arjun master Part V (Chapters 11\u201313, Pages 37\u201347) \u2014 placental vs. fetal DNA tests, the 5-step genomic ladder, soft-marker likelihood ratios, exact follow-up schedules, the MDT roster, Indian statutory law, fetal therapy, and all 5 compassionate counselling scripts.", "seriesMap": [["Vol 1 (Done)", "Prologue + Parts I\u2013II (pp. 1\u201319): Five Questions, Early Pregnancy, 11\u201314w, Brain/Spine, Face/Airway, Heart/Thorax"], ["Vol 2 (Done)", "Part III (pp. 20\u201328): GI/Abdominal Wall, Kidneys/GU, Skeletal Dysplasias & Endemic Infections/Teratogens"], ["Vol 3 (Open)", "Part IV (pp. 29\u201336): Fetal Growth, TRUFFLE Dopplers, Twins & Placenta Accreta"], ["Vol 4 (Now)", "Part V (pp. 37\u201347): Prenatal Genetics, Serial Follow-Up Roadmap, MDT Roster, Indian Law, Fetal Therapy & Counselling"], ["Vol 5 (Next)", "Parts VI\u2013VII (pp. 48\u201380): Nomogram Atlas, All 60 Clinical Vignettes & Evidence Library"]]}, {"id": "ch11-1", "chapter": "Ch 11.1 \u00b7 Placenta vs. True Fetus", "chapterShort": "Ch 11: DNA Rooms", "img": "ch11_compartments", "sfx": "PGT-A TRAP!", "narration": "Prenatal genetics feels like alphabet soup \u2014 PGT-A, NIPT, CVS, CMA, WES, MLPA \u2014 until you view every test through three simple coordinates: WHICH tissue is sampled, WHAT zoom level (resolution) it sees, and WHICH gestational week allows safe biology.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Think of pregnancy as two rooms: the outer placental lobby (trophoblast) and the inner baby's sanctuary. PGT-A, NIPT/cfDNA, and CVS all sample the OUTER placental lobby \u2014 so a typo stuck only in the placenta (confined placental mosaicism, especially chr 16 & 7) or a vanished twin can fool them!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And amniocentesis steps right inside the inner room \u2014 harvesting actual shed fetal skin, urinary, airway cells, and viral particles from fetal urine!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Exactly! And remember the First Rule of PGT-A: an IVF embryo labeled 'euploid' only had whole-chromosome chapters checked (~5\u201310 Mb). It is NEVER cleared of heart defects, spina bifida, 22q11.2 microdeletions, Noonan variants, or Beckwith-Wiedemann overgrowth!"}], "cards": [{"title": "Two Biological Compartments & The First Rule of PGT-A", "items": ["Placental / Trophoblast Compartment (PGT-A, NIPS/cfDNA, CVS): PGT-A biopsies Day-5 outer trophectoderm; NIPS/cfDNA sequences fragmented placental DNA in maternal blood; CVS aspirates placental villi. All share vulnerability to Confined Placental Mosaicism (CPM \u2014 especially chr 16 & 7) and vanishing-twin DNA.", "True Fetal Compartment (Amniocentesis): Harvests desquamated fetal skin, urinary tract, and airway epithelial cells \u2014 plus shed fetal viral particles in urine for late-2nd-trimester infections. Gold standard when CPM, twin discordance, or maternal cell contamination clouds results.", "First Rule of PGT-A Pregnancies: PGT-A resolves ~5\u201310 Mb whole-chromosome copy changes only \u2014 misses 22q11.2 microdeletions, single-gene mutations, 11p15.5 Beckwith-Wiedemann epigenetic overgrowth (higher after ART), and non-genetic structural defects. Every IVF/PGT-A singleton STILL requires full 11\u201313+6w NT + preeclampsia screen, 18\u201322w TIFFA, and fetal echo. If NT >=3.5 mm or any defect appears, go straight to diagnostic CVS/amnio with CMA!"]}]}, {"id": "ch11-2", "chapter": "Ch 11.2 \u00b7 Screening Windows & NT Gate", "chapterShort": "Ch 11: Screens", "img": "ch11_windows", "sfx": "NT >= 3.5 mm!", "narration": "Each screening blood test is like a timed tollgate \u2014 miss the week window or use a screening test when an ultrasound already shows a red flag, and you waste precious weeks.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "So if a baby has NT 3.8 mm at 12 weeks, shouldn't we do NIPT first to spare the mother an invasive procedure?"}, {"speaker": "Dr. Meera", "side": "left", "text": "NEVER! Crossing NT >=3.5 mm (>99th centile) moves the baby out of screening and straight into structural-genetic diagnosis. NIPT only checks a few common chromosomes and misses 15\u201330% of pathogenic microdeletions and single-gene syndromes like Noonan!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Even better news for parents: if direct CVS (QF-PCR + SNP-CMA) returns normal AND the 16w, 20w, and 23\u201325w Echo/TIFFA show the fluid has resolved, about 95% of those babies do wonderfully!"}], "cards": [{"title": "Gestational Screening Windows \u2014 Thresholds & Critical Traps", "items": ["1st-Tri Combined Screen (NT + PAPP-A + free beta-hCG | 10+0 to 13+6w, CRL 45\u201384 mm): Universal screen for aneuploidy + preterm preeclampsia (UtA PI + MAP + PAPP-A/PlGF). Low (<1:1000) -> 19\u201320w TIFFA; Intermediate (1:251\u20131:1000) -> add NB/TR/DV, then NIPS or Quad+TIFFA; High (>=1:250) -> early anatomy + CVS (~1:250 loss) vs NIPS if anatomy strictly normal. PAPP-A <0.5 MoM -> 3rd-tri FGR surveillance. TRAP: Never >13+6w (CRL >84 mm); never blood-screen NT >=3.5 mm alone.", "Quadruple Screen (AFP, total hCG, uE3, Inhibin-A | 15+0 to 20+0w, ideal 16\u201318w): ONLY for missed 1st-tri screen (or intermediate FTS when cfDNA unaffordable). T21 sensitivity ~75\u201381%; MSAFP >=2.5 MoM flags open NTD / ventral wall defect. TRAP: Never >=20+0w, never duplicate after FTS (unless formal integrated protocol), never offer if any structural anomaly exists.", "NIPS / cfDNA (>=10+0w): >99% T21, ~98% T18, ~90\u201399% T13 ONLY when anatomy normal & NT <3.5 mm. Every high-risk call MUST be confirmed by CVS/amnio before irreversible action. Low fetal fraction (<4%, high BMI/heparin) carries higher T13/T18/triploidy risk -> US + genetics review. TRAP: Never substitute when NT >=3.5 mm, any major defect (misses 15\u201330% CNVs/monogenics), or >=2 soft markers. PCPNDT: Never disclose sex-chromosome calls for sex selection!"]}, {"title": "The NT >= 3.5 mm (>99th Centile) Escalation Protocol", "type": "alert", "items": ["Risk Jump: NT 3.5\u20134.4 mm -> ~20% aneuploidy & 30 major defects/1,000; NT >=6.5 mm -> 65% aneuploidy & 125 major defects/1,000.", "Protocol: Immediate 1st-tri anatomy audit + direct CVS (<14w) for rapid QF-PCR + first-tier SNP-CMA (with DNA storage) -> 16w early anomaly -> 18\u201320w TIFFA + mandatory two-stage Fetal Echo (18\u201320w & 23\u201325w).", "Outcome Split: If karyotype/CMA & serial scans normalize as NT resolves -> ~95% favorable outcome. If edema/hydrops persists -> TORCH/Parvo B19 + RASopathy/Noonan/monogenic WES (~10% perinatal loss/syndrome risk; 3\u20135% neurodevelopmental delay in euploid persistent-thickening survivors)."]}]}, {"id": "ch11-3", "chapter": "Ch 11.3 \u00b7 CVS, Amnio & Infection PCR Clocks", "chapterShort": "Ch 11: Invasive", "img": "ch11_compartments", "sfx": "TIMING LAW!", "narration": "Sampling too early risks injuring the baby or getting a false-negative infection test because fetal kidneys haven't started excreting virus into the amniotic fluid yet.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Two absolute 'never-before' floors: NEVER do CVS before 10+0w (Indian tertiary floor >=11+0w, avoids limb/jaw defects) and NEVER do amniocentesis before 15+0w (ideally >=16+0w, avoids fetal loss and clubfoot)."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And why do we wait until BOTH 20\u201321 weeks AND 6\u20138 weeks after a mother's CMV infection before tapping amniotic fluid?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Because the virus must cross the placenta, infect the baby, and get filtered out by maturing fetal kidneys into urine! Tap too early and the water looks falsely clean \u2014 catastrophic false reassurance!"}], "cards": [{"title": "CVS vs Amniocentesis Safety & Mandatory Rh Protocol", "items": ["CVS (11+0 to 13+6w, strictly <14w): Never <10+0w (oromandibular-limb hypogenesis); Indian floor >=11+0w. Loss ~0.5% (~1 in 250). Always pair villi with maternal EDTA blood for STR Maternal Cell Contamination (MCC) exclusion (vital for HBB beta-thalassemia, SMN1 SMA, CFTR). If 1\u20132% CPM mosaicism with normal anatomy -> confirm via amniocentesis >=15\u201316w.", "Amniocentesis (>=15+0w, ideally >=16+0w): Never <15+0w (elevates fetal loss & talipes equinovarus). Loss ~0.2\u20130.3%. Discard first 1\u20132 mL to avoid maternal skin/decidual contamination.", "Mandatory Rh Protocol: Check maternal & paternal Rh group + Indirect Coombs Test (ICT); give 300 mcg Anti-D immunoglobulin IM within 72 hours to EVERY unsensitized Rh-negative mother undergoing CVS or amniocentesis."]}, {"title": "Infectious & Biochemical Amniotic Fluid Timing Clocks", "type": "alert", "items": ["CMV PCR: Wait until BOTH >=20\u201321 weeks gestation AND >=6\u20138 weeks post-maternal seroconversion.", "Toxoplasma PCR: Wait until >=18 weeks AND >=4 weeks post-infection.", "Varicella-Zoster PCR: Allow >=5 weeks post-maternal rash.", "Non-Visualized Gallbladder (NVFGB) Amniotic GGT: Sample <=22 weeks BEFORE normal physiologic GGT decline!"]}]}, {"id": "ch11-4", "chapter": "Ch 11.3 \u00b7 The 5-Step Genomic Ladder", "chapterShort": "Ch 11: Assays", "img": "ch11_ladder", "sfx": "ZOOM IN!", "narration": "Think of DNA as a giant library: QF-PCR counts the bookshelves in 48 hours; Karyotype checks if two shelves got glued together; SNP-CMA spots ripped-out paragraphs; Trio Exome catches single-letter spelling typos; and targeted MLPA/methylation unlocks secret sticky-note switches that even Exome can't read!", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "If QF-PCR already confirms Trisomy 21 in 48 hours, why do we still bother running a slow 14\u201321 day G-banded Karyotype?"}, {"speaker": "Dr. Meera", "side": "left", "text": "To protect the couple's NEXT pregnancy! Neither QF-PCR nor CMA can tell a random free Trisomy 21 (~1% recurrence) from an inherited balanced Robertsonian translocation t(14;21) or t(13;14) carrying 10\u201315% \u2014 or even 100% \u2014 recurrence!"}, {"speaker": "Dr. Meera", "side": "left", "text": "And never be lulled by a 'normal CMA + Trio WES' when the baby looks like Beckwith-Wiedemann, SMA, or Fragile-X \u2014 sequencing STILL has blind spots that require targeted MLPA or TP-PCR!"}], "cards": [{"title": "Exact 5-Step Genomic Assay Ladder (Turnaround, Yield & Blind Spots)", "items": ["1. QF-PCR / FISH (24\u201372 hours): Rapid quantitative counting of chr 21, 18, 13 (+ 22q11.2 FISH for conotruncal CHD or absent thymus; honor PCPNDT on X/Y reporting). Vital near 20w/24w legal deadlines. Blind spot: misses balanced translocations & rare CNVs.", "2. G-Banded Karyotype (14\u201321 days): Mandatory whenever QF-PCR detects T21 or T13 \u2014 separates sporadic free trisomy (~1% recurrence) from inherited Robertsonian translocation t(14;21) / t(13;14) (10\u201315% or 100% recurrence).", "3. Chromosomal Microarray \u2014 SNP-CMA (7\u201314 days): First-tier test (ICMR/SIAMG, ISUOG, ACOG) for >=1 major anomaly or NT >=3.5 mm. Adds +5\u20138% yield over normal karyotype (+10\u201315% in conotruncal CHD); detects UPD16 (post-CPM) & Regions of Homozygosity (ROH) in consanguineous Indian families. Blind spot: misses point mutations, balanced rearrangements, methylation & triplet repeats.", "4. Trio Prenatal Exome \u2014 pES / Trio WES (10\u201321d rapid): Second-tier (or urgent parallel near 20\u201324w in consanguineous lethal dysplasias/NIHF) via Clinical Genetics with fetal DNA + both parents' blood. High yield in skeletal dysplasias, multiple anomalies, NIHF, severe CNS/callosal/posterior fossa, FADS/arthrogryposis. Blind spot: STILL misses SMN1 exon 7 deletions, Fragile-X CGG repeats, & 11p15.5 BWS methylation!", "5. Targeted Monogenic & Methylation Assays (5\u201314 days): 11p15.5 MS-MLPA + CDKN1C (euploid liver omphalocele/macrosomia BWS), SMN1/SMN2 MLPA (SMA), FMR1 TP-PCR (Fragile-X), HBB / HBA1/HBA2 PCR (thalassemias), FGFR3 (achondroplasia/thanatophoric), DMD MLPA (archived cleanly with Form F)."]}]}, {"id": "ch11-5", "chapter": "Ch 11.4 \u00b7 Soft Marker Triage (SMFM #57)", "chapterShort": "Ch 11: Soft Markers", "img": "ch11_softmarkers", "sfx": "LR MATH!", "narration": "A 'soft marker' is not a structural birth defect \u2014 it's a subtle visual clue that multiplies background Down syndrome risk up OR down. When ZERO soft markers are seen on a careful mid-trimester scan, the negative likelihood ratio (0.13, or 0.09 with short humerus) slashes T21 risk 3- to 10-fold (e.g. a 35-year-old's 20w baseline risk drops from 1 in 302 to 1 in 838)!", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "So an isolated bright spot in the heart (EIF) has an isolated LR of 0.95 \u2014 basically neutral! We don't order NIPT, amnio, or fetal echo if her first-trimester screen was low-risk!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Spot on! Compare that to an isolated unossified nasal bone (LR 6.58), ARSA (3.94), mild ventriculomegaly (3.81), thickened nuchal fold >=6.0 mm (3.79), or 2+ soft markers together (multiplicative!)."}, {"speaker": "Dr. Meera", "side": "left", "text": "And don't forget Echogenic Bowel (LR 1.65): even if NIPT is negative, you STILL must run the non-aneuploidy workup \u2014 CMV, VDRL, CFTR, parental HPLC, and 28w/32w FGR Dopplers!"}], "cards": [{"title": "Low / Neutral Isolated-LR Markers (18\u201323w \u00b7 Agathokleous & SMFM #57)", "items": ["EIF (DR 24.4%/FPR 3.9% | Pooled +LR 5.83 | Isolated +LR 0.95 neutral): Low-risk FTS/NIPS -> reassure normal variant (NO NIPT/amnio/echo). Unscreened -> offer NIPS or 16\u201318w Quad; no echo if 4CV/outflows/3VT normal.", "Mild Hydronephrosis UTD A1 (4\u2013<7 mm | DR 13.9%/FPR 1.7% | Pooled 7.63 | Isolated 1.08): NO aneuploidy test if screened; unscreened -> NIPS/Quad. Mandatory 1 repeat scan >=32w + postnatal US >48h.", "Choroid Plexus Cyst (CPC, isolated | Neutral; T18 only if anomalies): Low-risk -> reassure, NO repeat scan. Unscreened -> NIPS; verify open hands (not clenched) & normal heart.", "Short Femur / Humerus (<5th, -2 to -3 SD, normal shape | FL 27.7%/6.4%, Pooled 3.72, Isolated 0.61; HL 30.3%/4.6%, Pooled 4.81, Isolated 0.78): NO invasive test solely for mild lag. Measure BOTH femora (exclude PFFD!), check UtA PI + AC (early FGR), parental heights, 28\u201330w growth/skeletal check.", "Single Umbilical Artery (SUA, isolated | Minimal risk): NO aneuploidy testing; detailed renal/heart sweep + 28\u201332w & 36w growth scans for late SGA."]}, {"title": "Higher-LR & Mandatory Workup Soft Markers", "type": "alert", "items": ["Echogenic Bowel (4-rule TA 3.5 MHz, THI OFF | DR 16.7%/FPR 1.1% | Pooled 11.44 | Isolated 1.65): Skip T21 amnio if cfDNA negative, BUT mandatory even if NIPT negative -> maternal CMV IgG/IgM+avidity, VDRL, CFTR, parental HPLC (thalassemia) + 28w/32w FGR/Doppler.", "Thickened Nuchal Fold (>=6.0 mm | DR 26.0%/FPR 1.0% | Pooled 23.30 | Isolated 3.79): Screened -> offer Amnio CMA or NIPS + Detailed Fetal Echo (CHD/Noonan). Unscreened -> Amnio (QF-PCR+CMA) + Fetal Echo.", "Mild Ventriculomegaly (10.0\u201312.0 mm | DR 7.5%/FPR 0.2% | Pooled 27.52 | Isolated 3.81): Targeted TA+TVS NSG + Amnio (CMA + CMV/Toxo PCR) + 26\u201330w Fetal MRI (screened or unscreened).", "ARSA (DR 30.7%/FPR 1.5% | Pooled 21.48 | Isolated 3.94): Screened -> reassure vs NIPS/CMA + inspect thymus (22q11.2 if hypoplastic). Unscreened -> NIPS vs Amnio (QF-PCR+CMA for T21 & 22q11.2) + detailed Echo.", "Unossified / Hypoplastic Nasal Bone (DR 59.8%/FPR 2.8% | Pooled 23.27 | Isolated 6.58): Screened -> recalculate risk / offer NIPS (or optional CMA), compare to Indian NB centiles. Unscreened -> NIPS or Amnio (QF-PCR+CMA) promptly.", "Two or More Soft Markers (Multiplicative / High): Screened -> genetic counseling for Amnio (QF-PCR+CMA) vs NIPS. Unscreened -> Diagnostic Amniocentesis (QF-PCR+CMA) recommended."]}]}, {"id": "ch12-1", "chapter": "Ch 12.1 \u00b7 The Flight-Plan Philosophy", "chapterShort": "Ch 12: Timing", "img": "ch12_flightplan", "sfx": "NO 'SOS'!", "narration": "Writing 'repeat scan after some time' or 'review SOS' is how hospitals either waste a family's money or miss silent deterioration. A tertiary fetal medicine report is a flight plan: WHY we repeat, WHICH exact week catches the biological turning point, HOW MANY scans, and WHAT triggers escalation.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Every organ has its own biological reveal date! The brain's corpus callosum finishes elongating after 20\u201322w, and cortical folds (Sylvian opercularization, calcarine/central sulci) bloom between 24 and 30 weeks."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And in the heart, a borderline narrow aortic arch at 19\u201320w can look harmless until right-heart dominance grows \u2014 revealing true Coarctation at 23\u201325w or 30\u201332w!"}, {"speaker": "Dr. Meera", "side": "left", "text": "While >90% of posterior low-lying placentas lift cleanly out of the way by 32 weeks as the lower uterus stretches \u2014 sparing moms needless C-section fear!"}], "cards": [{"title": "Developmental Timing Logic Across Four Organ Systems", "items": ["Brain (q2\u20134w NSGs + 26\u201330w MRI): Corpus callosum splenium finishes >20\u201322w; primary/secondary sulcation blooms 24\u201330w. Post-hemorrhagic or viral white-matter cavitation after monochorionic single-twin demise takes 3\u20134 weeks to appear on MRI. Chervenak microcephaly rule: repeat in 3\u20134 weeks whenever HC drops >2 SD below mean.", "Heart (Mandatory 23\u201325w Repeat Echo + 30\u201332w Arch/Septal Check): Rising RV dominance unmasks borderline aortic arch asymmetry (isthmus Z -1.4 to -1.8), mild AS/PS, or small VSDs into true Coarctation (Z <-2.0, contraductal shelf, reversed arch flow) by 23\u201325w or 30\u201332w. Maternal PGDM/GDM septal hypertrophy peaks >30\u201332w; maternal anti-SSA/Ro targets the fetal AV node maximally at 16+0 to 26+0w.", "Placenta (32w & 36w TVUS): Lower uterine segment elongation lifts >90% of uncomplicated posterior low-lying placentas clear (>=20 mm) by 32w; 36w confirms true persisting previa or vasa previa route.", "Cervix (q1\u20132w from 14\u201324w ONLY): Internal os cannot be reliably separated from developing isthmus before 14+0w, and routine asymptomatic screening stops after 24+0w when cerclage eligibility closes."]}]}, {"id": "ch12-2a", "chapter": "Ch 12.2 \u00b7 Master Schedule: Brain, Heart & Kidneys", "chapterShort": "Ch 12: Schedule 1", "img": "ch12_flightplan", "narration": "Here is the first half of the Master Serial Follow-Up Roadmap \u2014 exact modalities, gestational weeks, total repeat counts, and discharge vs. escalation triggers for Brain, NT, Heart, Autoimmune Block, and Kidneys.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Look at maternal Anti-SSA/Ro antibodies: start Hydroxychloroquine 400 mg/day before 10 weeks, then check mechanical PR interval weekly from 16+0 to 26+0w and biweekly 26\u201332w!"}, {"speaker": "Dr. Meera", "side": "left", "text": "And notice UTD A1 mild kidney fullness: just ONE prenatal repeat scan at >=32w plus postnatal ultrasound AFTER 48\u201372 hours (once newborn hydration kicks in). Contrast that with UTD A2\u20133 or MCDK, which gets q3\u20134w scans!"}], "cards": [{"title": "Master Serial Follow-Up Roadmap (Rows 1\u20136)", "items": ["Unclear CSP / Mild-Mod VM (10\u201315 mm) / ACC / Posterior Fossa (BPC/VH/DWM): TA + High-Freq 3D TVS NSG + 1.5T Fetal Brain MRI (no gadolinium). Initial NSG 18\u201322w; repeats q2\u20134w (22\u201324w, 26\u201328w, 32w); MRI 26\u201330w (>=18w if <24w legal window) [2\u20134 NSGs + 1 MRI]. Escalate if VM >15 mm, delayed sulcation/opercularization, 4VI <1, or CMV PCR+ -> urgent Ped Neuro/Neurosurg; normalizing BPC -> standard care.", "Isolated HC <= -2 SD (Microcephaly Watch): Detailed NSG + repeat biometry at baseline + 3\u20134 weeks [1\u20132 scans]. Crossing <=-3 SD, sloping forehead, or abnormal sulci -> CMA/WES + TORCH + Fetal MRI.", "1st-Tri NT >=3.5 mm (>99th) with Normal CVS CMA: 16w early anomaly -> 18\u201320w TIFFA + Echo -> Mandatory 23\u201325w Repeat Echo (q4w if edema persists) [3 scheduled scans]. Resolved & normal -> ~95% favorable; persistent hydrops -> RASopathy WES.", "Small Muscular VSD / Borderline CoA / Mild AS-PS / PGDM: Baseline 18\u201320w -> MANDATORY 23\u201325w Repeat Echo (+ 30\u201332w for PGDM septal HCM or borderline CoA) [2 Echoes; 3 for PGDM/CoA]. Closed muscular VSD -> discharge from Cardiac MDT; CoA (Z <-2, shelf, arch reversal) or restrictive FO (>100 cm/s) -> q2\u20134w to 38w + Cardiac Delivery.", "Maternal Anti-SSA (Ro) / Anti-SSB (La): Mechanical PR interval (MV/Ao or SVC/Ao Doppler) weekly 16+0\u201326+0w, biweekly 26\u201332w [10\u201312 checks]. Start HCQ 400 mg/d <10w; PR >150 ms / 2:1 -> urgent Cardiology (dexamethasone eval); CAVB <55 bpm + hydrops -> tertiary pacemaker birth.", "Renal UTD A1 vs A2\u20133 / Unilateral MCDK / Duplex: UTD A1 -> 1 scan >=32w + postnatal US >48\u201372h [1 prenatal]. A2\u20133 / MCDK -> q3\u20134w (24w, 28w, 32w, 36w) [3\u20134 scans]. Escalate if APRPD >14 mm, ratio >2.1, or prolapsing ureterocele causing megacystis + oligo -> urgent Ped Urology."]}]}, {"id": "ch12-2b", "chapter": "Ch 12.2 \u00b7 Master Schedule: Placenta, FGR & Twins", "chapterShort": "Ch 12: Schedule 2", "img": "ch12_flightplan", "sfx": "EXACT WEEKS!", "narration": "Here is the second half of the Master Roadmap \u2014 Placenta & Cervix, Barcelona Stage I\u2013IV Growth Restriction, DCDA/MCDA/MCMA Twins, High-BMI callbacks, Parvovirus B19, and CMV.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Notice how twin surveillance splits cleanly by placenta sharing: DCDA twins scan q4w from 20w (~5 scans), MCDA twins scan STRICTLY q2w from 16+0w (10\u201311 scans, or weekly if NT >20% discordance or Stage I), and MCMA twins scan weekly with inpatient care at 26\u201328w!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "And for a suboptimal high-BMI TIFFA, we do 1 targeted completion scan in 1\u20132 weeks (before 24w) \u2014 and if views stay obscured, we honestly document the exact non-visualized planes!"}], "cards": [{"title": "Master Serial Follow-Up Roadmap (Rows 7\u201311)", "items": ["Low-Lying Placenta (<20 mm) / Previa / Vasa Previa / PAS: Empty-bladder TVUS + internal os color sweep at 32w; if still <20 mm/covering os, repeat 36w TVUS (+ CL <=31 mm) [1\u20132 TVUS]. PAS: q2\u20133w + MRI if posterior. Persisting <10\u201320 mm/previa at 36w -> CS 36\u201337w; any vessel <20 mm = Vasa Previa (CS 34\u201336w); PAS -> 34\u201335+6w planned CS-hysterectomy.", "Short Cervix (TVCL <=25 mm, 14\u201324w): Empty-bladder TVCL q1\u20132w from 16w through 24+0w (never <14w) [2\u20134 checks]. Prior PTB + CL <25 mm -> cerclage <24w + vaginal progesterone 200 mg HS; CL <=15 mm w/ sludge/prolapsing membranes -> STAT inpatient steroids.", "SGA vs Barcelona Stage I\u2013IV FGR: Interval growth (>=2w) + UA/MCA/CPR/DV Dopplers. SGA: q2\u20133w (38\u201339w birth); Stage I (CPR <5th): weekly (37\u201338w); Stage II (AEDF): 2\u20133x/wk (32\u201334w); Stage III (REDF): daily inpatient (30\u201332w). Stage IV (DV absent/reversed a-wave, BPP <=4, terminal MCA pseudo-normalization) -> IMMEDIATE CS + MgSO4 (<32w) + steroids (24\u201334w).", "Multiple Gestations (DCDA / MCDA / MCMA): Biometry, bladders, DVP, UA/DV + MCA-PSV (>=20w). DCDA: q4w from 20w (~5); MCDA: strict q2w from 16+0w (10\u201311; weekly if NT >20% discordance/Stage I); MCMA: weekly -> inpatient 26\u201328w. TTTS II\u2013IV (<26w) -> STAT Laser; TAPS (>1.5 / <1.0 MoM) -> weekly MCA-PSV/IUT; MC sIUFD -> Brain MRI 3\u20134w post-demise.", "Suboptimal High-BMI TIFFA / Parvo B19 / CMV: BMI incomplete TIFFA -> 1 targeted repeat in 1\u20132w (<24w), document exact unseen views if persistent. Parvo B19 -> weekly MCA-PSV x 8\u201312w (>1.50 MoM -> STAT IUT). CMV -> q2\u20133w NSG (4\u20135) + 28\u201332w MRI."]}]}, {"id": "ch12-3", "chapter": "Ch 12.3 \u00b7 The MDT Activation Roster", "chapterShort": "Ch 12: MDT", "img": "ch12_mdt", "sfx": "ASSEMBLE!", "narration": "Not every finding needs six specialists in a room \u2014 and some emergencies need them within 10\u201315 minutes. Here is the exact 10-category Indian tertiary MDT Activation Roster.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Think of MDT activation like hospital triage colors: Green (NO MDT) for benign variants like isolated EIF, CPC, UTD A1, or constitutional SGA; Amber (CONDITIONAL within 72h) for unscreened SUA, unossified NB, mild FL -2 SD, or true knot."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And Red (YES \u2014 Prompt, Urgent, or STAT 10\u201315 min Read-Back) for major organ defects, EXIT airway lesions, fetal therapy emergencies, and same-day lethal-anomaly Board or Hospice care!"}], "cards": [{"title": "Routine, Conditional & Organ-System MDT Rosters", "items": ["NO MDT (Routine): Normal scan, isolated EIF, isolated CPC, UTD A1, constitutional SGA -> Primary OB + Fetal Med written reassurance (UTD A1 gets >=32w scan + postnatal US >48h).", "CONDITIONAL (72h if unscreened): Isolated SUA, isolated unossified NB (low-risk FTS), mild FL -2 SD, true knot -> Fetal Med +/- Clinical Genetics (NIPS/Quad if unscreened); escalate only if co-anomalies/FGR/positive screen.", "Major CHD (HLHS, d-TGA, TOF/PA, AVSD, CoA, TAPVC), Severe Arrhythmia, Ductal Constriction [YES \u00b7 Prompt\u2013STAT]: Fetal Med + Ped Cardiology + CTVS + Genetics + Level III NICU -> PGE1 / immediate BAS (d-TGA, HLHS w/ restrictive FO) / TAPVC plan, 38\u201339w cardiac-center birth.", "CNS (VM >=10 mm, ACC, DWM/Joubert, Open MMC, Vein of Galen, HPE) [YES \u00b7 Urgent/Prompt, <24w if severe]: Fetal Med + Ped Neuro + Ped Neurosurg + Fetal MRI + Genetics (+ Endo/Ophth for SOD) -> VP shunt/ETV vs fetal MMC surgery (<25+6w), MRI prognosis, pre-labor CS if macrocephaly/open NTD.", "Airway/Thorax (Giant Cervical Mass, CHAOS, Severe Micrognathia, CDH, CPAM CVR >1.6) [YES \u00b7 Urgent/Prompt 20\u201334w]: Fetal Med + Ped ENT + Ped Surgery + OB/Ped Anesthesia (EXIT) + Level III NICU -> EXIT-to-Airway CS vs immediate non-bag-mask intubation / HFOV / ECMO (CDH)."]}, {"title": "GI, Renal, Skeletal, STAT Emergency & Hospice MDT Rosters", "type": "alert", "items": ["GI/Wall/Liver (Omphalocele, Gastroschisis, GI Atresia, Complex Meconium Peritonitis, Hepatic Tumor) [YES \u00b7 Prompt; STAT if volvulus]: Fetal Med + Ped Surgery + Genetics (BWS/CFTR) + Level III NICU (+ IR/Hematology if Kasabach-Merritt) -> sterile wrap/silo vs elective CS (>5 cm liver omphalocele), BWS hypoglycemia guard.", "Renal (UTD A2\u20133, Solitary Kidney w/ UTD, LUTO, Bladder Exstrophy, ARPKD/ADPKD/MKS) [YES \u00b7 Prompt\u2013Urgent]: Fetal Med + Ped Urology + Ped Nephrology + Genetics (+ Adult Nephrology for familial ADPKD) -> prophylactic antibiotics, postnatal <48h US/VCUG/MAG3, PLUTO VAS vs renal prognosis.", "Skeletal (TD, OI, Achondroplasia, Larsen, SRPS), Bilateral CTEV, FADS [YES \u00b7 Prompt\u2013Urgent]: Fetal Med + Genetics (Trio WES/FGFR3) + Ped Ortho + Anesthesia (C-spine in Larsen; maternal pelvis in achondroplasia) -> pre-formalin DNA + babygram + autopsy if lethal; Ponseti <2w (CTEV); maternal anti-AChR (FADS).", "STAT Fetal Therapy / Maternal Crisis (Fetal Anemia IUT, TTTS/TRAP/TAPS, PAS/Vasa Previa, Abruption, HELLP, CSP, UAT) [YES STAT \u00b7 IMMEDIATE 10\u201315 min Read-Back]: Fetal Therapy (IUT/Laser/RFA) + High-Risk MFM + IR + Gynec Surg/Urology + Blood Bank + Level III NICU -> immediate OT/transfer, massive transfusion protocol (PAS/abruption), NO blind D&C!", "Lethal / Profoundly Disabling Anomaly >24+0w OR Unexplained Stillbirth/Hospice [YES \u00b7 Urgent Same-Day]: Fetal Med + OB + Genetics + State/UT MTP Medical Board (3d/5d) OR Perinatal Hospice + Bereavement + Pathology -> strictly non-directive presentation of BOTH lawful Board review AND comfort care ('no CS for fetal distress' + pre-formalin DNA + babygram + autopsy)."]}]}, {"id": "ch13-1", "chapter": "Ch 13.1 \u00b7 The PCPNDT Act: Zero Compromise", "chapterShort": "Ch 13: PCPNDT", "img": "ch13_law", "sfx": "ZERO COMPROMISE!", "narration": "Clinical brilliance collapses if a radiologist slips on Indian statutory law. Under India's PCPNDT Act (1994, amended 2002/2003; Form F revised via G.S.R. 77(E) 2014; training via G.S.R. 13(E)), three ironclad duties govern EVERY single obstetric scan without exception.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Never treat Form F as boring clerical paperwork! In FOGSI v. Union of India (Supreme Court, 2019), the Supreme Court upheld Section 4(3) and Form F record-keeping as constitutional and substantive."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And even casual well-meaning phrases like 'he is kicking well,' 'good news for the family,' pink/blue stickers, or casually mentioning normal scrotal/labial anatomy break Sections 5(2) and 6!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Even for DSD, LUTO/PUV, fetal ovarian cyst, or X-linked testing (DMD, X-linked hydrocephalus), write strictly sex-neutral language: 'genitourinary tract shows...' and 'clinically indicated X-linked molecular analysis documented per Form F.'"}], "cards": [{"title": "Three Statutory PCPNDT Duties & Penal Consequences", "type": "alert", "items": ["1. Absolute Prohibition (Sections 5(2) & 6): Never conduct US to determine fetal sex or communicate sex 'by words, signs, symbols, or any other manner.' Zero pronouns, zero stickers, zero hints. Strict sex-neutrality even in DSD, LUTO/PUV, ovarian cyst, or X-linked monogenic workups (DMD, X-linked hydrocephalus).", "2. Form F Completeness & Monthly Audit (Sec 4(3) Proviso, Rules 9 & 10): Completed Form F BEFORE every scan \u2014 Sec A (clinic/patient ID, parity & ages of living sons/daughters, referral/self-referral justification), Sec B (permissible non-invasive indications), Sec C (invasive procedures), Sec D (dual signed declarations by woman & doctor). Upheld in FOGSI v. Union of India (SC, 2019). Retain Form F, referral slips, consents & images >=2 years (or until legal disposal); file monthly returns to District Appropriate Authority by the 5th of next month; display bilingual warning placard (Rule 17); issue complete report with PCPNDT non-disclosure declaration immediately.", "3. Penal Consequences (Section 23): 1st contravention -> up to 3 years imprisonment + Rs. 10,000 fine. Subsequent offenses -> up to 5 years + Rs. 50,000 fine, plus mandatory State Medical Council suspension/removal reporting (Section 23(2))."]}]}, {"id": "ch13-2", "chapter": "Ch 13.2 \u00b7 MTP Amendment Act 2021", "chapterShort": "Ch 13: MTP 2021", "img": "ch13_law", "sfx": "STAY NEUTRAL!", "narration": "India's MTP Amendment Act 2021 (G.S.R. 730(E)) divides pregnancy into four clear statutory gestational gates \u2014 and imposes one cardinal reporting rule on every radiologist.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "If I diagnose anencephaly at 19 weeks or a lethal dysplasia at 25 weeks, should I conclude my report with 'Advise MTP'?"}, {"speaker": "Dr. Meera", "side": "left", "text": "NEVER! That is the Cardinal Reporting Law: an imaging report MUST NEVER write 'Advise MTP' or 'Recommend termination.' State the exact diagnosis, severity, prognostic spectrum, and gestational bracket neutrally \u2014 reproductive choice belongs strictly to the parents, treating obstetrician, and (past 24w) the statutory Medical Board."}], "cards": [{"title": "MTP Amendment Act 2021 (G.S.R. 730(E)) \u2014 All 4 Statutory Brackets", "items": ["<= 20w 0d | 1 RMP (Sec 3(2)(a)): Risk to woman's life/physical/mental health (incl. contraceptive failure for any woman/partner) or substantial fetal abnormality. Report: state exact structural/genetic diagnosis, prognosis & urgent OB/subspecialty review so CVS/CMA finishes cleanly.", "> 20w 0d to 24w 0d | >= 2 RMPs (Sec 3(2)(b) & Rule 3B(f)): Restricted to 7 categories \u2014 principally Rule 3B(f) substantial risk of incompatibility with life or serious physical/mental handicap (plus assault survivors, minors, marital/relationship status change per SC 2022 X v. Principal Secretary NCT Delhi, major physical/mental disability, humanitarian emergencies). Report: expedite Echo/NSG/MRI & rapid QF-PCR+CMA, clearly documenting GA margin before 24+0w.", "> 24w 0d (no upper ceiling) | State / UT Medical Board (Sec 3(2B) & Rule 3A): Strictly for 'substantial fetal abnormalities' evaluated by Board (Gynecologist, Pediatrician, Radiologist/Sonologist & notified specialists). Board must examine & submit Form D within 3 days and ensure termination (if approved) within 5 days. Report: frame prognosis objectively ('lethal/severe substantial abnormality' vs 'potentially correctable'), refer non-directively to OB & Board alongside equally neutral support for perinatal palliative/NICU care.", "Any GA (Life-Saving) | 1 RMP (Sec 5): Immediately necessary to save the woman's life (catastrophic hemorrhage, sepsis, ruptured CSP). Immediate verbal emergency handover \u2014 NEVER wait for Board review!"]}]}, {"id": "ch13-3", "chapter": "Ch 13.3 \u00b7 Defensive Law & 10\u201315 Min Read-Back", "chapterShort": "Ch 13: Defense", "img": "ch13_law", "sfx": "CALL NOW!", "narration": "Indian courts \u2014 Senthil Scan Centre v. Shanthi Sridharan (Supreme Court, 2010) and Usha Mukhi v. Seema Deswal (NCDRC, 2023) \u2014 draw a crystal-clear protective line: ultrasound is a ~50\u201380% sensitivity screen, NOT a guarantee. Courts protect doctors who follow checklists, archive images, honestly document poor views, and schedule callbacks \u2014 and penalize signing off unseen views as 'normal.'", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Think of the 5 Defensive Pillars as your black-box flight recorder: sensitivity caveat, late-manifesting disclosure, honest acoustic quality grading, screen-vs-diagnostic clarity, and the NABH 10\u201315 minute critical phone call!"}, {"speaker": "Dr. Arjun", "side": "right", "text": "Wait \u2014 even if I email or print the report for a ruptured Cesarean Scar Pregnancy or Stage IV FGR, that's not enough?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Never! Pick up the phone within 10\u201315 minutes, get a verbal READ-BACK from the treating clinician, and log the exact timestamp and their role right on the report!"}], "cards": [{"title": "Five Defensive Documentation Pillars (SC 2010 & NCDRC 2023)", "items": ["1. Sensitivity Caveat: Antenatal US detects ~50\u201380% of major structural malformations under optimal conditions; reassuring scan cannot exclude chromosomal, single-gene, metabolic, or functional disorders.", "2. Late-Manifesting & Subtle Pathology Disclosure: Explicitly note limits for isolated cleft palate, minor septal defects / evolving outflow-arch lesions (CoA), subtle cortical/migrational CNS defects, late-onset microcephaly, 3rd-tri skeletal dysplasias (achondroplasia), bowel atresias, and late CDH.", "3. Dynamic Acoustic Qualifiers: Grade view quality honestly (Good / Sufficient / Suboptimal due to maternal BMI, anterior scar/fibroid, prone/engaged fetal lie, or oligo), name the EXACT unseen structures, and schedule a 1\u20132 week targeted completion rescan (with TVS adjunct).", "4. Screen vs Diagnostic Distinction: State that biochemical screens & cfDNA/NIPS are non-diagnostic, requiring invasive confirmation before irreversible action."]}, {"title": "5. NABH 10\u201315 Min Closed-Loop Critical Read-Back Triggers", "type": "alert", "items": ["Immediate telephone verbal handover + read-back confirmation (log timestamp & receiving clinician's role) for ALL of these:", "Live/ruptured ectopic or Cesarean Scar Pregnancy (CSP) \u2022 Silent uterine scar dehiscence (<1.5\u20132 mm RMT with bulging membranes) \u2022 Placental abruption \u2022 Vasa previa.", "Stage III/IV FGR (UA REDF, DV a-wave reversal, BPP <=4, terminal MCA pseudo-normalization) \u2022 Severe fetal anemia (MCA-PSV >1.50 MoM) or acute hydrops \u2022 Acute TTTS/TAPS/MC sIUFD.", "NSAID ductal constriction (PI <1.9) \u2022 Critical fetal arrhythmia with hydrops \u2022 Imminent preterm prolapse (CL <=15 mm) \u2022 Giant obstructing airway masses."]}]}, {"id": "ch13-4", "chapter": "Ch 13.4 \u00b7 Fetal Therapy Horizons", "chapterShort": "Ch 13: Therapy", "img": "ch13_therapy_care", "sfx": "NO KCl IN MC!", "narration": "Modern Indian tertiary fetal therapy turns once-helpless diagnoses into salvageable lives \u2014 provided the radiologist recognizes the condition inside its exact biological window.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "From sealing shared twin blood bridges with a hairline laser to transfusing an anemic fetus in utero, this really is medicine before the first breath!"}, {"speaker": "Dr. Meera", "side": "left", "text": "And memorize the cardinal monochorionic safety law: NEVER inject intracardiac KCl in monochorionic twins \u2014 shared placental vessels send it straight into the co-twin, causing death or severe brain injury! Always use RFA or bipolar cord occlusion instead."}], "cards": [{"title": "Six Tertiary Fetal Therapy Modalities & Pre-Procedure Safety Gates", "items": ["Fetoscopic Laser Photocoagulation (16\u201326w): Definitive Solomon equatorial dichorionization for Quintero Stage II\u2013IV TTTS; monitor weekly post-laser MCA-PSV for ~15% post-laser TAPS.", "Intrauterine Transfusion (IUT, up to ~35w): Cordocentesis/hepatic-vein transfusion for Rh/Kell alloimmunization, Parvo B19 (MCA-PSV >1.50 MoM), or fetomaternal hemorrhage. Safety rules: skip routine Anti-D after IUT in an already-alloimmunized mother; MCA-PSV loses precision after multiple IUTs or in alpha-thalassemia.", "Vesicoamniotic (VAS) & Thoracoamniotic Shunting (TAS): VAS in selected LUTO with favorable sequential fetal urine electrolytes (Na <100 mEq/L, Cl <90 mEq/L, beta-2 microglobulin <6 mg/L) averts Potter pulmonary hypoplasia (PLUTO Trial: improves neonatal survival, CKD risk remains). TAS rescues large primary fetal chylothorax w/ hydrops/mediastinal shift (>=35w delivery ~79% survival vs <35w ~30%).", "Transplacental Antiarrhythmics & TRAP Ablation: Maternal flecainide or sotalol (baseline ECG/QTc monitoring) converts short-VA fetal SVT. RFA or bipolar cord occlusion arrests acardiac twin perfusion in TRAP \u2014 NEVER inject intracardiac KCl in monochorionic twins!", "Open/Fetoscopic MMC Repair (19+0 to 25+6w) & EXIT-to-Airway CS: Prenatal MMC closure reverses Chiari II hindbrain herniation & halves VP shunt need. EXIT cesarean secures airways on uteroplacental bypass for giant cervical teratomas, CHAOS, or severe Pierre Robin micrognathia."]}]}, {"id": "ch13-5a", "chapter": "Ch 13.5 \u00b7 Counselling Scripts A\u2013D", "chapterShort": "Ch 13: Scripts A\u2013D", "img": "ch13_therapy_care", "narration": "In Indian clinics, couples rarely sit alone \u2014 anxious parents or in-laws often wait outside, and mothers quietly blame themselves for anything unusual. A SPIKES-adapted, plain-language script protects both emotional dignity and clinical accuracy.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Notice how Script C reframes an 'unossified nasal bone': it simply means the tiny nasal bridge bone is calcifying a little slowly \u2014 your baby's external nose, nostrils, and lips are completely formed! That single sentence saves families weeks of terror."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And Script A pairs low-dose Aspirin 150 mg at bedtime before 16 weeks with a vital reminder: about 60% of organs finish forming later, so the 19\u201320 week TIFFA scan is still essential!"}], "cards": [{"title": "Ready-to-Use Indian Clinic Scripts (Scripts A through D)", "items": ["Script A \u2014 High Preeclampsia Risk (>=1:150 at 11\u201314w) & 20w TIFFA Reminder: Reassure heartbeat/early anatomy; explain raised uterine vessel resistance (UtA PI) -> higher BP/slower growth risk -> starting Aspirin 150 mg once nightly at bedtime after food BEFORE 16w (to 36w) cuts risk by more than half. Remind that ~60% of organs (deep brain connections, subtle heart structures) finish forming later -> 19\u201320w TIFFA remains essential.", "Script B \u2014 Increased NT >=3.5 mm (>99th) \u2014 Never Substitute cfDNA: State exact measurement; explain many babies turn out healthy, yet raised fluid increases risk of chromosomal, submicroscopic DNA, heart, or single-gene syndromes. Because cfDNA/NIPS misses 6\u201320% of relevant findings, advise direct diagnostic CVS now (or amnio >=15w) with CMA + 16w anatomy + two-stage Echo (20w & 23\u201325w). 'All choices remain yours once we have accurate answers.'", "Script C \u2014 Isolated Soft Marker (Unossified NB / EIF / UTD A1): Confirm reassuring brain/heart/kidney/spine/limbs; explain 'unossified' means slow calcification of the tiny bridge while external nose, nostrils & lips are fully formed. Combined with low-risk FTS/cfDNA -> benign variation (no invasive test; UTD A1 simply re-checks >=32w & after birth). Remind US has ~50\u201380% overall sensitivity.", "Script D \u2014 Suboptimal Acoustic Window Callback (High BMI / Fetal Lie): Reassure heartbeat & growth; honestly name the technical barrier (body habitus / prone spine-down lie / fibroid) and exact obscured views (e.g. 3VT & upper lip); explain tertiary safety never assumes an organ is normal unseen -> schedule 1\u20132w targeted completion scan."]}]}, {"id": "ch13-5b", "chapter": "Ch 13.5 \u00b7 Script E & Pre-Formalin DNA Rule", "chapterShort": "Ch 13: Script E", "img": "ch13_therapy_care", "sfx": "STOP FORMALIN!", "narration": "When a scan reveals a lethal or profoundly disabling anomaly, how you deliver the news \u2014 and what you protect in the final hour \u2014 shapes a family's grief and protects their future children.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Move to a private room with her chosen partner. Give a gentle warning shot, speak in plain language, and look the mother in the eye to say clearly: NOTHING you ate, lifted, or felt caused this!"}, {"speaker": "Dr. Meera", "side": "left", "text": "Present BOTH paths with equal warmth: continuing pregnancy with NICU or compassionate perinatal hospice (avoiding unnecessary C-section for fetal distress in lethal anomalies, supporting skin-to-skin holding, footprints, and lactation care) OR lawful termination under MTP Act 2021."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And the final golden rule that saves the NEXT pregnancy: STOP BEFORE FORMALIN! Save fresh unfixed tissue in sterile saline/RPMI first, plus babygram, photos, and perinatal autopsy!"}], "cards": [{"title": "Script E \u2014 Breaking Bad News, Non-Directive Law & Perinatal Hospice", "items": ["SPIKES Flow: Private room with chosen partner/support -> gently ask what they already understand -> brief warning shot -> plain-language exact anomaly & honest prognosis -> EXPLICITLY relieve maternal blame (nothing she ate, lifted, or felt caused this!).", "Confirmatory Steps: Outline CMA, Trio WES, Fetal MRI, and Pediatric subspecialist consults.", "Equal Non-Directive Paths: (1) Continuing pregnancy with NICU care OR compassionate perinatal palliative/comfort care (no non-indicated CS for fetal distress in lethal anomalies; skin-to-skin holding, footprints, lactation care) OR (2) Lawful termination under MTP Amendment Act 2021 (<=20w 1 RMP; 20\u201324w 2 RMPs Rule 3B(f); >24w State Medical Board Rule 3A within 3\u20135 days)."]}, {"title": "The Non-Negotiable Bereavement & Pre-Formalin DNA Rule", "type": "alert", "items": ["STOP BEFORE FORMALIN! Formalin crosslinks DNA and permanently destroys future genomic testing.", "Mandatory Protocol: Collect fresh unfixed tissue (skin / fascia / placenta / cord insertion) in sterile saline or RPMI (plus maternal EDTA blood) BEFORE fixation; obtain signed consent for AP/lateral whole-body radiograph ('babygram'), calibrated photos, placental histopathology (+ CBNAAT if TB suspected), and formal perinatal autopsy.", "Why It Matters: Autopsy + DNA refines recurrence risk in 20\u201330% of cases \u2014 preventing blind 25% autosomal recessive tragedy from repeating in Indian consanguineous families!", "End of Volume 4 (Part V, pp. 37\u201347 Complete) \u2014 Ready for Volume 3 (Part IV: Growth, TRUFFLE Dopplers, Twins & PAS) or Volume 5 (Nomogram Atlas & All 60 Clinical Vignettes)!"]}]}];
+const GLOSSARY = [["CPM (Confined Placental Mosaicism)", "Like a printing typo on a book's dust jacket while the story inside is spotless: placental cells (tested by PGT-A, NIPT, or CVS) carry an extra chromosome (often 16 or 7) that the baby itself doesn't have."], ["SNP-CMA (Chromosomal Microarray)", "A high-zoom DNA scanner that spots tiny missing or extra puzzle pieces (microdeletions like 22q11.2) invisible on a regular karyotype, plus regions of homozygosity (ROH) and uniparental disomy (UPD)."], ["Trio WES / pES (Exome Sequencing)", "Reading the baby's protein-coding DNA letters side-by-side with both parents' blood samples \u2014 like comparing a child's essay with both parents' drafts to spot a single-letter typo."], ["Likelihood Ratio (LR)", "A simple risk multiplier: an isolated LR near 1.0 (like EIF at 0.95) barely budges the needle, while 6.58 (unossified nasal bone) multiplies risk substantially. Zero soft markers cuts T21 risk by ~3\u201310x (LR- 0.13 / 0.09)!"], ["MCC (Maternal Cell Contamination)", "Tiny traces of mother's own DNA accidentally mixed into a CVS or amniotic fluid sample \u2014 always ruled out with a maternal EDTA blood STR check so we don't accidentally test the mom instead of the baby."], ["MDT (Multidisciplinary Team)", "A coordinated hospital huddle where radiologist, pediatric cardiologist/surgeon/urologist/neurologist, geneticist, neonatologist, and obstetrician build one unified plan before birth."], ["PCPNDT Act (1994) & Form F", "India's strict law banning prenatal sex determination or hints of fetal sex 'by words, signs, symbols, or any other manner.' Form F is a mandatory legal record (not trivial paperwork), retained >=2 years with monthly audits by the 5th."], ["MTP Amendment Act 2021", "India's termination law setting clear gestational gates: <=20w (1 RMP), >20\u201324w (2 RMPs under Rule 3B(f)), >24w (State/UT Medical Board within 3\u20135 days for substantial fetal abnormalities), and any GA (1 RMP) to save the woman's life."], ["NABH 10\u201315 Min Critical Read-Back", "When an ultrasound spots a life-threatening emergency, typing a report isn't enough \u2014 you pick up the phone immediately, tell the treating doctor verbally, hear them repeat it back, and log the exact timestamp and role."], ["Pre-Formalin DNA Banking", "Formalin preservative glues DNA strands together and destroys future genetic testing \u2014 ALWAYS save fresh unfixed tissue in sterile saline/RPMI (plus maternal EDTA) BEFORE formalin in any structural or syndromic loss."]];
+
+let currentIndex = 0;
+let viewMode = "card";
+let soundOn = false;
+let audioCtx = null;
+
+const stage = document.getElementById("stage");
+const bottomNav = document.getElementById("bottomNav");
+const topChapter = document.getElementById("topChapter");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+const btnMode = document.getElementById("btnMode");
+const btnSound = document.getElementById("btnSound");
+const btnMenu = document.getElementById("btnMenu");
+const btnGlossary = document.getElementById("btnGlossary");
+const menuDrawer = document.getElementById("menuDrawer");
+const glossaryDrawer = document.getElementById("glossaryDrawer");
+const tocList = document.getElementById("tocList");
+const glossaryList = document.getElementById("glossaryList");
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.28;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function playTurnSfx() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.06);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+function setSound(enable) {
+  soundOn = enable;
+  if (soundOn) {
+    bgMusic.play().catch(() => {});
+    btnSound.textContent = "Sound On";
+    btnSound.classList.add("active");
+  } else {
+    bgMusic.pause();
+    btnSound.textContent = "Sound Off";
+    btnSound.classList.remove("active");
+  }
+}
+
+function buildPanelHtml(p, idx, isCard) {
+  const sfxHtml = p.sfx ? `<div class="sfx-stamp">${escapeHtml(p.sfx)}</div>` : "";
+  let bodyParts = [];
+
+  if (p.isCover) {
+    bodyParts.push(`<div><h1 class="cover-title">${escapeHtml(p.title)}</h1><div class="cover-sub">${escapeHtml(p.subtitle)}</div></div>`);
+    bodyParts.push(`<p class="cover-hook">${escapeHtml(p.hook)}</p>`);
+    bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    if (isCard) {
+      bodyParts.push(`<button class="start-btn" type="button" onclick="startReading()">Start Reading Volume 4 (with Soundtrack) →</button>`);
+    }
+    if (p.seriesMap) {
+      const rows = p.seriesMap.map((r, i) => `
+        <div class="series-row ${i === 3 ? 'current' : ''}">
+          <span class="series-badge">${escapeHtml(r[0])}</span>
+          <span>${escapeHtml(r[1])}</span>
+        </div>`).join("");
+      bodyParts.push(`<div class="beat-card"><div class="beat-title">5-Volume Zero-Omission Series Plan (All 80 Pages)</div><div class="series-list">${rows}</div></div>`);
+    }
+  } else {
+    if (p.title) {
+      bodyParts.push(`<h2 class="cover-title" style="font-size:20px">${escapeHtml(p.title)}</h2>`);
+    }
+    if (p.narration) {
+      bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    }
+    if (p.bubbles && p.bubbles.length) {
+      const bHtml = p.bubbles.map(b => `
+        <div class="bubble ${b.side === 'right' ? 'right' : 'left'}">
+          <div class="speaker-pill">${escapeHtml(b.speaker)}</div>
+          <div>${escapeHtml(b.text)}</div>
+        </div>`).join("");
+      bodyParts.push(`<div class="bubbles-wrap">${bHtml}</div>`);
+    }
+    if (p.cards && p.cards.length) {
+      p.cards.forEach(c => {
+        const items = c.items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+        bodyParts.push(`<div class="beat-card ${c.type === 'alert' ? 'alert' : ''}"><div class="beat-title">${escapeHtml(c.title)}</div><ul class="beat-list">${items}</ul></div>`);
+      });
+    }
+  }
+
+  return `
+    <article class="panel ${isCard ? 'card-anim' : ''}" id="panel-${idx}">
+      <div class="panel-header">
+        <span>${escapeHtml(p.chapter)}</span>
+        <span>${idx + 1} / ${PANELS.length}</span>
+      </div>
+      <div class="panel-art-wrap">
+        <img class="panel-art" decoding="async" src="${IMG_URIS[p.img]}" alt="${escapeHtml(p.chapter)} illustration" loading="${idx < 2 ? 'eager' : 'lazy'}">
+        ${sfxHtml}
+      </div>
+      <div class="panel-body">
+        ${bodyParts.join("")}
+      </div>
+    </article>
+  `;
+}
+
+function updateHeader() {
+  const p = PANELS[currentIndex];
+  topChapter.textContent = p.chapterShort;
+  const pct = ((currentIndex + 1) / PANELS.length) * 100;
+  progressFill.style.width = pct.toFixed(1) + "%";
+  progressLabel.textContent = `${currentIndex + 1} / ${PANELS.length}`;
+  btnPrev.disabled = currentIndex === 0;
+  btnNext.textContent = currentIndex === PANELS.length - 1 ? "Restart ↺" : "Next →";
+}
+
+function render() {
+  if (viewMode === "card") {
+    bottomNav.classList.remove("hidden");
+    btnMode.textContent = "Scroll";
+    btnMode.classList.remove("active");
+    stage.innerHTML = buildPanelHtml(PANELS[currentIndex], currentIndex, true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    bottomNav.classList.add("hidden");
+    btnMode.textContent = "Cards";
+    btnMode.classList.add("active");
+    stage.innerHTML = PANELS.map((p, i) => buildPanelHtml(p, i, false)).join("");
+    const target = document.getElementById(`panel-${currentIndex}`);
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  updateHeader();
+}
+
+function goTo(index) {
+  currentIndex = Math.max(0, Math.min(PANELS.length - 1, index));
+  playTurnSfx();
+  render();
+}
+
+window.startReading = function() {
+  setSound(true);
+  goTo(1);
+};
+
+btnPrev.addEventListener("click", () => {
+  if (currentIndex > 0) goTo(currentIndex - 1);
+});
+
+btnNext.addEventListener("click", () => {
+  if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  else goTo(0);
+});
+
+btnMode.addEventListener("click", () => {
+  viewMode = viewMode === "card" ? "scroll" : "card";
+  render();
+});
+
+btnSound.addEventListener("click", () => setSound(!soundOn));
+
+function renderToc() {
+  tocList.innerHTML = PANELS.map((p, i) => `
+    <button class="toc-item ${i === currentIndex ? 'current' : ''}" type="button" onclick="jumpFromMenu(${i})">
+      <span>${i + 1}. ${escapeHtml(p.chapter)}</span>
+      <span style="font-size:12px;color:#435059">${escapeHtml(p.chapterShort)}</span>
+    </button>`).join("");
+}
+
+window.jumpFromMenu = function(i) {
+  menuDrawer.classList.add("hidden");
+  goTo(i);
+};
+
+btnMenu.addEventListener("click", () => {
+  renderToc();
+  menuDrawer.classList.remove("hidden");
+});
+
+document.getElementById("closeMenu").addEventListener("click", () => menuDrawer.classList.add("hidden"));
+menuDrawer.addEventListener("click", (e) => { if (e.target === menuDrawer) menuDrawer.classList.add("hidden"); });
+
+glossaryList.innerHTML = GLOSSARY.map(([t, d]) => `
+  <div class="glossary-card">
+    <div class="glossary-term">${escapeHtml(t)}</div>
+    <div class="glossary-def">${escapeHtml(d)}</div>
+  </div>`).join("");
+
+btnGlossary.addEventListener("click", () => glossaryDrawer.classList.remove("hidden"));
+document.getElementById("closeGlossary").addEventListener("click", () => glossaryDrawer.classList.add("hidden"));
+glossaryDrawer.addEventListener("click", (e) => { if (e.target === glossaryDrawer) glossaryDrawer.classList.add("hidden"); });
+
+let touchStartX = 0;
+let touchStartY = 0;
+stage.addEventListener("touchstart", (e) => {
+  if (viewMode !== "card" || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+stage.addEventListener("touchend", (e) => {
+  if (viewMode !== "card" || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+    else if (dx > 0 && currentIndex > 0) goTo(currentIndex - 1);
+  }
+}, { passive: true });
+
+document.addEventListener("keydown", (e) => {
+  if (viewMode !== "card") return;
+  if (!menuDrawer.classList.contains("hidden") || !glossaryDrawer.classList.contains("hidden")) {
+    if (e.key === "Escape") {
+      menuDrawer.classList.add("hidden");
+      glossaryDrawer.classList.add("hidden");
+    }
+    return;
+  }
+  if (e.key === "ArrowRight") {
+    if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  } else if (e.key === "ArrowLeft") {
+    if (currentIndex > 0) goTo(currentIndex - 1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

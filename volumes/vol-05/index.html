@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fetal Medicine: A Radiologist's Companion — Volume 5 Motion Comic</title>
+<style>
+  :root {
+    --paper: #FBF9F4;
+    --surface: #FFFFFF;
+    --ink: #1A2228;
+    --muted: #435059;
+    --teal: #0E6B74;
+    --teal-dark: #094D54;
+    --teal-soft: #E6F4F5;
+    --amber-bg: #FDF3D7;
+    --amber-border: #D9A441;
+    --coral: #C84B31;
+    --coral-bg: #FDECE8;
+    --border: #DDD5C4;
+    --shadow: 0 6px 20px rgba(26, 34, 40, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EDE7DA;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .app-shell {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 0 40px rgba(26, 34, 40, 0.14);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px 6px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 4px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .icon-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .icon-btn.active { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 5px;
+    background: #E4DCCB;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 4%;
+    transition: width 0.25s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 46px;
+    text-align: right;
+  }
+
+  .stage {
+    flex: 1;
+    padding: 12px 12px 92px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .panel.card-anim {
+    animation: panelIn 0.28s ease-out;
+  }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-art-wrap {
+    position: relative;
+    background: #1B242B;
+    border-bottom: 2px solid var(--ink);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .panel-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sfx-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--coral);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    transform: rotate(3deg);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .panel-body {
+    padding: 14px 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .cover-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .cover-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-top: 2px;
+  }
+
+  .cover-hook {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--teal);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .start-btn:hover { background: var(--teal-dark); }
+
+  .narration-box {
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-border);
+    border-left: 4px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  .bubbles-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bubble {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    line-height: 1.48;
+    position: relative;
+    max-width: 94%;
+    box-shadow: 2px 2px 0 rgba(26,34,40,0.12);
+  }
+
+  .bubble.left { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .bubble.right { align-self: flex-end; border-bottom-right-radius: 3px; background: var(--teal-soft); }
+
+  .speaker-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--teal);
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .bubble.right .speaker-pill { background: var(--ink); }
+
+  .beat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+
+  .beat-card.alert {
+    background: var(--coral-bg);
+    border-color: #E7BFB4;
+    border-top-color: var(--coral);
+  }
+
+  .beat-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 0 0 8px;
+  }
+
+  .beat-card.alert .beat-title { color: var(--coral); }
+
+  .beat-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13.8px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .beat-list li::marker { color: var(--teal); font-weight: 700; }
+  .beat-card.alert .beat-list li::marker { color: var(--coral); }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+    line-height: 1.38;
+  }
+
+  .data-table th {
+    background: var(--teal-dark);
+    color: #fff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    padding: 6px 8px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: #F8F5EE;
+  }
+
+  .cases-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .cases-heading {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .toggle-all-btn {
+    appearance: none;
+    border: 1px solid var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .case-acc {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .case-acc[open] {
+    border-color: var(--teal);
+    background: var(--surface);
+  }
+
+  .case-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .case-summary::-webkit-details-marker { display: none; }
+
+  .case-num {
+    flex-shrink: 0;
+    background: var(--teal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-top: 1px;
+  }
+
+  .case-body {
+    padding: 0 11px 11px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13.4px;
+    line-height: 1.48;
+  }
+
+  .case-row {
+    margin-top: 6px;
+  }
+
+  .case-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teal-dark);
+    margin-bottom: 2px;
+  }
+
+  .case-impression {
+    background: var(--teal-soft);
+    border-left: 3px solid var(--teal);
+    padding: 6px 8px;
+    border-radius: 5px;
+  }
+
+  .case-takeaway {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber-border);
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .link-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 7px;
+    padding: 8px 10px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .link-card:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .link-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .link-meta {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--coral);
+    margin-top: 2px;
+  }
+
+  .link-desc {
+    font-size: 12.6px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .series-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+  }
+
+  .series-row.current {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .series-badge {
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .series-row.current .series-badge { background: var(--teal); }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(251, 249, 244, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .nav-btn.primary {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hidden { display: none !important; }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 33, 0.55);
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    padding: 14px 16px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 17px;
+  }
+
+  .drawer-close {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    padding: 12px 14px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toc-item {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .toc-item.current {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+
+  .glossary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .glossary-term {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--teal-dark);
+    margin-bottom: 3px;
+  }
+
+  .glossary-def {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel.card-anim { animation: none; }
+    .progress-fill { transition: none; }
+  }
+
+  /* Series navigation injected cleanly */
+  .series-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.78rem;
+  }
+  .series-bar a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(14, 107, 116, 0.22);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .series-bar a:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+  .series-bar a.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .series-bar .vol-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .series-bar .vol-tag {
+    color: var(--ink-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .series-bar .vol-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="series-bar"><a href="../../">← All Volumes</a><span class="vol-tag">Volume 5 of 8 · 23 Panels</span><div class="vol-switch"><a href="../vol-04/">‹ Vol 4</a><a href="../vol-06/">Vol 6 ›</a></div></div>
+    <div class="topbar-row">
+      <div class="brand-title" id="topChapter">Fetal Medicine · Vol 5</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnGlossary" type="button" title="Plain-English Decoder">Decoder</button>
+        <button class="icon-btn" id="btnMode" type="button" title="Switch Card / Webtoon Scroll">Scroll</button>
+        <button class="icon-btn" id="btnSound" type="button" title="Toggle Soundtrack & SFX">Sound Off</button>
+        <button class="icon-btn" id="btnMenu" type="button" title="Jump to Chapter">Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 23</div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Panel navigation">
+    <button class="nav-btn" id="btnPrev" type="button">← Back</button>
+    <button class="nav-btn primary" id="btnNext" type="button">Next →</button>
+  </nav>
+</div>
+
+<div class="drawer-backdrop hidden" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Chapters">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 5 Chapters (23 Panels)</h2>
+      <button class="drawer-close" id="closeMenu" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+  </div>
+</div>
+
+<div class="drawer-backdrop hidden" id="glossaryDrawer" role="dialog" aria-modal="true" aria-label="Plain-English Decoder">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 5 Quick Decoder</h2>
+      <button class="drawer-close" id="closeGlossary" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="glossaryList"></div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none" src="../../assets/audio/bg-music.mp3"></audio>
+
+<script>
+const IMG_URIS = {"vol5_cover": "../../assets/images/vol-05/vol5_cover.jpg", "ch14_atlas": "../../assets/images/vol-05/ch14_atlas.jpg", "vignette_early_fts": "../../assets/images/vol-05/vignette_early_fts.jpg", "vignette_cns_face": "../../assets/images/vol-05/vignette_cns_face.jpg", "vignette_heart": "../../assets/images/vol-05/vignette_heart.jpg", "vignette_gi_gu": "../../assets/images/vol-05/vignette_gi_gu.jpg", "vignette_skeletal_hydrops": "../../assets/images/vol-05/vignette_skeletal_hydrops.jpg", "vignette_placenta_fgr": "../../assets/images/vol-05/vignette_placenta_fgr.jpg", "vignette_twins_maternal": "../../assets/images/vol-05/vignette_twins_maternal.jpg", "ch16_evidence_library": "../../assets/images/vol-05/ch16_evidence_library.jpg"};
+const PANELS = [{"id": "vol5-cover", "chapter": "Volume 5 \u00b7 Cover", "chapterShort": "Vol 5 Cover", "img": "vol5_cover", "isCover": true, "title": "Fetal Medicine: A Radiologist's Companion", "subtitle": "Volume 5 of 5 \u00b7 Parts VI\u2013VII & Appendix: Nomogram Atlas, All 60 Vignettes & Cloud Library", "hook": "Every Indian & international biometry/Doppler cutoff, all 60 bedside 5-PM referral vignettes (Sections A\u2013P), rapid PubMed/Google evidence verification, and 30 cloud textbooks + 9 masterclasses \u2014 zero omissions from Pages 48\u201380.", "narration": "What this volume covers: Dr. Meera and resident Dr. Arjun unlock the entire clinical command center of the companion \u2014 Chapter 14's complete Indian & global nomogram/Doppler/radiation tables, Chapter 15's all 60 worked tertiary vignettes (tap any case to open its full 5-part clinical breakdown), Chapter 16's 60-second evidence search engine, and the full Appendix cloud library.", "seriesMap": [["Vol 1 (Done)", "Prologue + Parts I\u2013II (pp. 1\u201319): Five Questions, Early Pregnancy, 11\u201314w, Brain/Spine, Face/Airway, Heart/Thorax"], ["Vol 2 (Done)", "Part III (pp. 20\u201328): GI/Abdominal Wall, Kidneys/GU, Skeletal Dysplasias & Endemic Infections/Teratogens"], ["Vol 3 (Next)", "Part IV (pp. 29\u201336): Fetal Growth, TRUFFLE Dopplers, Twins & Placenta Accreta"], ["Vol 4 (Next)", "Part V (pp. 37\u201347): Prenatal Genetics, Serial Follow-Up Roadmap, Indian Law & Counselling"], ["Vol 5 (Now)", "Parts VI\u2013VII & Appendix (pp. 48\u201380): Nomogram Atlas, All 60 Clinical Vignettes, Evidence Workflow & Cloud Library"]]}, {"id": "ch14-1", "chapter": "Ch 14.1\u201314.2a \u00b7 Early TVS, NT & Soft-Marker LRs", "chapterShort": "Ch 14: TVS & NT", "img": "ch14_atlas", "sfx": "LR MATH!", "narration": "Think of Chapter 14 as your laminated scan-room cockpit chart \u2014 blending Callen, Hadlock, Mari, Gomez, Baschat, Acharya, Ebbing, Sonek, Chitkara, Sichtiu & ACOG with Indian benchmarks (Narayani & Radhakrishnan, Garbhini-GA2, INTERGROWTH-21st).", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Why does an isolated Echogenic Intracardiac Focus (EIF) barely move Down syndrome odds while an unossified nasal bone is a huge red flag?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Look at Agathokleous's pooled Likelihood Ratios: EIF is 0.95 (almost 1.0 \u2014 neutral!), Short Femur is 0.61, UTD A1 is 1.08 \u2014 whereas Unossified/Hypoplastic Nasal Bone jumps to 6.58! And zero markers drops baseline risk by 0.13x!"}], "tables": [{"title": "14.1 Early First-Trimester TVS Milestones & CRL Reference (5\u201314w)", "headers": ["GA / CRL Window", "MSD (mm)", "CRL (mm)", "Key Anatomical & Biochemical Anchor"], "rows": [["5.0w / 35d", "2\u20135.5", "\u2014", "Intradecidual gestational sac visible; 1st-IRP hCG ~4,090 IU/L"], ["5.5w", "6\u201310", "\u2014", "Yolk sac mandatory by MSD 8\u201310 mm (double decidual sign)"], ["6.0w / 42d", "10\u201312", "3.0\u20133.5", "Embryonic pole + cardiac flicker (hCG ~18,870 IU/L)"], ["7.0w / 49d", "18\u201319", "9.5\u201310.0", "Amnion separate (CRLFail cutoff >=7.0 mm no heartbeat; hCG ~50,970)"], ["8.0w / 56d", "26", "16.0", "Rhombencephalic vesicle; +/-3d dating accuracy (hCG ~85,560)"], ["11.3w\u201314.3w", "46\u201353+", "45.0\u201384.0", "FMF NT/NB/Combined window (45 mm=11.3w, 54=12.0w, 66=12.9w, 74=13.5w, 80=14.0w, 84=14.3w)"]]}, {"title": "14.2a First-Trimester NT Outcomes (CRL 45\u201384 mm)", "headers": ["NT Category", "Aneuploid", "Major Defects (/1,000)", "Healthy Live", "Key Clinical Rule"], "rows": [["Normal (5th\u201395th%)", "<0.2%", "3", "97%", "Routine combined screening (11\u201313+6w)"], ["95th\u201399th% (<3.5 mm)", "4%", "15", "92%", "18\u201320w TIFFA + Fetal Echo (CVS if combined high risk)"], ["3.5\u20134.4 mm", "20%", "30", "70%", "Direct CVS (CMA + DNA storage) + 16w & 20w Echo (~95% ok if resolved)"], ["4.5\u20135.4 mm", "33%", "65", "52%", "Direct CVS (CMA/RASopathy) + serial hydrops/cardiac surveillance"], ["5.5\u20136.4 mm", "50%", "125", "33%", "High chromosomal/CHD/Noonan/hydrops risk"], [">=6.5 mm", "65%", "125", "13%", "Urgent genetics (CMA + WES), early echo, non-directive counseling"]]}], "cards": [{"title": "Second-Trimester Isolated Soft-Marker Pooled LRs for T21 (Agathokleous)", "items": ["Cumulative negative LR (zero markers): 0.13 (0.09 incl. short humerus).", "Isolated LRs: EIF 0.95 | Short Femur 0.61 | Short Humerus 0.78 | Mild Hydronephrosis (UTD A1) 1.08 | Echogenic Bowel 1.65 | Increased Nuchal Fold (>=6.0 mm) 3.79 | Ventriculomegaly (>=10 mm) 3.81 | ARSA 3.94 | Unossified/Hypoplastic Nasal Bone 6.58.", "Maternal-age 20w T21 baseline drops after normal US: Age 25: 1:1,147 -> 1:3,186 | Age 30: 1:759 -> 1:2,108 | Age 35: 1:302 -> 1:838 | Age 40: 1:82 -> 1:227."]}]}, {"id": "ch14-2b", "chapter": "Ch 14.2b \u00b7 Indian vs Global Biometry & EFW (12\u201340w)", "chapterShort": "Ch 14: Biometry", "img": "ch14_atlas", "narration": "Western nasal bone and weight charts routinely over-flag healthy Indian babies as 'hypoplastic' or 'growth restricted'. Compare Narayani Indian NB and Indian FL side-by-side with Sonek and Hadlock!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "At 20 weeks, Global Sonek's 2.5th centile nasal bone is 5.0 mm, whereas Indian Narayani's 5th centile is 3.63 mm (50th = 4.90 mm)! Using Western tables blindly creates a flood of false-positive Down syndrome anxiety in India."}, {"speaker": "Dr. Arjun", "side": "right", "text": "And for late-booking mothers with unknown LMP, Garbhini-GA2 cuts late-trimester dating error more than 3-fold compared to Hadlock!"}], "tables": [{"title": "Indian vs Global Nasal Bone, Indian FL & Hadlock Biometry / EFW (12\u201340w)", "headers": ["GA (wk)", "Indian NB (Narayani) 5/50/95", "Global NB (Sonek) 2.5/50/97.5", "Indian FL 5/50/95 (mm)", "Hadlock BPD/HC/AC/FL 50th", "Hadlock EFW 10/50/90 (g)"], "rows": [["12", "\u2014", "1.7 / 2.8 / 4.3", "\u2014", "17 / 68 / \u2014 / \u2014", "\u2014"], ["14", "\u2014", "2.2 / 3.8 / 5.7", "11.7 / 14.0 / 16.6", "26.7 / 97 / 73 / 14", "\u2014"], ["16", "2.38 / 3.30 / 4.38", "3.2 / 4.7 / 6.2", "17.8 / 20.2 / 22.5", "33.7 / 124 / 99 / 20", "\u2014"], ["18", "2.87 / 4.20 / 5.56", "4.0 / 5.7 / 7.3", "23.4 / 26.0 / 28.4", "40.1 / 151 / 125 / 27", "\u2014"], ["20", "3.63 / 4.90 / 6.30", "5.0 / 6.7 / 8.6", "29.1 / 31.8 / 34.3", "46.3 / 177 / 150 / 33", "275 / 331 / 387"], ["22", "4.30 / 5.70 / 7.20", "5.6 / 7.5 / 10.2", "34.5 / 37.3 / 39.9", "52.6 / 201 / 174 / 38", "398 / 478 / 559"], ["24", "4.68 / 6.40 / 8.00", "6.6 / 9.3 / 10.3", "39.6 / 42.5 / 45.4", "58.9 / 224 / 197 / 44", "556 / 670 / 784"], ["26", "4.91 / 6.65 / 8.60", "6.8 / 8.9 / 11.3", "\u2014", "65.0 / 246 / 219 / 49", "758 / 913 / 1,068"], ["28", "\u2014", "7.2 / 9.8 / 13.4", "49.2 / 52.3 / 55.4", "70.8 / 266 / 240 / 54", "1,004 / 1,210 / 1,416"], ["32", "\u2014", "8.1 / 10.5 / 13.7", "57.7 / 61.2 / 64.5", "81.4 / 301 / 281 / 62", "1,621 / 1,953 / 2,285"], ["36", "\u2014", "7.3 / 10.8 / 13.6", "64.2 / 68.2 / 71.8", "89.0 / 328 / 318 / 70", "2,335 / 2,813 / 3,291"], ["40", "\u2014", "10.3 / 12.1 / 14.7", "69.2 / 73.4 / 77.1", "93.3 / 346 / 353 / 77", "3,004 / 3,619 / 4,234"]]}], "cards": [{"title": "Indian Late-Booking Dating Note", "items": ["Garbhini-GA2 cuts late-trimester gestational age error >3-fold vs Hadlock!", "INTERGROWTH-21st 37w/40w median birthweights align closer to Indian constitutional SGA than Hadlock."]}]}, {"id": "ch14-3", "chapter": "Ch 14.3 \u00b7 Neuro, Visceral, Renal & Skeletal Cutoffs", "chapterShort": "Ch 14: Organ Cutoffs", "img": "ch14_atlas", "narration": "Every rapid-fire organ formula from Pages 49\u201350 in one zero-omission cheat sheet: brain ventricles, vermis, CSP, orbits, ear pinna, optic chiasm, liver, adrenal, thyroid, kidneys, ovarian volumes, liquor, and skeletal ratios.", "cards": [{"title": "Neurosonography, Face & Posterior Brain (11\u201340w)", "items": ["1st-Tri OSBD & Posterior Brain: BS/BSOB <0.9 normal vs >=1.0 OSBD (IT reduced/absent); AOS-to-Occiput (CRL 45\u201384 mm): 45\u201349: 2.3 (1.7\u20132.6) -> 60\u201364: 3.9 (2.5\u20135.3) -> 80\u201384: 5.7 mm (3.7\u20137.7); elevated Midbrain:Falx = ACC marker.", "Ventricles, Vermis, CC, CSP & Micrognathia: Atria <10.0 mm normal (10\u201312 mild, 12.1\u201315 mod, >15 severe); Third ventricle <=3.5 mm; CM 2\u201310 mm; Vermis Height (mm) = -4.85 + 0.73 x GA; CC Length: 20w 21.0, 24w 29.2, 28w 36.0, 32w 40.9 mm; CSP Width (Sichtiu 5th/50th/95th mm): 18w 2.4/3.2/4.0, 20w 2.8/3.6/4.6, 24w 3.6/4.6/6.0, 28w 4.6/5.8/7.6, 32w 5.0/6.2/8.4; Sylvian Fissure Angle (18w positive obtuse -> 30w negative acute); Micrognathia IFA <49 deg (normal >65.5 deg), MD/MX <0.785, Jaw Index <23; HC <= -3 SD microcephaly (<= -2 SD triggers detailed NSG + 3\u20134w follow-up!).", "Orbits (Trout 1994, IOD/OOD 5th/50th/95th mm): 16w IOD 6/9/12, OOD 19/23/27 | 20w IOD 9/12/15, OOD 28/32/36 | 24w IOD 12/14/17, OOD 35/39/43 | 28w IOD 14/17/20, OOD 42/46/50 | 32w IOD 16/19/22, OOD 47/51/55 | 35w IOD 18/21/24, OOD 50/54/58 (Hypotelorism: both <-2 SD; Hypertelorism: IOD >95th; Microphthalmia: orbit <5th).", "Ear / Pinna Length (mm): 1.044 x GA (wk) - 3.857. Optic Chiasma (Vinals 2016, 5th/50th/95th mm): 21w 5.6/6.0/6.3 | 24w 5.74/6.5/7.96 | 28w 7.1/7.85/8.6."]}, {"title": "Visceral, Renal, Ovarian, Amniotic Fluid & Skeletal Benchmarks", "items": ["Adrenal length (5/50/95 mm): 16w 3.0/4.2/5.3 | 20w 4.7/5.8/7.0 | 28w 7.4/8.6/9.8 | 36w 9.4/10.6/11.8 (r=0.870 w/ kidney).", "Thyroid longitudinal (10/50/90 mm): 14w 5.0/6.8/8.9 | 20w 7.7/9.9/12.4 | 28w 11.2/14.0/17.0 | 40w 16.5/20.1/24.0 mm.", "Fetal Liver Length (50th, range): 26w 34.5 (28.6\u201344.1) | 30w 40.7 (32.7\u201349.3) | 34w 45.8 (37.5\u201354.4) | 38w 48.05 (43.0\u201361.0) | 40w 58.9 mm (57.3\u201364.0). Small Bowel/Colon: <7 mm (28w SB 3.1, colon 5.7 mm); Stomach AP/AC = 1/3 constant.", "Renal Length (Chitty 5/50/95 mm): 18w 13.5/16.3/19.8 | 20w 16.5/20.0/24.2 | 24w 22.4/27.1/32.9 | 28w 27.6/33.4/40.4 | 32w 31.7/38.3/46.4 | 36w 34.6/41.9/50.8. UTD: <28w 4\u2013<7 mm A1 / >=7 mm A2\u20133; >=28w 7\u2013<10 mm A1 / >=10 mm A2\u20133 (>14\u201315 mm surgery risk; APRPD/parenchyma >2.1).", "Ovarian Volumes (0\u201350 yrs, Mean mL): Newborn 0.2 | Age 6: 1.2 | Age 12: 3.7 | Age 20: 7.7 | Age 30: 6.0 | Age 40: 5.4 | Age 50: 2.8 mL.", "Amniotic Fluid & Skeletal Ratios: Normal DVP 2.0\u20138.0 cm, AFI 5.1\u201324.0 cm (Moore & Cayle 5/50/95 mm: 20w 93/141/212, 28w 94/146/228, 36w 77/138/249). Normal FL/AC 0.20\u20130.24 (<0.16 severe micromelia), Foot Length (~GA in mm after 13w: 18w ~27 mm, 20w ~33 mm, 24w ~44 mm) with FL/Foot 0.90\u20131.10 (<0.85\u20130.87 skeletal dysplasia vs >0.8 normal constitutional/FGR), TC/AC >=0.89 (TC <5th or TC/AC <0.83\u20130.89 pulmonary hypoplasia)."]}]}, {"id": "ch14-45", "chapter": "Ch 14.4\u201314.5 \u00b7 Dopplers, Mari MCA-PSV & Radiation", "chapterShort": "Ch 14: Doppler/Rad", "img": "ch14_atlas", "sfx": "<100 mGy!", "narration": "Two of the highest-impact lookup tables in all of obstetric radiology: weekly Doppler/MCA-PSV centiles (12\u201340w) and ACOG's radiation safety law that rescues thousands of anxious mothers from unnecessary terminations after an incidental X-ray or CT!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Memorize ACOG's cardinal radiation rule: virtually every single diagnostic X-ray or CT falls FAR below 100 mGy fetal dose (a chest CTPA is only 0.01\u20130.66 mGy!). Pregnancy termination is NEVER medically justified on radiation grounds below 100 mGy!"}], "tables": [{"title": "14.4 Maternal-Fetal Doppler & Weekly Mari MCA-PSV (12\u201340w)", "headers": ["GA", "Mean UtA-PI (50/95)", "UA-PI (50/95)", "MCA-PI (50/5th)", "CPR 5th (Baschat/Ebbing)", "Mari MCA-PSV 1.0/1.29/1.50 MoM", "DV-PIV (50/95)"], "rows": [["12", "1.68 / 2.53", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014"], ["18", "1.21 / 1.41*", "\u2014", "\u2014", "\u2014", "23.2 / 30.0 / 34.9", "\u2014"], ["20", "1.10 / 1.61", "1.22 / 1.51\u20131.62", "1.62 / ~1.00", "0.87\u20131.10", "25.5 / 32.9 / 38.2", "0.64 / 0.88"], ["22", "1.01 / 1.47", "1.17 / 1.45\u20131.54", "1.80 / ~1.05", "0.98\u20131.00", "28.0 / 36.1 / 42.0", "0.64 / 0.87"], ["24", "0.94 / 1.35", "1.12 / 1.41\u20131.47", "1.93 / ~1.10", "1.12\u20131.20", "30.7 / 39.6 / 46.1", "0.64 / 0.87"], ["26", "0.87 / 1.25", "1.08 / 1.37\u20131.41", "2.02 / ~1.12", "1.24\u20131.32", "33.7 / 43.5 / 50.5", "0.64 / 0.87"], ["28", "0.82 / 1.17", "1.05 / 1.33\u20131.35", "2.06 / ~1.15", "1.34\u20131.47", "37.0 / 47.7 / 55.5", "0.64 / 0.87"], ["30", "0.77 / 1.10", "1.01 / 1.29", "2.05 / ~1.15", "1.41\u20131.58", "40.6 / 52.3 / 60.8", "0.63 / 0.87"], ["32", "0.74 / 1.04", "0.98 / 1.25", "2.00 / ~1.10", "1.44\u20131.64", "44.5 / 57.4 / 66.8", "0.63 / 0.86"], ["34", "0.71 / 0.99", "0.95 / 1.20\u20131.22", "1.90 / ~1.05", "1.42\u20131.63", "48.8 / 63.0 / 73.3", "0.63 / 0.86"], ["36", "0.69 / 0.95", "0.91 / 1.16\u20131.18", "1.76 / ~0.95", "1.35\u20131.55", "53.6 / 69.1 / 80.4", "0.63 / 0.86"], ["38", "0.67 / 0.92", "0.87 / 1.12\u20131.14", "1.57 / ~0.88", "1.24\u20131.40", "58.8 / 75.9 / 88.2", "0.63 / 0.86"], ["40", "0.66 / 0.90", "0.83 / 1.09", "1.33 / ~0.80", "1.09\u20131.24", "64.5 / 83.2 / 96.8", "0.62 / 0.86"]]}, {"title": "14.5 ACOG Radiation Teratogenesis Thresholds & Estimated Fetal Doses (Annual background = 1.1\u20132.5 mGy)", "headers": ["Gestational Window", "Deterministic Effect & Threshold (ACOG Table 2)", "Common Diagnostic Exam", "Typical Fetal Dose (ACOG Table 3)"], "rows": [["0\u20132w (Pre-implantation)", "All-or-none (demise vs zero defect): 50\u2013100 mGy", "Chest / Extremity / C-Spine XR; Head CT", "<0.001 \u2013 0.01 mGy (negligible)"], ["2\u20138w (Organogenesis)", "Structural anomalies 200 mGy; Growth lag 200\u2013250 mGy", "Chest CT / CTPA; V/Q scan", "0.01 \u2013 0.66 mGy"], ["8\u201315w (Neuronal migration)", "Severe ID high-risk 60\u2013310 mGy; Microcephaly 200 mGy (25 IQ pts / 1,000 mGy)", "Abdominal XR / IVP / Lumbar XR", "0.1 \u2013 10 mGy"], ["16\u201325w", "Severe ID low-risk threshold 250\u2013280 mGy", "Abdominal / Pelvic CT; 18F PET/CT", "1.3 \u2013 50 mGy (still <100 mGy termination threshold!)"]]}]}, {"id": "ch15-a", "chapter": "Ch 15 \u00b7 Sec A: Early Pregnancy (Vignettes 1\u20133)", "chapterShort": "Vignettes 1\u20133", "img": "vignette_early_fts", "sfx": "SLIDING SIGN!", "narration": "Chapter 15 opens at 5 PM with three classic early-pregnancy bedside moments: locking the permanent CRL EDD with M-mode (no PW Doppler!), exposing the 'Ring of Fire' corpus luteum trap in an IVF pregnancy, and reporting subchorionic hematoma as a fraction of sac circumference.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "An outside scan called a 'left ectopic with Doppler ring of fire' in a pain-free IVF pregnancy! Should we start methotrexate?"}, {"speaker": "Dr. Meera", "side": "left", "text": "NEVER! A normal corpus luteum wears the exact same 'ring of fire'! Gently nudge with the TVS probe \u2014 if it slides WITH the ovary, it's a corpus luteum, saving a precious IVF pregnancy from methotrexate toxicity!"}], "vignettes": [{"num": 1, "title": "Confirming Early Viability & Locking the Estimated Date of Delivery ( 6w 3d )", "scenario": "A 25-year-old primigravida with spontaneous conception and irregular menstrual cycles presents for early transvaginal pregnancy dating.", "thought": "On transvaginal imaging, an eccentric intrauterine gestational sac ( MSD 15.0 mm ) with a crisp double decidual reaction houses a thin 3.2 mm yolk sac and a 6.2 mm embryo ( 6w 3d ). Under strict first-trimester ALARA principles, we document cardiac motion ( 118 bpm , comfortably above the 100 bpm early threshold) using M-mode rather than pulsed-wave Doppler, avoiding unnecessary thermal exposure in early organogenesis. Between 7 and 10 weeks (and closely here at 6+ weeks), CRL predicts gestational age within +/- 3 days and becomes the permanent anchor for the rest of pregnancy.", "impression": "Single live intrauterine gestation corresponding to 6 weeks 3 days ( CRL 6.2 mm , cardiac activity 118 bpm on M-mode); no subchorionic hematoma.", "workup": "Routine first-ANC profile (CBC, blood group/Rh, TSH, HIV/HBsAg/VDRL, universal hemoglobinopathy HPLC screen); book the 11\u201313+6 week ( CRL 45\u201384 mm ) NT-NB and preeclampsia combined screen. MDT: Not required.", "takeaway": "Lock the CRL-derived EDD permanently so late-pregnancy symmetric growth lag is never misdated away; continue folic acid 400\u2013500 mcg/day ."}, {"num": 2, "title": "The \"Ring of Fire\" Adnexal False Alarm in an Rh-Negative IVF Pregnancy ( 6w 0d )", "scenario": "A 34-year-old Rh-negative primigravida ( BMI 33 kg/m2 , IVF embryo transfer 6w 0d ) arrives frightened after an outside scan flagged a \"left ectopic pregnancy with Doppler ring of fire\" despite serum beta- hCG 1,650 mIU/mL and zero abdominal pain.", "thought": "Color Doppler's circumferential vascularity (\"ring of fire\") reflects intense luteal or trophoblastic neovascularity and cannot distinguish an ectopic pregnancy from a normal corpus luteum. Switching promptly from transabdominal to transvaginal scanning overcomes the high-BMI acoustic barrier. On gentle dynamic probe pressure (the sliding sign), the 21 mm thick-walled vascular structure moves synchronously within the left ovarian cortex\u2014confirming an intraovarian corpus luteum\u2014while the endometrial cavity ( 10.4 mm ) shows no gestational sac yet and the pouch of Douglas is completely dry (true pregnancy of unknown location, PUL).", "impression": "Pregnancy of unknown location at 6w 0d by IVF dating; left adnexal vascular ring represents a physiological intraovarian corpus luteum rather than an ectopic gestation.", "workup": "Repeat quantitative beta-hCG in 48 hours and repeat TVS in 5\u20137 days; strictly do NOT administer methotrexate prior to definitive localization or plateau/rise confirmation; administer 300 mcg Anti-D if A-negative mother develops vaginal bleeding or confirmed pregnancy loss. MDT: Not required (routine OB follow-up).", "takeaway": "Dynamic probe-pressure ovarian mobility saves desired IVF pregnancies from catastrophic premature methotrexate toxicity."}, {"num": 3, "title": "Quantifying Subchorionic Hematoma by Sac Circumference ( 8w 1d )", "scenario": "A 27-year-old primigravida presents with two days of bright red spotting and no clots.", "thought": "A 16.5 mm live embryo ( FHR 160 bpm on M-mode) sits comfortably within a 27.0 mm sac alongside a 24 x 9 mm crescentic hypoechoic avascular collection beneath the lower-posterior chorion. Rather than quoting isolated linear millimeters\u2014which exaggerate small bleeds\u2014Indian tertiary reporting expresses hematoma extent as a fraction of gestational sac circumference: involvement of < 1/3 ( < 25% ) with normal embryonic heart rate and a closed internal cervical os predicts a reassuring outcome, whereas > 2/3 circumferential detachment elevates loss risk.", "impression": "Live intrauterine pregnancy ( 8w 1d , CRL 16.5 mm ) with a small subchorionic hematoma involving < 1/3 of the gestational sac circumference; closed internal os.", "workup": "Obstetric supportive care and a single repeat ultrasound in 2 weeks to confirm hematoma resorption prior to the 11\u201314w combined screen. MDT: Not required.", "takeaway": "Framing hematoma size as a fraction of sac circumference gives both obstetrician and mother realistic reassurance without overstating danger."}]}, {"id": "ch15-b", "chapter": "Ch 15 \u00b7 Sec B: 11\u201314w Screening (Vignettes 4\u20137)", "chapterShort": "Vignettes 4\u20137", "img": "vignette_early_fts", "sfx": "3.5 mm WALL!", "narration": "Four pivotal 11\u201314w crossroads: why PGT-A NEVER clears NT 3.8 mm, how 3.5 mm separates contingent NIPS from direct CVS, why pregestational diabetes needs THREE echoes despite normal NT, and why <14w primary CMV gets Valaciclovir 8 g/day immediately while delaying amnio to 20\u201321w.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Keep 3.5 mm razor-sharp: NT 3.8 mm in a 'PGT-A euploid' embryo STILL goes straight to CVS + SNP-CMA + RASopathy (PGT-A misses microdeletions & Noonan!). Meanwhile NT 2.6 mm with 1:320 risk stays in the contingent NIPS zone!"}], "vignettes": [{"num": 4, "title": "Thickened NT 3.8 mm in a \"PGT-A Euploid\" IVF Singleton ( 12w 4d )", "scenario": "A 35-year-old primigravida pregnant after IVF-ICSI transfer of a \"PGT-A euploid blastocyst\" attends routine 12w 4d screening.", "thought": "The CRL ( 63.0 mm ), ossified nasal bone, positive ductus venosus a-wave ( PIV 1.18 ), and absent tricuspid regurgitation look reassuring\u2014until the midsagittal nuchal plane reveals NT 3.8 mm ( >= 3.5 mm , above the 99th centile). Many clinicians mistakenly reassure families because PGT-A cleared the embryo. Remember tissue resolution: blastocyst trophectoderm PGT-A checks whole-chromosome aneuploidy ( ~5\u201310 Mb ) and misses submicroscopic microdeletions ( ~5\u20138% incremental yield on CMA), Noonan/RASopathy single-gene variants, and structural heart defects. Neither repeat cfDNA nor Double Marker is appropriate here.", "impression": "Live fetus ( 12w 4d , CRL 63.0 mm ) with thickened nuchal translucency ( 3.8 mm , > 99th centile) despite prior PGT-A; direct diagnostic invasive testing and staged cardiac surveillance recommended.", "workup": "Offer direct CVS ( < 14w , now) for rapid QF-PCR/FISH + first-tier SNP-CMA + maternal cell contamination ( MCC ) check, with reflex Trio WES / RASopathy panel if CMA is normal (continue low-risk aspirin/PE triage by UtA PI 1.42 ). Schedule 16w early anatomy, 18\u201320w TIFFA + Fetal Echo, and Mandatory 23\u201325w Repeat Fetal Echo. MDT: Yes (Fetal Medicine, Clinical Genetics, Pediatric Cardiology).", "takeaway": "Explain why PGT-A never immunizes a fetus against NT >= 3.5 mm ; reassure honestly that if CMA, RASopathy testing, and the 23\u201325w echo normalize, prognosis approaches baseline ( ~95% favorable if NT resolves)."}, {"num": 5, "title": "Intermediate Combined Screen ( 1:320 ) & Borderline NT 2.6 mm ( 13w 1d )", "scenario": "A 32-year-old primigravida arrives with an intermediate first-trimester combined risk of 1:320 ( PAPP-A 0.62 MoM , free beta-hCG 1.55 MoM ) and CRL 69.0 mm .", "thought": "The NT measures 2.6 mm ( 95th\u201398th centile, strictly below 3.5 mm ), with an ossified 2.4 mm nasal bone, positive DV a-wave ( PIV 1.02 ), absent TR, and normal early anatomy ( butterfly choroid , intact skull, normal bladder). Unlike NT >= 3.5 mm , an intermediate risk ( 1:251 to 1:1000 ) with < 3.5 mm NT and normal anatomy sits squarely in the contingent choice zone: high-accuracy NIPS/cfDNA immediately (counseling its placental screening limits and mandatory invasive confirmation if positive) versus waiting for elective amniocentesis at >= 15\u201316w (never < 15w , and never duplicate a Quadruple Marker on top of a completed Double Marker!).", "impression": "Live fetus ( 13w 1d ) with mildly prominent nuchal translucency ( 2.6 mm , 95th\u2013 98th centile, < 3.5 mm ) and intermediate combined risk ( 1:320 ); secondary markers ( NB, DV, TR ) reassuring.", "workup": "Non-directive offer of immediate NIPS/cfDNA versus >= 15\u201316w amniocentesis ( QF-PCR + SNP-CMA ); book 19\u201320w TIFFA + cardiac sweep ( 23\u201325w Fetal Echo if institutional cutoff includes >= 95th NT). MDT: Conditional (Genetics/Fetal Medicine if parents prefer invasive counseling).", "takeaway": "Keep 3.5 mm razor-sharp as the watershed separating contingent NIPS ( < 3.5 mm ) from mandatory invasive CMA ( >= 3.5 mm )."}, {"num": 6, "title": "Pregestational Diabetes with Normal NT 1.7 mm ( 13w 4d )", "scenario": "A 31-year-old G2P1 with insulin-treated Type 2 diabetes ( HbA1c 7.6% at booking) undergoes routine 13w 4d screening.", "thought": "Today's NT ( 1.7 mm ), ossified nasal bone, DV/TR, 4CV heart position, and early sacral ossification (an essential check for diabetic caudal regression) are reassuringly normal. Yet a 7.6% HbA1c during embryogenesis places this fetus on a mandatory three-echo trajectory plus early metabolic/preeclampsia protection\u2014because conotruncal/septal defects appear at 19\u201325w , while diabetic hypertrophic cardiomyopathy peaks after 30\u201332w . Furthermore, 13w 4d is only two days before the 13+6w Double Marker ceiling!", "impression": "Live fetus ( 13w 4d , CRL 75.0 mm ) with normal first-trimester nuchal markers and reassuring early anatomy; elevated maternal pregestational diabetic cardiac and preeclampsia surveillance required.", "workup": "Draw Double Marker today ( <= 13+6w ), tighten glycemic targets ( fasting < 95 , 1h PP < 140 mg/dL ), continue 5 mg folic acid, and start Aspirin 150 mg HS < 16w through 36w . Book 19w TIFFA + baseline Fetal Echo, Mandatory 23\u201325w Repeat Fetal Echo, and 30\u201332w third Fetal Echo for interventricular septal hypertrophy, alongside growth/Doppler checks. MDT: Yes (MFM, Endocrinology, Pediatric Cardiology).", "takeaway": "A normal 13w NT never exempts pregestational diabetes from three scheduled fetal echocardiograms ( 19w , 23\u201325w , 30\u201332w )."}, {"num": 7, "title": "Acute Primary CMV Infection Before 14 Weeks ( 12w 4d )", "scenario": "A 29-year-old G2P1 whose toddler attends daycare developed a flu-like illness at 8 weeks ; serology confirms reactive CMV IgM and low IgG avidity ( 18% ), and her 12w 4d NT scan ( CRL 62.0 mm , NT 1.5 mm ) looks entirely normal.", "thought": "Two biological rules govern this consultation. First, first-trimester primary CMV is the highest-risk window for severe fetal brain injury, yet a normal 12-week scan means nothing for prognosis because viral periventricular/cortical lesions appear in the second and third trimesters. Second, recent high-dose oral Valaciclovir ( 8 g/day = 2 g QID or 4 g BID ) started < 14w cuts vertical transmission by roughly 70% . Resist any temptation to tap early: CVS misses fetal renal shedding, and premature < 20w amniocentesis produces false-negatives!", "impression": "Live fetus ( 12w 4d ) with normal early morphology in confirmed first-trimester maternal primary CMV infection ( low avidity 18% ); urgent antiviral prophylaxis and delayed diagnostic amniocentesis protocol indicated.", "workup": "Start oral Valaciclovir 8 g/day immediately ( < 14w ) with brisk hydration and baseline/2-weekly serum creatinine; defer amniocentesis CMV quantitative PCR strictly until 20\u201321w ( >= 6\u20138w post-seroconversion) alongside 20w targeted neurosonogram. MDT: Yes (Fetal Medicine, Pediatric Infectious Diseases).", "takeaway": "Treat early with Valaciclovir 8 g/day , wait patiently until 20\u201321w for accurate fetal urine CMV PCR, and never reassure solely from a normal 12w scan."}]}, {"id": "ch15-c", "chapter": "Ch 15 \u00b7 Sec C: Fetal Brain & NSG (Vignettes 8\u201313)", "chapterShort": "Vignettes 8\u201313", "img": "vignette_cns_face", "sfx": "TVS NEURO!", "narration": "Six high-stakes fetal brain cases: unclear CSP unmasking partial ACC, isolated 10.6 mm mild VM (90\u201395% normal if isolated!), CMV periventricular triad vs late polymicrogyria (>24w Medical Board), delayed Grade III IVH 10 days post-maternal Dengue, and Zika subcortical junction calcifications.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Wait \u2014 the mother's Dengue platelets already recovered to 145,000! Why rescan the fetal brain 1\u20132 weeks later?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Because transient fetal thrombocytopenia during her 14,000 nadir can silently trigger delayed Grade III\u2013IV fetal intraventricular hemorrhage! Always rescan the fetal brain 1\u20132 weeks post-severe maternal Dengue!"}], "vignettes": [{"num": 8, "title": "Unclear CSP at TIFFA Leading to Suspected Partial ACC ( 20w 2d )", "scenario": "A 28-year-old primigravida with low-risk FTS is referred at 20w 2d because the outside TIFFA could not clearly delineate the cavum septi pellucidi (CSP).", "thought": "Never guess at an indistinct CSP on an axial transabdominal plane! Switching to transabdominal plus high-frequency transvaginal multiplanar neurosonography reveals an abnormally short, narrow dysplastic CSP ( length 4.2 mm , ratio < 1.5 ), mild frontal-horn asymmetry ( 4.8 vs 7.2 mm ; posterior atria 7.9 vs 9.6 mm ), and a foreshortened corpus callosum ( 15.2 mm , < 5th centile on SFM curves) with blunted posterior splenium\u2014suspected partial agenesis of the corpus callosum (pACC). Because the splenium continues lengthening into the late second trimester and cortical polymicrogyria may still be evolving, one scan cannot settle prognosis alone.", "impression": "Suspected partial agenesis of the corpus callosum ( 15.2 mm , < 5th centile ) with dysplastic CSP and mild frontal horn asymmetry; targeted genetic and serial neurosonogram-MRI staging advised.", "workup": "Offer amniocentesis ( >= 16w ) for SNP-CMA + reflex Trio WES ( ARX, DCC, TUBA1A ) and TORCH/CMV PCR. Schedule 2\u20133 serial neurosonograms every 2\u20134 weeks (first repeat at 22+0 to 23+4w inside the 24w legal window, plus 26\u201328w coupled with 1.5T Fetal Brain MRI). MDT: Yes (Fetal Medicine, Pediatric Neurology, Genetics).", "takeaway": "In truly isolated callosal dysgenesis with normal CMA, Trio WES, and 26\u201328w MRI, approximately 70\u201375% of children achieve favorable neurodevelopment."}, {"num": 9, "title": "Isolated Unilateral Mild Ventriculomegaly ( 10.6 mm at 20w 3d )", "scenario": "A 29-year-old primigravida ( low-risk FTS ) is referred for a 10.6 mm left lateral ventricular atrium at 20w 3d .", "thought": "Measured strictly perpendicular to the choroid glomus at the parieto-occipital sulcus (SFM Neurocon standard), 10.6 mm falls squarely in mild ventriculomegaly ( 10.0\u201312.0 mm ) while the right atrium measures 7.2 mm . Detailed TA + TVS neurosonography shows normal CSP ( 5.4 mm ), intact corpus callosum ( 20.2 mm ), smooth ependyma without halo/clot, normal vermis/cisterna magna, and 4VI > 1 . Remember ~15% of seemingly isolated mild VM cases unveil occult cortical/migration lesions on 26\u201330w MRI or progress serially.", "impression": "Apparently isolated mild unilateral left lateral ventriculomegaly ( 10.6 mm ; right 7.2 mm ); multiplanar neurosonogram otherwise normal.", "workup": "Offer amniocentesis ( 20+3w qualifies for both SNP-CMA and CMV/Toxoplasma PCR ), maternal CMV/Toxo serology with avidity, 3 serial neurosonograms at 22\u201323w , 24\u2013 25w , and 28w , and 26\u201330w 1.5T Fetal Brain MRI. MDT: Yes (Fetal Medicine, Pediatric Neurology).", "takeaway": "When CMA, infectious PCR, serial scans, and Fetal MRI remain isolated and stable, 90\u201395% of babies experience normal neurodevelopmental outcomes."}, {"num": 10, "title": "Classic Neurosonographic CMV Triad ( 21w 4d )", "scenario": "A 28-year-old primigravida whose 20w 5d amniocentesis confirmed strongly positive CMV PCR (after untreated first-trimester infection) returns at 21w 4d for dedicated neurosonography.", "thought": "Transvaginal neurosonography unmasks the unmistakable footprint of necrotizing ventriculitis and periventricular ependymal inflammation: (1) bright periventricular ependymal halo with punctate periventricular calcifications, (2) branching echogenic lines in the basal ganglia ( lenticulostriate vasculopathy ), and (3) temporal/occipital horn subependymal pseudocysts, accompanied by a 40 mm placentomegaly. Unlike diffuse parenchymal toxoplasmosis calcifications, CMV hugs the ventricular ependyma and germinal matrix.", "impression": "Confirmed fetal congenital CMV CNS involvement demonstrating periventricular halo/calcifications, lenticulostriate vasculopathy, and temporal horn pseudocysts.", "workup": "Expedite MFM, Pediatric Infectious Diseases, and Pediatric Neurology counseling regarding significant sensorineural hearing loss and neurodevelopmental risk before the 24+0w statutory threshold; if continuing, schedule 28\u201332w Fetal MRI for polymicrogyria/white-matter injury and plan neonatal urine/saliva PCR, BAER audiology, and 6-month oral Valganciclovir evaluation. MDT: Yes (Fetal Medicine, Ped ID, Ped Neurology).", "takeaway": "Normal early ultrasound never guarantees safety after first-trimester CMV; temporal horn pseudocysts and periventricular halos carry guarded neurosensory prognosis."}, {"num": 11, "title": "Late-Referred CMV with Microcephaly & Polymicrogyria ( 25w 2d )", "scenario": "A 27-year-old G2P1 (unscreened 1st trimester; febrile illness at 10w; positive amnio CMV PCR at 24w) presents at 25w 2d with progressive head-circumference lag.", "thought": "Head circumference ( 212.0 mm ) has fallen below -2.6 SD on Chervenak tables alongside moderate bilateral ventriculomegaly ( 13.8 / 13.4 mm ), dense periventricular calcifications, and abnormally shallow, wide, unopercularized Sylvian fissures ( < 5th centile on SFM INTERGROWTH- 21st depth curves) lined by an irregular nodular cortex\u2014classic CMV polymicrogyria. Because gestational age exceeds 24+0w , Indian law places any termination request before the State Medical Board, requiring crystal-clear MRI confirmation of cortical architecture.", "impression": "Severe congenital CMV brain injury at 25w 2d with progressive microcephaly ( < -2.6 SD ), moderate ventriculomegaly, and suspected cortical polymicrogyria ( beyond 24w bracket).", "workup": "Urgent 1.5T Fetal Brain MRI ( T2-FSE + SSFP , no gadolinium) within 72 hours; urgent MFM, Pediatric Neurology, and Infectious Diseases consultation; provide non- directive support for both Level III NICU continuation and treating obstetrician / State Medical Board review under MTP Amendment Act 2021 Rule 3A ( 3d/5d ). MDT: Yes (Full Neuro + ID +/- Medical Board).", "takeaway": "Shallow Sylvian fissures on transvaginal neurosonography after 24w demand urgent MRI to map cortical migrational arrest."}, {"num": 12, "title": "Delayed Bilateral Fetal IVH 10 Days After Severe Maternal Dengue ( 34w 1d )", "scenario": "A 29-year-old primigravida with normal 20w TIFFA and 30w growth scan developed severe Dengue hemorrhagic fever 10 days ago (platelet nadir 14,000/mm3 , now recovered to 145,000 ) and presents at 34w 1d with newly detected ventriculomegaly.", "thought": "Acute bilateral echogenic intraventricular clots fill and distend both lateral ventricles ( 14.5 / 13.8 mm ) with brightly echogenic thickened ependyma, indicating Grade III fetal intraventricular hemorrhage secondary to transient transplacental thrombocytopenia/endothelial shock (with subtle adjacent periventricular echogenicity needing MRI SWI/T1 to exclude Grade IV venous hemorrhagic infarction).", "impression": "New third-trimester bilateral Grade III intraventricular hemorrhage ( 14.5 / 13.8 mm ; possible parenchymal extension) 10 days post-severe maternal Dengue thrombocytopenia.", "workup": "Urgent same-day handover; urgent 1.5T Fetal Brain MRI ( T2 + T1/SWI , no gadolinium); exclude concurrent FNAIT/coagulopathy; twice-weekly ventricle/HC/BPP/MCA- PSV monitoring; deliver at Level III NICU + Neurosurgery readiness. MDT: Yes (Urgent MFM, Ped Neurology, Neurosurgery, NICU).", "takeaway": "Always rescan the fetal brain 1\u20132 weeks after severe maternal Dengue thrombocytopenia, even when maternal platelets have recovered!"}, {"num": 13, "title": "Congenital Zika Syndrome Spectrum in an Outbreak Cluster ( 25w 4d )", "scenario": "A 27-year-old primigravida with RT-PCR-confirmed Zika infection at 9w (missed intermediate follow-up after 12w NT) presents at 25w 4d .", "thought": "Whereas CMV calcifications hug the periventricular lining, Congenital Zika Syndrome produces severe disproportionate microcephaly ( HC 200.0 mm , -3.6 SD on Chervenak criteria) with cranial collapse/sloped forehead, coarse calcifications at the gray-white subcortical cortical junction, ventriculomegaly ( 14.2 mm ), simplified gyri, and neurogenic bilateral clubfoot ( CTEV ).", "impression": "Severe fetal CNS disruption consistent with Congenital Zika Syndrome ( HC -3.6 SD , subcortical junction calcifications, ventriculomegaly, bilateral CTEV; beyond 24w bracket).", "workup": "1.5T Fetal Brain MRI to map polymicrogyria and brainstem/cerebellar hypoplasia; optional amnio Zika RT-PCR + CMA; MFM, Pediatric Neurology, and Infectious Diseases counseling with strictly non-directive Medical Board vs continuation/comfort-care discussion. MDT: Yes.", "takeaway": "Remember SFM arboviral guidance\u2014a normal 20w scan never excludes Zika microcephaly; serial third-trimester neurosonograms are mandatory after exposure."}]}, {"id": "ch15-d", "chapter": "Ch 15 \u00b7 Sec D: Face, Neck & Airway (Vignettes 14\u201316)", "chapterShort": "Vignettes 14\u201316", "img": "vignette_cns_face", "narration": "Three facial/orbital cases where tiny millimeters rewrite delivery plans: downgrading borderline micrognathia (IFA 49 deg, Jaw Index 0.21) from EXIT CS when stomach & AFI stay normal, spotting unilateral solid-lens cataract >=5w after chickenpox, and recognizing the classic Congenital Rubella triad.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "A normal fetal lens is a crisp white ring around a clear black center. If the ENTIRE inside glows solid white >=5 weeks after maternal Varicella or early Rubella, you've caught a congenital cataract!"}], "vignettes": [{"num": 14, "title": "Borderline Micrognathia, Jaw Index & Airway Readiness ( 24w 4d )", "scenario": "A 27-year-old primigravida ( low-risk FTS ; 20w TIFFA noted \"profile limited by lie\") returns at 24w 4d for a receding chin.", "thought": "Midsagittal profile confirms borderline retrognathia/micrognathia: Inferior Facial Angle ( IFA ) 49 deg ( < 49\u201350 deg micrognathia cutoff) and Jaw Index 0.21 ( < 23% cutoff). The upper lip is intact, yet dynamic glossoptosis and an isolated U-shaped posterior cleft palate (Pierre Robin sequence) frequently hide from ultrasound behind the alveolar ridge. Measuring stomach fullness and amniotic fluid serially separates benign catch-up growth from glossoptotic swallowing obstruction!", "impression": "Borderline isolated fetal micrognathia ( IFA 49 deg , Jaw Index 0.21 ); targeted airway MRI and serial swallowing surveillance advised.", "workup": "Targeted neurosonogram; offer amnio CMA + Trio WES ( COL2A1, COL11A1, SOX9, TCOF1 ); check parents for myopia/micrognathia (Stickler syndrome); book 26\u201330w Fetal Oral/Airway MRI and serial 28w, 32w, 36w checks for mandibular growth, stomach bubble, and AFI. MDT: Yes (Fetal Medicine, Pediatric ENT, Neonatology; reserve EXIT solely if MRI/polyhydramnios/absent stomach shows severe airway obstruction).", "takeaway": "Normal stomach bubble and normal AFI through 32w with unobstructed MRI airway safely downgrade an alarming jaw number from EXIT CS to standard Level III ENT standby."}, {"num": 15, "title": "Unilateral Cataract & Microphthalmia Post-Maternal Varicella ( 22w 2d )", "scenario": "A 28-year-old G2P1 treated with oral acyclovir (no VZIG available) for varicella rash at 15w 1d attends targeted scanning at 22w 2d ( 7 weeks post-rash).", "thought": "Coronal and axial orbital planes (SFM Trout centiles) reveal left microphthalmia ( 8.2 mm , < 5th centile vs 11.4 mm right) containing a solid brightly echogenic lens (congenital cataract) alongside microcephaly ( HC < 3rd ) and mild ventriculomegaly ( 11.4 mm ). Normal fetal lenses show a crisp hyperechoic circular rim around an anechoic center; total internal echogenicity equals cataract!", "impression": "Unilateral left microphthalmia and congenital cataract with microcephaly and mild ventriculomegaly ( Congenital Varicella Syndrome spectrum).", "workup": "Offer amniocentesis VZV PCR + CMA; prompt Pediatric Ophthalmology, Pediatric Neurology, and MFM consultation ( < 24w bracket clarity); if continuing, >= 24\u2013 26w Fetal Brain MRI and q2\u20133w serial HC/ventricle scans. MDT: Yes.", "takeaway": "Always inspect orbital diameters and internal lens echogenicity >= 5 weeks after first- half maternal chickenpox."}, {"num": 16, "title": "Classic Congenital Rubella Triad After Early Infection ( 21w 4d )", "scenario": "An unvaccinated 24-year-old primigravida with IgM-positive, low-avidity Rubella infection at 7 weeks presents at 21w 4d .", "thought": "Maternal infection before 11 weeks carries > 80% congenital rubella risk. The scan converges on the classical triad: bilateral microphthalmia ( 8.6 / 8.8 mm ) with solid echogenic bilateral cataracts, perimembranous VSD + narrow main pulmonary artery ( PA stenosis ), and early symmetric FGR ( EFW 3.5th centile , HC < 3rd ).", "impression": "Fetal multisystem findings compatible with Congenital Rubella Syndrome (bilateral cataracts/microphthalmia, cardiac defect, early symmetric FGR).", "workup": "Dedicated Fetal Echocardiography; optional amnio Rubella RT- PCR + CMA; MFM, Pediatric Cardiology, Ophthalmology, and ID counseling ( < 24w window); if continuing, serial q2\u20133w Doppler/echo + 28w MRI + neonatal BAER audiology and contact isolation (CRS infants shed virus up to 1 year!). MDT: Yes.", "takeaway": "Prevention is postpartum MR vaccination for every seronegative mother (strictly non- pregnant, with 28-day contraception)."}]}, {"id": "ch15-e", "chapter": "Ch 15 \u00b7 Sec E: Fetal Heart & Thorax (Vignettes 17\u201323)", "chapterShort": "Vignettes 17\u201323", "img": "vignette_heart", "sfx": "3VT THYMUS!", "narration": "Seven cardiology masterclasses: isolated EIF in an unscreened 16w mother (Quad/NIPS, no echo!), small VSD hiding evolving coarctation, PA-VSD + RAA + absent thymus (race 24w with 22q11.2 FISH!), acute NSAID ductal constriction (STOP NSAIDs!), Lithium Ebstein, critical AS evolving to HLHS, and 22w->32w CoA.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "At 31 weeks, the ductus arteriosus PI crashed to 1.48 with PSV 178 cm/s and sudden low fluid! What's the first question to ask?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Ask directly about OTC painkillers (Indomethacin/Diclofenac) and herbal teas! Stop NSAIDs immediately \u2014 ductal PI usually bounces back >=2.0 within 48\u201372 hours!"}], "vignettes": [{"num": 17, "title": "Isolated EIF in an Unscreened 16w 2d Pregnancy", "scenario": "A 27-year-old primigravida booking late at 16w 2d (missed 11\u201314w NT/Double Marker) has a single 2.1 mm left ventricular echogenic focus (EIF).", "thought": "Two instincts collide in inexperienced hands: either over-ordering a formal Pediatric Fetal Echo or ignoring that the mother is completely unscreened. On pooled meta-analysis, an isolated EIF carries an isolated LR of 0.95 , contributing zero structural heart defect risk when 4CV , LVOT , RVOT , and 3VT are normal. However, because she missed first-trimester screening, 16w 2d sits squarely inside the ideal 16\u201318w Quadruple Marker (or NIPS) baseline window!", "impression": "Isolated 2.1 mm left ventricular echogenic intracardiac focus in an unscreened pregnancy; otherwise normal early cardiac survey.", "workup": "Offer baseline aneuploidy screening via NIPS ( >= 10w ) or Quadruple Marker ( 16\u201318w ideal); skip invasive testing unless screen-positive, skip dedicated Fetal Echo, and book a single routine 20\u201321w TIFFA. MDT: NO.", "takeaway": "Isolated EIF needs aneuploidy screening review only if unscreened\u2014never a cardiology referral or serial heart scans."}, {"num": 18, "title": "Small Muscular VSD ( 1.9 mm ) with Subtle RV > LV \u2014 The Coarctation Watch ( 19w 4d )", "scenario": "A 28-year-old primigravida ( low-risk FTS 1:1800 ) is referred at 19w 4d for a tiny muscular VSD and mild ventricular asymmetry.", "thought": "Isolated small muscular VSDs ( < 3 mm ) close spontaneously in ~75\u201380% of cases and carry negligible chromosomal risk. Why, then, must we NOT discharge her? Look closely at arch proportions: RV/LV width is 1.23 ( 7.4 vs 6.0 mm ) and MPA/Ao is 1.37 with a mildly small aortic isthmus ( Z -1.4 ), though arch flow remains forward without a contraductal shelf yet. Borderline coarctation hides behind a small VSD at 19w before progressive third-trimester hypoplasia declares!", "impression": "Small 1.9 mm muscular VSD with mild right-over-left ventricular and great-artery discrepancy ( isthmus Z -1.4 ); serial third-trimester coarctation surveillance mandatory.", "workup": "Non-directive discussion of optional amnio CMA (low isolated yield, mildly raised with arch asymmetry); baseline Pediatric Echo confirm, then MANDATORY Repeat Fetal Echo at 23\u201325w AND 3rd Echo at 30\u201332w checking arch Z-score drop ( < -2.0 ), shelf emergence, or retrograde arch flow. MDT: Yes (Fetal Medicine, Pediatric Cardiology).", "takeaway": "Never sign off a \"small VSD\" without inspecting RV/LV and 3VT isthmus caliber\u2014and book 23\u201325w + 30\u201332w echoes whenever asymmetry appears."}, {"num": 19, "title": "TOF / PA-VSD + Right Aortic Arch + Absent Thymus ( 22w 1d )", "scenario": "A 30-year-old primigravida ( 12w NT 2.1 mm ) is referred at 22w 1d for an overriding aorta.", "thought": "Integrating all SFM echo planes exposes the entire conotruncal triad: LVOT shows a 4.8 mm malalignment VSD + > 50% overriding dilated aorta; RVOT ends blindly at an atretic pulmonary valve with tiny confluent PAs ( 2.3 mm ) fed retrogradely via a tortuous ductus (+/- evolving MAPCAs); and 3VT reveals a Right Aortic Arch AND absent/hypoplastic thymus ( thymic-thoracic ratio lost, anterior PA abutting sternum). That combination shouts 22q11.2 deletion ( 20% in PA-VSD, higher with RAA + thymic aplasia)\u2014and with 24+0w only 13 days away, rapid FISH cannot wait!", "impression": "Pulmonary atresia with VSD ( PA-VSD / extreme TOF ), right aortic arch, and absent thymus ( < 24w statutory window; high suspicion for 22q11.2 microdeletion).", "workup": "Expedited amniocentesis ( 22+1w ) for rapid 22q11.2 + T13/18/21 FISH ( 48\u201372h ) AND SNP-CMA (check parental 22q11 if positive); serial Fetal Echoes at 26\u201328w and 32\u201334w tracking branch PA growth and MAPCA vs ductal dependence; planned 38\u201339w delivery at tertiary pediatric cardiac center ( PGE1 standby). MDT: Yes (Full Cardiac/CTVS/Genetics/Level III NICU).", "takeaway": "Always inspect the thymus in the 3VT plane whenever a conotruncal or arch anomaly is spotted, and race the 24w clock with rapid FISH + CMA."}, {"num": 20, "title": "Acute NSAID / Indomethacin Ductal Constriction ( 31w 2d )", "scenario": "A 31-year-old G2P1 took oral Indomethacin ( 75 mg/day plus OTC Diclofenac) for 5 days and arrives for urgent echo at 31w 2d noting reduced fetal fluid ( AFI 7.2 cm ).", "thought": "After 28\u201330 weeks , fetal ductal prostaglandin sensitivity skyrockets. Color Doppler on 3VT and ductal arch planes immediately shows intense luminal aliasing near the isthmus: PSV 178 cm/s ( > 140 cm/s ), EDV 48 cm/s ( > 30\u201345 cm/s ), and Ductal PI 1.48 ( < 1.9 ), accompanied by moderate tricuspid regurgitation and mild RV dilation\u2014classic NSAID-induced premature ductal constriction (plus prostaglandin-mediated oligohydramnios).", "impression": "CRITICAL: Acute NSAID-induced fetal ductus arteriosus constriction ( PI 1.48 , PSV 178 / EDV 48 cm/s ) with moderate TR and borderline oligohydramnios; urgent clinician read-back completed.", "workup": "IMMEDIATE NABH 10\u201315 min verbal alert: STOP Indomethacin/NSAIDs immediately (switch to acetaminophen/non-NSAID analgesia) + NST check; repeat Fetal Echo + AFI in 48\u201372 hours (ductal PI usually normalizes >= 2.0 rapidly once prostaglandin blockade clears). MDT: Yes (Urgent MFM, Pediatric Cardiology, NICU).", "takeaway": "Every third-trimester mother with acute ductal constriction or unexplained oligohydramnios must be quizzed directly about OTC painkillers, herbal teas, and polyphenol-heavy remedies."}, {"num": 21, "title": "Lithium-Associated Ebstein Anomaly ( 21w 0d )", "scenario": "A 31-year-old primigravida with bipolar I disorder controlled on Lithium ( 900 mg/day ) undergoes targeted 21w 0d fetal echocardiography.", "thought": "First-trimester Lithium carries a small ( ~1\u20132% absolute\u2014much lower than historical registries) association with Ebstein anomaly. Here, 4CV shows mild cardiomegaly ( CT ratio 0.44 ), dilated RA, apical displacement of the septal tricuspid leaflet ( 8.2 mm below the mitral hinge) creating an atrialized RV, and holosystolic TR originating deep within the RV (distinguishing Ebstein from annular tricuspid dysplasia!). Crucially, antegrade forward flow across the pulmonary valve and ductus persists without a lethal circular shunt\u2014predicting far better survival than pulmonary atresia or hydrops.", "impression": "Mild-to-moderate Ebstein anomaly ( 8.2 mm septal leaflet offset, deep holosystolic TR) with preserved antegrade pulmonary flow and no hydrops.", "workup": "Joint Fetal Cardiology, MFM, and Perinatal Psychiatry care (never abruptly stop mood-stabilizing Lithium without psychiatry; monitor serum levels & adjust around labor); optional amnio CMA; q2\u20133w Fetal Echoes tracking CT ratio , antegrade PA/DA flow, and WPW SVT; Level III cardiac delivery. MDT: Yes.", "takeaway": "Preserved forward pulmonary flow without circular shunt turns Lithium-linked Ebstein from bleak textbook fear into manageable multidisciplinary planning."}, {"num": 22, "title": "Watching Critical Aortic Stenosis Evolve Into HLHS ( 20w -> 28w 4d )", "scenario": "At 20w , this fetus had a dilated, globular, hypokinetic LV with bright endocardial fibroelastosis (EFE) and critical aortic stenosis ( normal CMA , parents elected continuation); she returns at 28w 4d .", "thought": "Serial echo captures one of fetal cardiology's most dramatic hemodynamic transformations: deprived of flow-driven stretch, the once-dilated LV has arrested in growth and contracted into a tiny, thick-walled, bright non-apex-forming cavity with absent mitral inflow, an RV-formed apex, dilated PA, and retrograde flow throughout the transverse aortic arch\u2014full evolution into Hypoplastic Left Heart Syndrome ( HLHS ). Reassuringly, pulmonary venous Doppler remains forward without restrictive atrial-septum high-velocity A -reversal ( > 100 cm/s LA hypertension).", "impression": "Interval evolution of 20w critical aortic stenosis into classic Hypoplastic Left Heart Syndrome ( non-apex-forming EFE LV , retrograde aortic arch) with unobstructed foramen ovale.", "workup": "Update Pediatric Cardiology & CTVS plan to staged univentricular palliation (Norwood/hybrid); repeat echoes at 32\u201334w and 36\u201337w specifically auditing pulmonary venous Doppler and FO restriction ( emergency BAS flag at birth); 38\u201339w cardiac-center delivery ( PGE1 at birth). MDT: Yes.", "takeaway": "Always counsel families at 20w critical AS that left-heart growth often arrests over the next two months into HLHS, requiring serial third-trimester checks of the foramen ovale."}, {"num": 23, "title": "Borderline Isthmus ( 22w Z -1.5 ) Declaring True Coarctation ( 32w 2d )", "scenario": "A 27-year-old primigravida whose 22w echo showed borderline RV > LV ( 1.22 ) and isthmus Z -1.5 (smooth arch, forward flow) returns at 32w 2d .", "thought": "Longitudinal Z-score comparison on the same nomogram gives the objective answer: RV/LV widened ( > 1.69 SFM threshold), 3VT aorta narrowed to 2.9 mm vs PA 8.2 mm , isthmus Z- score fell to -2.8 , and the sagittal \"candy-cane\" view now reveals a crisp posterior contraductal shelf with bidirectional/reversed arch flow. What looked equivocal at 22w is now true critical Coarctation of the Aorta needing immediate postnatal prostaglandin!", "impression": "Progressive third-trimester Coarctation of the Aorta ( isthmus Z -2.8 , contraductal shelf, bidirectional arch flow) evolved from borderline 22w asymmetry.", "workup": "Escalate birth plan immediately with Pediatric Cardiology & CTVS from watchful postnatal exam to mandatory 38\u201339w cardiac-center delivery with immediate PGE1 infusion before ductal closure; pre-delivery 35\u201336w echo. MDT: Yes.", "takeaway": "Borderline 22w ventricular/arch disproportion must always be tracked past 30\u201332w so duct-dependent coarctation never delivers in a peripheral nursing home."}]}, {"id": "ch15-f", "chapter": "Ch 15 \u00b7 Sec F: GI & Abdominal Wall (Vignettes 24\u201327)", "chapterShort": "Vignettes 24\u201327", "img": "vignette_gi_gu", "sfx": "WAIT 21w!", "narration": "Four Indian GI & infection cases: IVF mother with PUO + prior endometrial TB + fetal hepatic calcifications, resisting the 17w CMV amnio trap while keeping Valaciclovir running to 21w, NACO 'Test & Treat' Penicillin for RPR 1:16 syphilis, and rescuing normal 10w5d midgut herniation from a wrongful termination referral!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "At 10w 5d (CRL 38.4 mm), a 5.8 mm bowel-only bulge at the cord base is 100% NORMAL physiological midgut herniation! Knowing CRL <45 mm + <=7 mm + no liver/stomach just saved a completely healthy baby!"}], "vignettes": [{"num": 24, "title": "IVF Pregnancy with PUO, Prior Genital TB & Hepatic Calcifications ( 21w 3d )", "scenario": "A 32-year-old primigravida (IVF-ET for tubal infertility, incomplete ATT for endometrial TB 3 years ago) presents at 21w 3d with 6 weeks of unexplained fever and 4 kg weight loss.", "thought": "Using the strict 4-rule transabdominal echogenic bowel protocol ( 3.5 MHz , harmonics OFF, gain lowered until bowel equals/exceeds iliac bone), we confirm Grade 2 echogenic bowel PLUS two 3 mm punctate hepatic calcifications and porta-hepatis prominence. In an Indian IVF mother with prior genital/endometrial TB and prolonged PUO, hematogenous umbilical-vein or swallowed- amniotic reactivation tuberculosis seeds the fetal liver and gut first!", "impression": "Grade 2 fetal echogenic bowel with punctate hepatic calcifications in maternal prolonged pyrexia and prior endometrial TB ( rule out congenital TB alongside CMV/Toxo/CMA/CFTR ).", "workup": "Urgent maternal Pulmonology/ID workup (sputum/urine CBNAAT, shielded CXR [ < 0.01 mGy fetal dose!], LFTs; start HRZE + pyridoxine immediately if active TB); maternal CMV/Toxo/VDRL; offer amniocentesis ( 21w 3d optimal) for CMV/Toxo PCR + CMA + CFTR/HPLC; plan placental histopathology + CBNAAT at birth. MDT: Yes (MFM, ID/Pulmonology, Neonatology).", "takeaway": "Prior inadequately treated endometrial TB frequently hides behind Indian IVF infertility\u2014always link maternal PUO + fetal hepatic foci to TB investigation."}, {"num": 25, "title": "CMV Seroconversion on Valaciclovir Showing Echogenic Bowel at 17w 2d \u2014 Wait or Tap?", "scenario": "A 31-year-old primigravida with primary CMV seroconversion at 13w (currently taking Valaciclovir 8 g/day ) has Grade 2 echogenic bowel and 10.6 mm left lateral ventricle at 17w 2d .", "thought": "Seeing abnormal bowel and mild VM at 17w 2d tempts an immediate amniocentesis\u2014resist that trap! Only 4 weeks have elapsed since 13w seroconversion ( < 20\u201321w AND < 6\u20138w dual biological gate), meaning fetal renal CMV excretion may still produce a false-negative PCR! Keep the maternal Valaciclovir shield running continuously right up to 21w 0d .", "impression": "Grade 2 echogenic bowel and mild unilateral ventriculomegaly ( 10.6 mm ) at 17w 2d on maternal CMV prophylaxis; continue Valaciclovir and delay diagnostic CMV PCR until >= 21w 0d .", "workup": "Continue oral Valaciclovir 8 g/day with hydration/RFT checks; schedule amniocentesis strictly at 21w 0d ( 8w post-seroconversion) for quantitative CMV PCR + CMA + CFTR alongside repeat targeted neurosonogram ( 28w MRI if PCR positive). MDT: Yes (Fetal Medicine, Ped ID, Ped Neurology).", "takeaway": "Respecting the >= 20\u201321w AND >= 6\u20138w CMV amniocentesis gate avoids false reassurance while Valaciclovir suppresses viral replication."}, {"num": 26, "title": "Newly Reactive Maternal Syphilis ( RPR 1:16 ) & Echogenic Bowel ( 20w 2d )", "scenario": "A 24-year-old primigravida presents at 20w 2d with a newly reactive first-ANC syphilis screen ( RPR 1:16, TPHA+ , HIV negative).", "thought": "4-rule TA imaging confirms Grade 2 echogenic bowel and borderline fetal hepatomegaly (without ascites, placentomegaly, or raised MCA-PSV 1.05 MoM ). Under NACO/MoHFW guidelines, reactive RPR triggers \"Test & Treat\" on the spot\u2014never wait weeks for additional titers before giving Benzathine Penicillin G, because finishing therapy >= 30 days before delivery achieves fetal cure!", "impression": "Grade 2 echogenic bowel and mild fetal hepatomegaly in newly diagnosed maternal syphilis ( RPR 1:16 ) without anemia or hydrops; immediate Penicillin therapy and co-workup advised.", "workup": "IM Benzathine Penicillin G 2.4 Million IU immediately ( 3 weekly doses for unknown duration, completing well >= 30d pre-delivery) + simultaneous partner treatment; check CMV/Toxo, baseline T21 screen (offer NIPS vs amnio CMA/CMV), and CFTR/HPLC; repeat scan at 24w, 28w, 32w . MDT: Conditional/Yes (Obstetrics, Fetal Medicine, Neonatology).", "takeaway": "Fetal hepatomegaly and bowel echogenicity from syphilis routinely resolve completely in utero once Benzathine Penicillin G starts promptly."}, {"num": 27, "title": "Rescuing Physiological Midgut Herniation From an Erroneous Termination Referral ( 10w 5d )", "scenario": "A terrified 26-year-old primigravida arrives at 10w 5d ( CRL 38.4 mm ) after an outside clinic diagnosed \"omphalocele\" from a small umbilical cord-base bulge and mentioned pregnancy termination.", "thought": "Embryology solves this in ten seconds! Between 8 and 11+6 weeks ( CRL < 45 mm ), normal rapid gut elongation outpaces the coelomic cavity, causing physiological midgut herniation into the base of the umbilical cord. On high-resolution TVS under ALARA ( TIB 0.4 ), the homogeneous echogenic bowel-only bulge measures 5.8 mm ( <= 7 mm ) and contains NO liver and NO stomach. Pathologic omphalocele should ONLY be called < 12w if diameter > 7 mm or if liver/stomach herniate, OR if it persists >= 12w 0d ( CRL >= 45 mm ). Notice also we do NOT comment on cervix or low placenta < 14w per IRIA standards.", "impression": "Normal physiological midgut herniation ( 5.8 mm , bowel-only, < 12w / CRL 38.4 mm ); NOT a pathological omphalocele.", "workup": "Immediate parental reassurance halting unwarranted termination; book routine 12w 4d\u201313w 2d ( CRL > 60 mm ) first-trimester combined NT/NB scan confirming complete physiological bowel return. MDT: NO.", "takeaway": "Knowing CRL < 45 mm + <= 7 mm + no liver/stomach prevents iatrogenic loss of completely healthy embryos."}]}, {"id": "ch15-g", "chapter": "Ch 15 \u00b7 Sec G: Kidneys & Urinary Tract (Vignettes 28\u201331)", "chapterShort": "Vignettes 28\u201331", "img": "vignette_gi_gu", "sfx": "STOP ARB!", "narration": "Four renal cases spanning pharmacology, fetal therapy, and anatomy: second-trimester Telmisartan ARB fetopathy (anhydramnios + hypocalvaria), post-VAS LUTO coil & PLUTO CKD counseling, calm UTD A1 (one >=32w scan + >48h postnatal US), and catching a pre-aortic Horseshoe Kidney behind 'low mild pelviectasis'.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Whenever kidneys sit unusually low or rotated anteriorly, sweep across the midline in front of the aorta \u2014 a 6 mm pre-aortic parenchymal bridge unmasks a Horseshoe Kidney (always add Fetal Echo and keep genetics PCPNDT sex-neutral!)."}], "vignettes": [{"num": 28, "title": "Second-Trimester ARB ( Telmisartan ) Fetopathy ( 23w 1d )", "scenario": "A 33-year-old G2P1 with chronic hypertension who continued Telmisartan 40 mg/day through mid-pregnancy is referred at 23w 1d for severe oligohydramnios.", "thought": "Unlike first-trimester-only exposure, continuing ACE inhibitors or ARBs past 14\u201316w collapses fetal glomerular perfusion (RAS blockade fetopathy): anhydramnios ( MVP 0.6 cm ), empty bladder over 45 min despite normal-sized brightly echogenic kidneys with intact renal arteries, and hypocalvaria (wide sutures). Stopping the drug today may still allow partial tubular recovery, though prolonged pre-24w anhydramnios carries grave pulmonary hypoplasia risk.", "impression": "Severe second-trimester Angiotensin Receptor Blocker ( Telmisartan ) fetopathy: anhydramnios, persistently empty bladder, echogenic kidneys, and hypocalvaria ( < 24w window).", "workup": "Urgent same-day physician alert: STOP Telmisartan immediately and switch to Labetalol / Nifedipine XL / Methyldopa; repeat liquor/bladder scan in 7\u201314 days to assess urine recovery alongside urgent MFM & Pediatric Nephrology prognostic counseling. MDT: Yes.", "takeaway": "Every reproductive-age hypertensive woman must be transitioned off ACEi/ARBs preconceptionally or at the very first positive pregnancy test."}, {"num": 29, "title": "Six Weeks Post-Vesicoamniotic Shunt ( VAS ) for LUTO ( 25w 6d )", "scenario": "A 27-year-old primigravida whose fetus underwent ultrasound-guided vesicoamniotic shunting ( VAS ) at 19w 5d (keyhole bladder + favorable urine electrolytes + normal CMA) returns at 25w 6d .", "thought": "The shunt coil sits cleanly bridging bladder-to-amniotic cavity, and amniotic fluid has bounced from 0.9 cm to 4.4 cm , restoring thoracic proportionality and rescuing lung development from lethal Potter sequence! However, consistent with PLUTO Trial outcomes, the renal cortex remains mildly bright with cortical cysts/hydronephrosis\u2014reminding everyone that shunting saves lungs far better than it reverses pre-existing fetal renal dysplasia. Check shunt positioning on every visit because up to 40% migrate!", "impression": "Functioning vesicoamniotic shunt at 25w 6d with restored amniotic fluid ( SDP 4.4 cm ) and normal thoracic size; residual bilateral renal parenchymal echogenicity persists.", "workup": "Repeat US every 2 weeks monitoring coil position (watch dislodgement/urinary ascites), AFV, and renal cortex; Pediatric Nephrology & Urology counseling on long- term CKD risk and delivery-room shunt clamping protocol. MDT: Yes.", "takeaway": "Honest PLUTO counseling celebrates rescued lung survival while preparing parents realistically for postnatal renal/urological care."}, {"num": 30, "title": "Isolated UTD A1 After Negative cfDNA ( 20w 1d )", "scenario": "A 29-year-old primigravida ( negative NIPS at 11w ) shows bilateral renal pelvic AP diameters ( APD ) of 5.2 mm (right) and 4.8 mm (left) on her 20w 1d TIFFA.", "thought": "Measured inner-to-inner on a true transverse mid-renal plane, 4.0 to < 7.0 mm at 16\u201327w with no peripheral caliectasis, normal ureter/parenchyma/bladder, and normal liquor equals UTD A1 (Low Risk). Two rules split here: under SMFM #57 + pooled LR ( 1.08 ), no invasive aneuploidy testing is warranted after negative cfDNA; yet UNLIKE isolated EIF/CPC, UTD A1 always gets ONE >= 32w repeat scan to distinguish spontaneous resolution from late PUJO progression!", "impression": "Isolated bilateral low-risk Urinary Tract Dilation ( UTD A1 : APD 5.2 / 4.8 mm ); no aneuploidy testing indicated after negative cfDNA.", "workup": "Single repeat renal scan at >= 32 weeks ; if >= 10 mm or caliectasis persists at 32w , schedule postnatal renal US > 48\u201372 hours post-birth (avoiding false-negative scans during Day-1 physiological newborn oliguria!). MDT: NO (escalate to Urology only if UTD A2\u20133 emerges at 32w ).", "takeaway": "One >= 32w prenatal check + hydrated > 48h neonatal scan keeps benign UTD A1 calm and clinically safe."}, {"num": 31, "title": "Horseshoe Kidney Hidden Behind \"Low Mild Pelviectasis\" ( 21w 3d )", "scenario": "A 28-year-old primigravida ( 12w NT 1.8 mm ) presents for routine mid-trimester TIFFA showing unusually low-lying fetal kidneys.", "thought": "Whenever kidneys sit abnormally low, close to the spine, or display anteriorly rotated mild pelviectasis ( 5.0 / 4.2 mm ), sweep axial and coronal color Doppler across the midline anterior to the abdominal aorta and IVC: a continuous 6 mm renal parenchymal isthmus bridges both inferior poles beneath the inferior mesenteric artery\u2014diagnostic of Horseshoe Kidney! Remember horseshoe kidneys carry associated cardiac anomalies ( CoA / VACTERL ) and ~ 10\u201315% chromosomal associations overall (much lower if strictly isolated\u2014always enforce PCPNDT sex-neutral reporting if chromosomal testing is discussed!).", "impression": "Fetal horseshoe kidney ( 6 mm pre-aortic inferior parenchymal isthmus) with mild bilateral pelviectasis ( UTD A1 ).", "workup": "Dedicated Fetal Echocardiography; non-directive offer of cfDNA vs amnio CMA; single >= 32w renal scan + postnatal pediatric urology/US follow-up ( PUJO , VUR, and stone vigilance). MDT: Conditional (Pediatric Cardiology/Urology if co-anomalies emerge).", "takeaway": "Scanning across the pre-aortic midline whenever kidneys look low or medially rotated catches horseshoe kidneys that routine single-kidney axial planes miss."}]}, {"id": "ch15-h", "chapter": "Ch 15 \u00b7 Sec H: Skeleton & Extremities (Vignettes 32\u201335)", "chapterShort": "Vignettes 32\u201335", "img": "vignette_skeletal_hydrops", "sfx": "BOTH FEMORA!", "narration": "Four limb & bone detective cases: dermatomal arm hypoplasia 5.5w post-Varicella, measuring BOTH femora to unmask unilateral PFFD masquerading as '<1st centile FGR', Indian consanguineous Short-Rib Polydactyly + Pre-Formalin DNA banking, and reassuring constitutional -2 SD femora in short-statured parents.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "How could a baby have a 52nd-centile belly yet '<1st centile EFW 890 g' on an outside scan?"}, {"speaker": "Dr. Meera", "side": "left", "text": "They measured ONLY the short left PFFD femur (33.2 mm) and plugged it into Hadlock! Measure the normal right femur (54.0 mm, 50th centile) \u2014 true EFW is 1,245 g (52nd centile), rescuing a healthy baby from needless preterm delivery!"}], "vignettes": [{"num": 32, "title": "Dermatomal Limb Hypoplasia After First-Trimester Chickenpox ( 17w 4d )", "scenario": "A 26-year-old primigravida who had untreated primary varicella rash at 12w 0d (healthy 11w NT) returns 5.5 weeks post-rash at 17w 4d .", "thought": "Although Congenital Varicella Syndrome occurs in only ~1\u20132% of first-half infections, ultrasound >= 5 weeks post-rash catches its hallmark dermatomal cicatricial hypoplasia: right humerus ( 17.5 mm , < 1st centile vs 24.2 mm left), shortened flexed forearm, punctate echogenic hepatic foci, and focal cortical calcifications.", "impression": "Unilateral right upper-limb hypoplasia with fixed contracture and hepatic/cortical foci ( 5.5 weeks post-maternal varicella; Congenital Varicella Syndrome).", "workup": "Offer amnio VZV PCR + CMA; targeted neurosonogram + orbital/lens check + >= 22\u201324w Fetal MRI if continuing; MFM, Ped Neurology, and ID counseling ( < 20w legal window!). MDT: Yes.", "takeaway": "Exposure < 20w in seronegative mothers warrants VZIG ( <= 96h\u201310d ), and maternal rash -5d to +2d around birth mandates immediate neonatal VZIG + acyclovir + isolation to prevent 20\u201330% neonatal mortality."}, {"num": 33, "title": "Unilateral PFFD Masquerading as \"Severe Asymmetric FGR\" ( 28w 4d )", "scenario": "A 28-year-old primigravida is referred urgently for \"severe FGR (< 1st centile EFW 890 g)\" despite a completely normal 50th-centile abdominal circumference.", "thought": "A 1st-centile EFW paired with a 52nd-centile AC is a loud mathematical paradox! Measuring BOTH femora immediately exposes the outside mistake: the right femur measures 54.0 mm ( 50th centile ), giving a true EFW of 1,245 g ( 52nd centile ), whereas the left femur measures 33.2 mm ( 38% lag) with a hypoplastic proximal femoral neck\u2014unilateral Proximal Focal Femoral Deficiency (PFFD)! Never plug a focally dysplastic femur into Hadlock EFW equations or mislabel a healthy baby as FGR!", "impression": "Unilateral left Proximal Focal Femoral Deficiency ( 38% asymmetric shortening) with normal contralateral right femur ( 50th centile ) and normal overall fetal growth ( corrected EFW 52nd centile , NOT FGR).", "workup": "Screen maternal HbA1c/OGTT; avoid unnecessary FGR Doppler/early-delivery cascade; 33\u201334w growth scan using the unaffected right femur; antenatal Pediatric Orthopedics introduction for postnatal reconstruction/prosthetics; standard term delivery >= 39w . MDT: Yes (Fetal Medicine, Ped Orthopedics).", "takeaway": "Measuring BOTH femora whenever FL conflicts with AC rescues healthy fetuses from unnecessary preterm iatrogenic delivery."}, {"num": 34, "title": "Consanguineous Lethal Short-Rib Polydactyly & The Pre-Formalin DNA Mandate ( 18w 2d )", "scenario": "A 25-year-old G2P1 in a third-degree consanguineous marriage (whose first newborn died within hours with narrow chest and short limbs\u2014no X-ray, no autopsy, and no DNA stored!) returns at 18w 2d .", "thought": "On 6892 Indian FL curves ( 18w 50th = 26.0 mm ), this fetus shows profound micromelia ( FL 14.8 mm , << 1st centile ), TC/AC 0.64 ( TC < 5th with horizontal short ribs and thoracoabdominal step-off), bilateral postaxial hexadactyly, and a complete AVSD\u2014classic Short-Rib Polydactyly Syndrome ( SRPS ciliopathy). In our Indian skeletal dysplasia cohorts ( ~35% consanguinity; ~60% autosomal recessive), quoting \"< 1\u20135% sporadic recurrence\" is tragic malpractice without molecular proof!", "impression": "Lethal short-rib polydactyly skeletal dysplasia spectrum ( TC < 5th , severe micromelia, postaxial hexadactyly, AVSD) in a consanguineous pregnancy ( 25% AR risk; pre-formalin DNA + Trio WES critical).", "workup": "Expedite amniocentesis OR fresh unfixed sterile-saline tissue sampling STRICTLY BEFORE formalin fixation ( skin/muscle/placenta + parental EDTA) for SNP-CMA + Trio WES , paired with post-delivery AP/lateral babygram, calibrated photos, and perinatal autopsy ( <= 20w obstetric/genetics huddle). MDT: Yes (Fetal Medicine, Clinical Genetics, Perinatal Pathology).", "takeaway": "Pre-formalin DNA banking plus Trio WES unlocks both exact 25% AR recurrence counseling and future 11w CVS or IVF PGT-M prevention."}, {"num": 35, "title": "Isolated Mild Short Femur ( -2.0 SD ) in Short-Statured Parents ( 20w 4d )", "scenario": "A 28-year-old primigravida ( low-risk combined FTS 1:4200 , maternal height 149 cm , paternal height 162 cm ) presents at 20w 4d with femora measuring 29.8 / 29.9 mm ( 3rd centile , -2.0 SD on Hadlock and below Indian 5th centile 31.8 mm 50th).", "thought": "All long bones track proportionately ( 3rd\u20134th centile), stay straight and well- mineralized without bowing or fractures, show normal FL/foot ( >= 0.8 ), normal thorax, normal UtA/UA Dopplers, and normal AC. Under SMFM #57 + pooled LR 0.61 , isolated mild -2 SD femoral lag after low- risk FTS warrants NO invasive testing\u2014yet always track at 28\u201330w to exclude late-onset heterozygous achondroplasia or evolving placental FGR!", "impression": "Isolated mildly short long bones ( 3rd\u20134th centile, -2.0 SD ) with normal bone morphology, thorax, and Doppler ( likely constitutional/familial ); serial third-trimester growth check advised.", "workup": "No amniocentesis needed after negative FTS (optional cfDNA if desired); repeat growth and skeletal trajectory scan at 28\u201330w and 34w verifying parallel linear curve rather than crossing < 1st centile / macrocephaly. MDT: NO (unless progressive divergence develops).", "takeaway": "Compare mild -2 SD femur lengths against Indian centiles ( Narayani / Indian FL ), parental stature, and longitudinal 28\u201330w slope before diagnosing skeletal dysplasia."}]}, {"id": "ch15-i", "chapter": "Ch 15 \u00b7 Sec I: Hydrops & Endemic Infections (Vignettes 36\u201338)", "chapterShort": "Vignettes 36\u201338", "img": "vignette_skeletal_hydrops", "narration": "Three urgent Indian endemic infection/hydrops cases: why hematogenous miliary TB hits the fetal LIVER first via the umbilical vein, STAT NABH handover for hydrops + BPP 4/8 in sputum-positive TB (continue HRZE + defer newborn BCG!), and curing hydrops-spectrum syphilis (VDRL 1:32) in utero with IM Benzathine Penicillin G.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Remember fetal plumbing: oxygenated blood from the placenta flows straight through the umbilical vein into the fetal LIVER \u2014 that's why hematogenous congenital TB announces itself with liver granulomas, not lung lesions!"}], "vignettes": [{"num": 36, "title": "Hematogenous Congenital TB Hepatic Granulomas in Maternal Miliary TB ( 29w 1d )", "scenario": "A 27-year-old G2P1 just started on HRZE for miliary TB and prolonged PUO presents at 29w 1d .", "thought": "Because oxygenated blood from the placenta travels straight through the umbilical vein into the fetal liver (bypassing fetal lungs), hematogenous maternal TB strikes the fetal liver first: hepatosplenomegaly, multiple discrete 2\u20135 mm hyperechoic hepatic granuloma-like calcifications, moderate fetal ascites, and 45 mm placentomegaly, with normal MCA-PSV 1.15 MoM .", "impression": "Fetal hepatosplenomegaly, multiple hepatic granulomatous calcifications, moderate ascites, and placentomegaly in maternal miliary TB ( suspected congenital tuberculosis ).", "workup": "Urgent same-day handover; continue first-line HRZE + pyridoxine uninterrupted (verify maternal CBNAAT drug sensitivity); exclude CMV/Toxo/VDRL co-infection; twice-weekly BPP/Doppler/ascites checks; at birth obtain placental histopathology + CBNAAT/AFB + neonatal gastric aspirates/liver US ( defer BCG if newborn starts INH/ATT!). MDT: Yes (MFM, ID, Neonatology).", "takeaway": "Umbilical-vein anatomy explains why congenital TB announces itself in the fetal liver rather than the chest."}, {"num": 37, "title": "Hydrops & Reduced Fetal Movements in Sputum-Positive Maternal TB ( 33w 2d )", "scenario": "A 26-year-old G2P1 ( sputum AFB 3+ TB , HRZE started 3 days ago) presents at 33w 2d with decreased fetal movements.", "thought": "Today's scan uncovers frank fetal hydrops ( 18 mm ascites, 5.5 mm truncal/scalp skin edema, hepatosplenomegaly, 52 mm placentomegaly) AND a biophysical profile of 4/8 (sluggish breathing and tone). This immediately triggers NABH critical emergency handover for Level III NICU stabilization rather than outpatient follow-up.", "impression": "CRITICAL: Fetal hydrops (ascites, skin edema, hepatosplenomegaly, placentomegaly) with BPP 4/8 in sputum-positive maternal pulmonary TB; STAT inpatient obstetric/NICU handover completed.", "workup": "IMMEDIATE NST/CTG & Level III NICU inpatient admission; continue maternal HRZE uninterrupted; exclude Rh/Parvo/VDRL/CMV; pre-alert Neonatology for placental CBNAAT + neonatal ATT/INH + defer BCG (note first-line HRZE permits breastfeeding with surgical mask unless untreated MDR-TB!). MDT: Yes (STAT MFM, ID, Level III NICU).", "takeaway": "Never separate or withhold first-line ATT/breastfeeding needlessly once infectious precautions and neonatal prophylaxis are aligned."}, {"num": 38, "title": "Hydrops-Spectrum Congenital Syphilis ( VDRL 1:32 ) Before 24 Weeks ( 22w 5d )", "scenario": "A 25-year-old primigravida (missed 1st-ANC VDRL; just tested VDRL 1:32, TPHA+ , HIV negative) presents at 22w 5d .", "thought": "Active congenital syphilis displays classic triad features: marked hepatosplenomegaly, 8 mm ascites, 46 mm placentomegaly, and borderline-elevated MCA-PSV ( 1.38 MoM , above 1.29 mild anemia threshold but < 1.50 severe IUT threshold). Do NOT rush invasive IUT or despair! Maternal IM Benzathine Penicillin G crosses the placenta and cures fetal syphilis reliably\u2014observe 24h for Jarisch-Herxheimer contraction reaction!", "impression": "Active fetal congenital syphilis ( hepatosplenomegaly, mild ascites, placentomegaly, MCA-PSV 1.38 MoM ); urgent inpatient Penicillin initiation advised.", "workup": "Urgent same-day IM Benzathine Penicillin G 2.4 MU weekly x3 (if penicillin-allergic, desensitize\u2014macrolides/doxycycline fail fetal cure!) + treat partner + 24h Jarisch- Herxheimer monitoring; weekly MCA-PSV , ascites, and growth scans (usually resolves in utero!). MDT: Yes (MFM, ID, Neonatology).", "takeaway": "Fetal ascites and placentomegaly from syphilis frequently vanish in utero after timely Penicillin\u2014always observe 24h post-first dose for transient uterine contractions."}]}, {"id": "ch15-j", "chapter": "Ch 15 \u00b7 Sec J: Placenta, Cord & PAS (Vignettes 39\u201342)", "chapterShort": "Vignettes 39\u201342", "img": "vignette_placenta_fgr", "sfx": "JELLO SIGN!", "narration": "Four placental vigilance cases: STAT concealed abruption with 'jello sign' & fetal bradycardia despite normal maternal BP 118/76 (plus KB-titrated Anti-D!), 12 mm low-lying placenta + internal os vasa previa Color sweep, non-contrast T2 MRI for posterior myomectomy-scar blind spots, and calm late SGA in isolated SUA.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Healthy pregnant mothers hold rock-steady blood pressure until 30\u201340% blood loss triggers sudden DIC! Normal BP and zero vaginal bleeding NEVER rule out a massive concealed retroplacental abruption!"}], "vignettes": [{"num": 39, "title": "Concealed Abruption Despite Normal Maternal Blood Pressure ( 31w 2d )", "scenario": "A 27-year-old O Rh-negative G2P1 ( BP 118/76 , HR 88 , zero vaginal bleeding) presents acutely with 2 hours of dull uterine irritability and backache.", "thought": "Healthy pregnant women maintain rock-steady blood pressure right up until 30\u201340% blood volume loss triggers sudden DIC! Behind the posterior-fundal placenta sits a 74 x 46 mm heterogeneous collection dissecting beneath ~40% of the basal plate with zero internal Doppler flow and positive \"jello sign\" wobble on probe tap\u2014paired with acute fetal bradycardia ( 102 bpm )!", "impression": "CRITICAL: Large concealed retroplacental abruption ( 74 x 46 mm ) with fetal bradycardia ( 102 bpm ); STAT verbal handover completed.", "workup": "STAT 10\u201315 min verbal alert -> L&D OT continuous CTG + STAT Cesarean delivery; draw CBC, fibrinogen, PT/aPTT, D-dimer (rule out DIC!), Kleihauer-Betke test ( O-negative mother!), 4 units PRBC + FFP; KB-titrated Anti-D ( 300 mcg / 30 mL whole fetal blood). MDT: Yes (STAT Obstetrics, Anesthesia, Blood Bank, Level III NICU).", "takeaway": "Normal maternal BP and absent vaginal bleeding NEVER exclude life-threatening concealed abruption\u2014always scan behind the placenta and administer KB-adjusted Anti-D in Rh-negative mothers."}, {"num": 40, "title": "Low-Lying Posterior Placenta ( 12 mm From Os) at Mid-Trimester TIFFA ( 20w 4d )", "scenario": "A 27-year-old primigravida undergoes routine 20w 4d TIFFA with empty-bladder TVS evaluation.", "thought": "On TVS, the lower posterior placental edge reaches 12 mm ( < 20 mm ) from the internal os without crossing it\u2014low-lying placenta (only ever diagnosed >= 14 completed weeks ). Crucially, we perform a routine internal os Color Doppler sweep to rule out vasa previa or velamentous cord vessels! Because over 90% of uncomplicated posterior low-lying placentas clear >= 20 mm with third-trimester lower- segment growth, alarmist warnings are unwarranted.", "impression": "Posterior low-lying placenta ( 12 mm from internal os; no vasa previa on Color Doppler); otherwise normal TIFFA.", "workup": "Single repeat TVS at 32 weeks (plus bleeding precautions); if resolved >= 20 mm at 32w, standard vaginal obstetric care. MDT: NO.", "takeaway": "Every < 20 mm mid-trimester placenta gets an internal os color Doppler sweep for vasa previa AND a 32w TVS recheck."}, {"num": 41, "title": "Equivocal Posterior Myomectomy Scar Placenta \u2014 When MRI Solves the Blind Spot ( 33w 2d )", "scenario": "A 35-year-old primigravida with a prior posterior-lateral laparoscopic myomectomy presents at 33w 2d with a posterior-left lateral placenta.", "thought": "Anterior PAS scars sit centimeters beneath the abdominal transducer; posterior-lateral myomectomy beds hide behind fetal spine/limb acoustic shadowing where even TVS reaches poorly. Focal loss of the posterior clear zone raises equivocal suspicion for PAS, making this a textbook indication for non-contrast 1.5T/3T T2-weighted pelvic MRI (STRICTLY NO gadolinium!) to map deep parametrial/myometrial invasion before delivery.", "impression": "Posterior-lateral placenta overlying prior myomectomy bed with equivocal myometrial interface limited by acoustic shadowing; non-contrast placental MRI advised for PAS mapping.", "workup": "Urgent non-contrast T2 pelvic MRI; review by tertiary PAS MDT (if PAS confirmed, planned pre-labor CS/surgical readiness at 34+0\u201335+6w with blood bank/IR; if excluded, standard timing). MDT: Yes (High-Risk MFM, Gynec Surgery, Interventional Radiology, Blood Bank).", "takeaway": "Reserve placental MRI strictly for posterior/lateral placentas, prior myomectomy scars, or suspected parametrial invasion\u2014and never inject gadolinium during pregnancy."}, {"num": 42, "title": "Isolated Single Umbilical Artery Developing Late SGA ( 32w 5d )", "scenario": "A 29-year-old primigravida with an isolated SUA confirmed on 20w TIFFA (normal prior CMA) returns at 32w 5d for third-trimester growth.", "thought": "Roughly 10\u201315% of truly isolated SUA fetuses manifest late-pregnancy smallness ( EFW 1,640 g , 7th centile ; AC 6th centile ). Yet UA PI ( 1.04 ), MCA PI ( 1.72 ), CPR ( 1.65 ), and UtA PI ( 0.88 ) remain entirely normal\u2014classifying this cleanly as constitutional/mild SGA rather than FGR on Delphi/FOGSI-ICOG criteria!", "impression": "Isolated single umbilical artery with late-onset SGA ( EFW 7th centile ) and completely normal fetoplacental Dopplers ( CPR 1.65 ).", "workup": "Repeat growth + UA/MCA/CPR every 2 weeks (escalate to weekly/Stage I if EFW drops < 3rd or CPR < 5th ); if stable, plan delivery at 38w 0d\u201339w 0d with continuous intrapartum FHR monitoring. MDT: NO (unless Doppler deterioration occurs).", "takeaway": "Isolated SUA always merits a 30\u201332w growth scan so late SGA is caught cleanly without panicking over normal CPR ."}]}, {"id": "ch15-k", "chapter": "Ch 15 \u00b7 Sec K: FGR & Doppler Emergencies (Vignettes 43\u201347)", "chapterShort": "Vignettes 43\u201347", "img": "vignette_placenta_fgr", "sfx": "PSEUDO-NORM!", "narration": "Five life-or-death FGR & Doppler cases: TB placentitis early FGR, pre-hydropic GALD (normal Dopplers + small bright liver + prior day-6 neonatal death -> rescue IVIG!), exposing Left Portal Vein mimic of 'fake Stage IV DV reversal', terminal MCA-PI pseudo-normalization crisis, and adding a 30-second maternal liver sweep in HELLP/AFLP.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Wait \u2014 MCA-PI rose from 1.06 back up to 1.56 in our Stage III FGR baby! Isn't that an improvement?"}, {"speaker": "Dr. Meera", "side": "left", "text": "STOP! Alongside worsening UA REDF, absent DV a-wave, and BPP 4/8, a 'normalizing' MCA-PI is TERMINAL loss of brain autoregulation! Pick up the phone for Category-1 Cesarean + IV MgSO4 NOW!"}], "vignettes": [{"num": 43, "title": "Early Stage I FGR + Placentomegaly in Maternal Pulmonary TB ( 26w 4d )", "scenario": "A 24-year-old primigravida ( CBNAAT+ pulmonary TB started on HRZE at 21w ) presents at 26w 4d with lagging fundal height.", "thought": "EFW ( 625 g , 1.8th centile ) with raised UA PI ( 1.48 , positive EDF) and low CPR ( 0.96 ) marks Barcelona Stage I FGR alongside borderline-low liquor ( MVP 2.6 cm ) and a 48.0 mm heterogeneous thickened placenta suspicious for tuberculous placentitis compounding placental insufficiency.", "impression": "Severe early-onset Stage I FGR ( EFW < 3rd centile , raised UA PI , reduced CPR ) with marked placentomegaly ( 48 mm ) in maternal pulmonary TB on HRZE .", "workup": "Maintain full HRZE + pyridoxine uninterrupted; monitor maternal BP/nutrition; weekly UA/MCA/CPR/DV Doppler + 2-weekly biometry; collect placental histopathology + CBNAAT and neonatal TB screen at birth. MDT: Yes (MFM, ID/Pulmonology, Level III NICU).", "takeaway": "Unexplained early FGR paired with placentomegaly in an Indian mother warrants TB alongside preeclampsia/CMV review\u2014and never interrupt HRZE ."}, {"num": 44, "title": "Unexplained Oligohydramnios & Small Bright Liver with Normal Dopplers \u2014 Pre-Hydropic GALD ( 24w 2d )", "scenario": "A 28-year-old G2P1 ( first newborn died on day 6 with unexplained severe jaundice, low fibrinogen, and GI bleeding ) presents at 24w 2d with SDP 1.8 cm and AC 3rd centile .", "thought": "Here is why unifying physics with history saves lives! Classic early placental insufficiency raises UtA PI and UA PI ; yet BOTH UtA PI ( 0.88 ) and UA PI ( 1.08 ) are completely normal, and fetal kidneys and bladder cycle normally ( no PPROM )\u2014while the fetal liver looks small and diffusely echogenic! Paired with a prior neonatal acute liver failure death, this screams Gestational Alloimmune Liver Disease (GALD / neonatal hemochromatosis) before hydrops erupts!", "impression": "Pre-hydropic oligohydramnios and small echogenic fetal liver with paradoxically normal placental Dopplers in a mother with prior unexplained neonatal liver failure ( high suspicion for GALD ).", "workup": "Urgent non-contrast Fetal Body MRI (hepatic/pancreatic/salivary T2 iron siderosis); exclude TORCH/mitochondrial hepatopathy; urgent MFM/Hepatology huddle for rescue weekly maternal IVIG 1 g/kg ; weekly liver/ascites/Doppler scans. MDT: Yes (Urgent MFM, Hepatology, Neonatology).", "takeaway": "Never label a prior early neonatal liver/bleeding death \"idiopathic\"\u2014starting weekly IVIG 1 g/kg from 14\u201318w prevents > 90% GALD recurrence!"}, {"num": 45, "title": "Rescuing a Stage III FGR Fetus From a \"Fake Stage IV DV Reversal\" ( 31w 2d )", "scenario": "An inpatient 31w 2d Stage III FGR ( UA REDF , completed steroids at 29w) is transferred STAT for delivery after an outside scan called \"Stage IV reversed ductus venosus a-wave.\"", "thought": "Before wheeling a 1,220 g 31-weeker into an emergency Cesarean, notice the normal BPP and reassuring cCTG variability! Inspect the sagittal liver Doppler carefully: the Left Portal Vein sits millimeters adjacent to the DV inlet and displays slow ( 15\u201325 cm/s ) atrial-systolic flow reversal ( 22 cm/s in the outside trace!). Sliding onto the bright color-aliased DV inlet ( S-wave 74 cm/s ) reveals a clearly POSITIVE a-wave ( DV PI 0.78 )\u2014keeping this fetus safely in Stage III ( 32w target) rather than pre- mature emergency Stage IV extraction!", "impression": "Persistent Stage III FGR ( UA REDF , brain-sparing CPR 0.56 ) with preserved positive ductus venosus a-wave ( DV PI 0.78 )\u2014previous apparent reversal represented adjacent left portal vein sampling.", "workup": "Inpatient daily cCTG/BPP + true aliased-inlet DV Doppler toward ~32w target (immediate CS if true DV reversal or abnormal cCTG develops); prepare IV MgSO4 ( < 32w ) neuroprotection. MDT: Yes (MFM, Level III NICU).", "takeaway": "True DV always exhibits high-velocity color aliasing at the umbilical-sinus inlet; slow ~20 cm/s reversal beside an intact BPP is the Left Portal Vein mimic!"}, {"num": 46, "title": "Terminal MCA-PI \"Pseudo-Normalization\" Crisis ( 30w 4d )", "scenario": "A 30-year-old G2P1 admitted with severe early FGR + superimposed preeclampsia ( UA REDF , prior deep brain-sparing MCA PI 1.06 ) is scanned at 30w 4d ; a trainee asks happily whether \"MCA PI improved to 1.56!\"", "thought": "STOP \u2014 THIS IS THE MOST DANGEROUS DOPPLER TRAP IN OBSTETRICS! First verify light transducer pressure (heavy skull pressure artificially spikes MCA PI ). Here, gentle pressure still reads 1.56 \u2014yet simultaneously UA REDF worsened ( 2.34 ), DV a-wave turned ABSENT, SDP dropped to 1.5 cm , and BPP collapsed to 4/8 with a flat FHR baseline! That sudden rise in MCA PI signals terminal loss of cerebral vasodilatory autoregulation / impending fetal acidosis and demise, NOT improvement!", "impression": "CRITICAL (Stage IV FGR): Terminal MCA-PI pseudo-normalization ( 1.06 -> 1.56 ) with absent DV a-wave, persistent UA REDF, and BPP 4/8 ; STAT verbal handover for immediate Cesarean delivery completed.", "workup": "IMMEDIATE Category-1 Cesarean delivery + IV MgSO4 < 32w neuroprotection en route to OT + STAT Level III NICU resuscitation team ( ~1,020 g ). MDT: Yes (STAT MFM, Obstetrics, Anesthesia, Level III NICU).", "takeaway": "Never interpret a rising MCA PI in isolation; alongside UA REDF , absent/reversed DV, or falling BPP, \"normalizing\" MCA PI predicts imminent fetal demise."}, {"num": 47, "title": "Severe Preeclampsia, HELLP/AFLP Triage & Stage III FGR ( 30w 5d )", "scenario": "A 30-year-old primigravida followed for early FGR presents acutely at 30w 5d with RUQ epigastric pain, nausea, platelets 68,000 , AST 240 U/L , and 3+ proteinuria.", "thought": "When RUQ pain erupts in severe preeclampsia, perform a combined maternal-fetal bedside scan: fetal Dopplers show deterioration to Stage III FGR ( UA REDF PI 2.28 , DV PI 1.15 still positive a -wave, MVP 1.7 cm ), while the maternal liver scan excludes an expanding subcapsular hepatic hematoma\u2014leaving laboratory glucose/INR/bilirubin to distinguish HELLP from acute fatty liver of pregnancy ( AFLP )!", "impression": "CRITICAL: Early-onset Stage III FGR ( UA REDF , DV PI 1.15 ) in maternal HELLP syndrome without hepatic subcapsular hematoma; STAT maternal-fetal stabilization and delivery handover completed.", "workup": "STAT 10\u201315 min verbal alert; STAT glucose ( AFLP hypoglycemia check!), PT/INR, fibrinogen, LDH, creatinine, blood/platelets crossmatch; HDU/L&D control severe BP ( < 160/110 ), IV MgSO4 , and expedited delivery ( ~30\u201332w / maternal stabilization). MDT: Yes (STAT MFM, Adult HDU/ICU, Neonatology).", "takeaway": "Always add a 30-second maternal RUQ hepatic sweep whenever scanning FGR with epigastric pain or elevated transaminases."}]}, {"id": "ch15-l", "chapter": "Ch 15 \u00b7 Sec L: Multiple Gestations (Vignettes 48\u201352)", "chapterShort": "Vignettes 48\u201352", "img": "vignette_twins_maternal", "sfx": "q2w MCDA!", "narration": "Five twin survival rules: ex-recipient flipping into anemic TAPS donor 5w post-Solomon laser (starry-sky liver!), NOT panic-delivering a post-laser sIUFD survivor with normal MCA-PSV (schedule MRI strictly 3\u20134w post-demise!), archiving Lambda vs T-sign <14w, exact 16+0w q2w MCDA baseline, and Quintero Stage II TTTS (<20w DVP >8.0 cm cutoff!).", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "After Solomon laser, ~15% of MCDA twins develop silent TAPS without any fluid imbalance \u2014 AND donor/recipient roles can flip! Always check MCA-PSV on BOTH twins at every post-laser visit!"}], "vignettes": [{"num": 48, "title": "Ex-Recipient Turns Anemic TAPS Donor 5 Weeks Post-Solomon Laser ( 26w 2d )", "scenario": "A 29-year-old G2P1 who underwent fetoscopic Solomon laser photocoagulation at 21w 0d for Stage III TTTS returns at 26w 2d .", "thought": "Amniotic fluid ( 5.8 / 4.9 cm ) and both urinary bladders look completely normal\u2014the oligo-poly TTTS sequence stayed cured! Yet look at the weekly MCA-PSV screen: the former recipient now races at 57.5 cm/s ( 1.72 MoM ) with a thick bright placental territory ( 4.8 cm ), while the former donor slows to 26.8 cm/s ( 0.78 MoM ) with a classic \"starry-sky\" echogenic liver and dark thin placenta\u2014Post-Laser Stage 2 TAPS ( Twin Anemia-Polycythemia Sequence )! Never assume pre-laser donor/recipient labels stay fixed!", "impression": "Post-laser Stage 2 TAPS ( Twin A MCA-PSV 1.72 MoM anemic donor; Twin B 0.78 MoM polycythemic recipient with starry-sky liver and placental dichotomy); urgent Fetal Therapy alert.", "workup": "Urgent < 24h Fetal Therapy Center transfer for repeat laser ( < 26\u201328w ) vs IUT (+/- partial exchange); twice-weekly MCA-PSV , DV, cardiomegaly/hydrops monitoring; Level III NICU birth. MDT: Yes (STAT Fetal Therapy, MFM, NICU).", "takeaway": "Even after Solomon laser, ~15% of MCDA pairs develop late TAPS across tiny residual anastomoses\u2014requiring MCA-PSV at every post-laser visit."}, {"num": 49, "title": "Post-Laser Single Twin Demise ( sIUFD ) & Delayed Survivor MRI Timing ( 24w 5d )", "scenario": "Three days after laser ablation ( 24w 2d ) for Stage III TTTS, routine follow-up shows demise ( FHR 0 bpm ) of Twin A (former donor) while Twin B moves briskly ( 24w 5d ).", "thought": "Because laser photocoagulation already coagulated the placental anastomoses three days ago, surviving Twin B avoids catastrophic acute exsanguination into the dead co-twin's low-pressure vascular bed\u2014confirmed today by a completely normal MCA-PSV 32.8 cm/s ( 1.03 MoM ) and normal neurosonogram. CRITICAL RULE: Do NOT perform premature emergency Cesarean delivery for the survivor when MCA-PSV and Dopplers are reassuring! Furthermore, hypoxic multicystic encephalomalacia takes 3\u20134 weeks to appear visibly on MRI\u2014so booking an MRI tomorrow wastes its diagnostic window!", "impression": "Single intrauterine demise of Twin A ( 3 days post-laser); surviving Twin B demonstrates normal MCA-PSV ( 1.03 MoM ), normal acute neurosonogram, and active well-being ( defer immediate delivery; schedule MRI 3\u20134w post-demise ).", "workup": "Schedule Targeted NSG + 1.5T Fetal Brain MRI strictly at 3\u2013 4 weeks post-demise ( ~28w 0d\u201328w 5d ); weekly/twice-weekly survivor growth/ MCA-PSV /neuro-checks; monitor maternal well-being ( DIC very rare in retained twin). MDT: Yes (Fetal Medicine, Pediatric Neurology).", "takeaway": "Normal acute MCA-PSV ( < 1.50 MoM ) plus pre-existing laser vessel separation protects survivors and prevents panicked iatrogenic 24w prematurity."}, {"num": 50, "title": "Locking Dichorionicity Before 14 Weeks in IVF Twins ( 12w 4d )", "scenario": "A 32-year-old primigravida with Day-5 two-embryo IVF blastocyst transfer presents at 12w 4d .", "thought": "Assigning and electronically archiving chorionicity < 13+6w is the single most consequential duty in twin scanning ( Lambda twin-peak sign = DCDA here, vs T-sign = MCDA ). Label twins consistently by fixed spatial orientation (Twin A Lower-Left, Anterior; Twin B Upper-Right, Posterior), evaluate per-twin CRL , NT , and ossified nasal bone, calculate twin-adapted preeclampsia risk ( aspirin 150 mg HS ), and strictly defer cervical length < 14w .", "impression": "Dichorionic-diamniotic ( DCDA ) twin gestation ( 12w 4d IVF dating; Lambda sign archived) with concordant normal first-trimester screening markers for both twins.", "workup": "Per-twin biochemical combined risk; obstetric discussion of aspirin 150 mg HS < 16w (multiple pregnancy PE risk factor); 19\u201320w extended TIFFA (with TVCL >= 14w ), then q4w growth scans toward 37+0\u201337+6w uncomplicated delivery. MDT: NO (routine twin ANC).", "takeaway": "Archived < 14w Lambda vs T-sign images eliminate second-half uncertainty when twin placentas appear fused."}, {"num": 51, "title": "The Exact 16+0 Week MCDA Surveillance Baseline ( 16w 2d )", "scenario": "A 25-year-old primigravida ( confirmed MCDA T-sign at 12w , low-risk FTS) presents for her first biweekly 16w 2d surveillance visit.", "thought": "Unlike q4w DCDA twins, MCDA twins require strict q2w surveillance starting at 16+0w capturing the four non-negotiable minimum-dataset fields side-by-side: EFW & discordance % ( 2.7% here), deepest vertical pocket ( MVP 3.8 & 4.0 cm ), urinary bladder visualization in BOTH twins, and UA-PI/EDF (adding MCA-PSV routinely from 20+0w ).", "impression": "Uncomplicated MCDA twin gestation ( 16w 2d ) with concordant growth ( 2.7% discordance), symmetrical amniotic fluid, visible bladders, and normal umbilical Dopplers.", "workup": "Repeat q2w ( 18w 2d ) + extended cardiac TIFFA ( 18\u201320+6w ) + add MCA-PSV from 20+0w ; educate on red-flag sudden abdominal tightness between visits; planned 36+0\u201336+6w delivery if uncomplicated. MDT: NO (routine MCDA clinic).", "takeaway": "Never let an MCDA pregnancy slip onto a monthly DCDA schedule\u2014 q2w checks from 16w catch TTTS before irreversible fetal demise."}, {"num": 52, "title": "Quintero Stage II TTTS Before 20 Weeks ( 19w 2d )", "scenario": "A 26-year-old primigravida ( MCDA , subtle AF asymmetry at 17w ) returns at 19w 2d .", "thought": "Donor Twin A ( anterior-left , stuck against uterine wall) shows DVP 1.1 cm ( < 2.0 cm ) with non-visualized bladder over 60 minutes of continuous watching, while Recipient Twin B shows DVP 9.4 cm ( > 8.0 cm cutoff strictly before 20+0w !) and a distended bladder. Because UA EDF, DV a- wave, and hydrops remain normal ( no Stage III/IV ), this meets exact Quintero Stage II TTTS ( < 26w )\u2014 urgent indication for fetoscopic Solomon laser.", "impression": "CRITICAL: MCDA twins with Quintero Stage II Twin-Twin Transfusion Syndrome ( donor DVP 1.1 cm, non-visualized bladder; recipient DVP 9.4 cm ); STAT Fetal Therapy transfer initiated.", "workup": "STAT 10\u201315 min verbal alert -> same-day transfer to Fetal Therapy Center for pre-laser echo (recipient CHOP score) + Solomon fetoscopic laser ablation ( < 26w ), followed by weekly post-laser DVP/bladder/UA/DV/MCA-PSV checks ( TVCL 33 mm reassuring). MDT: Yes (STAT Fetal Therapy, MFM, NICU).", "takeaway": "Remember the < 20w RCOG/ISUOG polyhydramnios threshold is DVP > 8.0 cm (rising to > 10.0 cm only from 20+0w onward!)."}]}, {"id": "ch15-m", "chapter": "Ch 15 \u00b7 Sec M: Maternal Flank & Silent Scar (Vignettes 53\u201354)", "chapterShort": "Vignettes 53\u201354", "img": "vignette_twins_maternal", "sfx": "SCAR WINDOW!", "narration": "Two maternal-side ultrasound saves: separating a true obstructing 6.5 mm UVJ stone (hydroureter BELOW pelvic brim + delta-RI >0.06 + absent jet, avoid CT & NSAIDs >=28w!) from physiological dextrorotation, and catching an asymptomatic 32 mm silent Cesarean scar dehiscence ('uterine window') before labor rupture!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Physiological right pregnancy hydronephrosis ALWAYS tapers cleanly AT the pelvic brim. Follow the ureter below the brim in left lateral decubitus \u2014 a twinkling stone + absent ureteral jet solves flank pain with zero radiation!"}], "vignettes": [{"num": 53, "title": "True Ureteral Stone Obstruction vs Physiological Dextrorotation Hydronephrosis ( 26w 3d )", "scenario": "A 29-year-old G2P1 ( prior kidney stone history ) presents acutely at 26w 3d with colicky right flank pain and microscopic hematuria.", "thought": "Almost every right pregnant kidney shows mild pelvic dilation ( physiological dextrorotation ), which ALWAYS tapers cleanly AT the pelvic brim! Here, hydroureter extends all the way BELOW the pelvic brim to a 6.5 mm echogenic UVJ stone casting sharp posterior shadowing and twinkling artifact, accompanied by delta-RI > 0.06 ( right RI 0.75 vs left 0.61 ) and absent right ureteral jet tested in left lateral decubitus!", "impression": "Acute obstructive right UVJ nephrolithiasis ( 6.5 mm calculus, hydroureter below pelvic brim, RI 0.75 , absent ureteral jet) in a 26w 3d pregnancy.", "workup": "Urgent CBC, CRP, creatinine, urine culture (rule out obstructive urosepsis!); avoid CT radiation and STRICTLY AVOID NSAIDs >= 28w (ductal constriction!); joint Obstetrics + Urology hydration, safe analgesia, or stent/URS if refractory/infected. MDT: Yes (Obstetrics, Urology).", "takeaway": "Tracing the ureter past the pelvic brim plus checking lateral-decubitus ureteral jets and intrarenal RI differentiates physiological fullness from surgical stone obstruction without X-ray exposure."}, {"num": 54, "title": "Asymptomatic Silent Cesarean Scar Dehiscence ( 33w 4d )", "scenario": "A 31-year-old G3P2 (two prior Cesarean deliveries, first at 29w) attends a routine growth scan completely pain-free without bleeding.", "thought": "Lack of abdominal pain NEVER guarantees scar safety! Evaluating the lower uterine segment with a moderately filled bladder uncovers a 32 mm focal myometrial gap (\"uterine window\") where residual thickness collapses abruptly from 4.5 mm to 0.0\u20130.6 mm serosal cover with outward bulging membranes and an adjacent fetal foot\u2014silent Cesarean scar dehiscence requiring immediate inpatient L&D safeguarding!", "impression": "CRITICAL: Asymptomatic silent lower-segment uterine scar dehiscence ( 32 mm muscular gap, RMT 0.0\u20130.6 mm , bulging membranes); STAT verbal obstetric admission completed.", "workup": "IMMEDIATE NABH 10\u201315 min verbal alert -> straight L&D inpatient admission, continuous CTG, 2-unit PRBC crossmatch, betamethasone maturity course, and expedited planned Cesarean delivery before labor onset. MDT: Yes (STAT Obstetrics, Anesthesia, Level III NICU).", "takeaway": "Always inspect the anterior lower uterine segment in multi-LSCS mothers\u2014an abrupt myometrial step-off demands immediate L&D transfer even when the mother feels fine."}]}, {"id": "ch15-n", "chapter": "Ch 15 \u00b7 Sec N: Invasive Procedures (Vignettes 55\u201356)", "chapterShort": "Vignettes 55\u201356", "img": "vignette_gi_gu", "sfx": "MCC + ANTI-D!", "narration": "Two precision invasive workflows: 11w 5d transabdominal CVS for dual Beta-Thalassemia trait parents (pre-confirmed HBB genotypes + paired maternal EDTA for MCC STR + 300 mcg Anti-D!) and 21w 1d delayed CMV PCR amniocentesis satisfying BOTH >=20\u201321w and >=6\u20138w gates in an Rh-negative mother.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Two non-negotiable checklists for every Rh-negative invasive procedure: paired maternal EDTA for Maternal Cell Contamination (MCC) on CVS, and 300 mcg IM Anti-D plus 30\u201360 min post-procedure FHR confirmation!"}], "vignettes": [{"num": 55, "title": "First-Trimester CVS in Dual Beta-Thalassemia Trait Parents ( 11w 5d )", "scenario": "A 26-year-old A Rh-negative primigravida and her partner (both confirmed Beta- Thalassemia minor carriers: 25% fetal Beta-Thalassemia Major risk) present at 11w 5d ( CRL 51.0 mm ).", "thought": "With pre-confirmed parental HBB genotypes ( IVS1-5 G>C and 619bp del ), an accessible anterior chorion frondosum, and CRL 51.0 mm ( >= 11+0w safety floor), transabdominal CVS < 14w provides definitive diagnosis weeks before amniocentesis. Two non-negotiable safety checks apply: (1) paired maternal EDTA blood for STR Maternal Cell Contamination ( MCC ) exclusion, and (2) pre- procedure ICT check + post-CVS 300 mcg Anti-D IM for the unsensitized A-negative mother!", "impression": "Eligible for transabdominal CVS at 11w 5d ( CRL 51.0 mm , accessible anterior chorion) for familial HBB mutation analysis ( MCC STR + Anti-D 300 mcg protocol).", "workup": "Perform TA CVS ( HBB PCR + mandatory MCC STR +/- CMA ) + verify HIV/HBsAg/ICT; administer 300 mcg IM Anti-D; confirm 30\u201360 min post-procedure FHR; routine 19\u201320w TIFFA. MDT: Yes (Fetal Medicine, Clinical Genetics, Hematology).", "takeaway": "Always verify exact parental HBB mutations, draw paired maternal EDTA for MCC , and protect every unsensitized Rh-negative mother with 300 mcg Anti-D."}, {"num": 56, "title": "Delayed Diagnostic Amniocentesis for CMV PCR in an Rh-Negative Mother ( 21w 1d )", "scenario": "A 30-year-old B Rh-negative G2P1 (primary CMV at 13w , maintained continuously on Valaciclovir 8 g/day ; normal 21w 1d TIFFA) presents for diagnostic amniocentesis.", "thought": "Now at 21w 1d AND 8 weeks post-seroconversion, BOTH biological gates for accurate amniotic fluid CMV PCR are satisfied! Avoid the anterior-left placenta through a clear 22G transamniotic path, discard initial drops, harvest 20 mL fluid for quantitative CMV PCR + QF-PCR/CMA , document normal post-procedure FHR, and administer 300 mcg Anti-D IM. If CMV PCR returns negative, high-dose Valaciclovir can usually be stopped safely while planning routine newborn urine/saliva CMV PCR < 21 days !", "impression": "Uneventful ultrasound-guided amniocentesis at 21w 1d ( >= 8w post-CMV seroconversion); normal post-procedure FHR, 300 mcg Anti-D advised.", "workup": "Send 20 mL fluid for CMV PCR + CMA; administer 300 mcg IM Anti-D; continue Valaciclovir until negative PCR confirmed (if positive, continue q2\u20133w NSG + 28\u201332w MRI). MDT: Yes (Fetal Medicine, Pediatric ID).", "takeaway": "Negative 21w amnio CMV PCR after < 14w Valaciclovir offers huge relief\u2014while universal newborn urine/saliva PCR < 21d catches any rare late transmission."}]}, {"id": "ch15-o", "chapter": "Ch 15 \u00b7 Sec O: Endemic Maternal Context (Vignettes 57\u201358)", "chapterShort": "Vignettes 57\u201358", "img": "vignette_skeletal_hydrops", "sfx": ">=30d RULE!", "narration": "Two everyday Indian antenatal game-changers: empowering a mother on HRZE + pyridoxine NOT to abandon pregnancy-safe TB therapy (only streptomycin is contraindicated!), and flagging NACO's <30-day pre-delivery Penicillin rule in late 33w 4d syphilis seroconversion so Neonatology starts 10-day IV Penicillin G at birth.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Confident radiologist reassurance that first-line HRZE + pyridoxine is safe in pregnancy prevents catastrophic TB relapse and congenital TB \u2014 only streptomycin is ototoxic and avoided!"}], "vignettes": [{"num": 57, "title": "Reassuring a Mother Taking HRZE Not to Abandon TB Treatment ( 24w 5d )", "scenario": "A 25-year-old primigravida taking HRZE + pyridoxine 40 mg/day for tuberculous pleural effusion diagnosed at 14w arrives at 24w 5d contemplating stopping her tablets out of fear of birth defects.", "thought": "Today's scan proves completely normal fetal growth ( 710 g , 46th centile ), normal liver texture ( no granulomas/calcifications ), normal 28 mm placenta, and normal anatomy. Empower her with unambiguous evidence: first-line HRZE ( isoniazid, rifampicin, pyrazinamide, ethambutol + pyridoxine ) is safe throughout pregnancy and breastfeeding (only streptomycin is ototoxic/contraindicated!), whereas stopping ATT risks maternal respiratory collapse, miliary spread, and congenital TB!", "impression": "Normal fetal growth ( 46th centile ), liver, and placenta ( 28 mm ) at 24w 5d ; first- line maternal HRZE + pyridoxine safe to continue uninterrupted.", "workup": "Counsel strongly NOT to stop HRZE , verify pyridoxine 25\u201350 mg/day , periodic maternal LFTs, 24\u201328w DIPSI OGTT, and routine 28w/32w/36w growth scans. MDT: Conditional (Obstetrics + Pulmonology reassurance).", "takeaway": "Confident radiologist reassurance about pregnancy-safe HRZE prevents catastrophic non-adherence in Indian obstetric TB."}, {"num": 58, "title": "Late Third-Trimester Syphilis Seroconversion & The < 30-Day Rule ( 33w 4d )", "scenario": "A 26-year-old primigravida whose repeat 32\u201334w NACO syphilis screen turned newly reactive ( VDRL 1:16, TPHA+ ) received her first Benzathine Penicillin dose yesterday and is scanned at 33w 4d .", "thought": "Despite normal EFW ( 2,180 g , 48th ) and normal MCA-PSV ( 1.12 MoM ), the fetus displays mild hepatomegaly and 50 mm placentomegaly\u2014confirming transplacental spirochetal response. Crucially, because 33w 4d leaves marginal or < 30 days before likely term birth, NACO/CDC rules stipulate that ANY baby born < 30 days after completion of maternal Penicillin (or with residual fetal sonographic involvement) requires full neonatal sepsis/CSF workup and 10-day IV aqueous Crystalline Penicillin G!", "impression": "Mild fetal hepatomegaly and placentomegaly ( 50 mm ) without hydrops or anemia in late-third-trimester maternal syphilis seroconversion ( < 30-day pre-delivery alert for Neonatology).", "workup": "Complete 3 weekly 2.4 MU Benzathine Penicillin G doses on strict 7-day intervals (restart series if missed > 9\u201314d ) + treat partner; weekly BPP + MCA-PSV ; pre-alert Neonatology for mandatory birth CSF/RPR + 10-day IV Penicillin G if < 30d window. MDT: Yes (Obstetrics, ID, Level III NICU).", "takeaway": "Universal 32\u201334w repeat syphilis testing saves babies from late seroconversion\u2014just never forget the >= 30-day pre-delivery completion rule!"}]}, {"id": "ch15-p", "chapter": "Ch 15 \u00b7 Sec P: Acute Abdomen & 30w Fetal MRI (Vignettes 59\u201360)", "chapterShort": "Vignettes 59\u201360", "img": "vignette_twins_maternal", "sfx": "CCA 1/7!", "narration": "The finale of our 60 clinical vignettes: finding superiorly displaced 22w gravid appendicitis (9.8 mm, left lateral tilt) before perforation spikes fetal loss >20\u201335%, and pairing negative CMA + Trio WES with a 30w 4d Fetal Brain MRI 7-parameter CCA score of 1/7 (<3) to transform terrifying callosal agenesis into hopeful, evidence-based counseling!", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "All 60 vignettes done \u2014 from 6-week viability to 30-week correlative MRI! What's our fast rule when a brand-new trial drops next month?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Turn the page to Chapter 16 \u2014 let's lock in our 60-second evidence verification workflow and cloud library!"}], "vignettes": [{"num": 59, "title": "Displaced Gravid Appendicitis vs Adnexal Torsion ( 22w 1d )", "scenario": "A 26-year-old primigravida ( normal 20w TIFFA ) presents acutely at 22w 1d with fever and high right mid-abdominal/flank tenderness.", "thought": "Never hunt blindly at McBurney's point in the second trimester\u2014the gravid uterus pushes the cecum and appendix superiorly and laterally into the right mid-abdomen/flank! Tilting her into left lateral decubitus and applying graded linear compression isolates a non-compressible, blind-ending 9.8 mm tubular appendix ( > 6 mm cutoff) with 3.4 mm hyperemic target wall and echogenic inflamed fat\u2014while the right ovary shows normal stromal blood flow, cleanly excluding torsion!", "impression": "CRITICAL: Acute gravid appendicitis ( 9.8 mm non-compressible appendix in superiorly displaced right mid-quadrant) with normal vascularized right ovary; STAT surgical handover completed.", "workup": "IMMEDIATE NABH 10\u201315 min verbal alert -> urgent General Surgery + Obstetrics evaluation (only add non-contrast 1.5T rapid MRI if surgeon requests mapping\u2014never delay appendectomy for redundant tests, since perforation escalates fetal loss from < 5% to > 20\u201335% !); pre/post-op FHR & contraction monitoring. MDT: Yes (STAT Surgery, Obstetrics, Anesthesia).", "takeaway": "Moving your linear probe upward with left lateral tilt turns \"equivocal pregnancy flank pain\" into lifesaving pre-perforation appendicitis surgery."}, {"num": 60, "title": "Correlative 30w 4d Fetal MRI & The 7-Parameter CCA Score in Isolated Callosal Agenesis ( 30w 4d )", "scenario": "A 29-year-old primigravida ( 22w TVS neurosonogram showed isolated complete callosal agenesis cACC ; normal amniocentesis SNP-CMA and Trio WES ) undergoes 30w 4d correlative Fetal Brain MRI.", "thought": "Ultrasound diagnoses cACC cleanly at 22w , whereas 30\u201332w 1.5T Fetal Brain MRI ( T2 HASTE/SSFP, 3-plane BTFE, T1, DWI, FLAIR, SNAP-IR \u2014no gadolinium!) interrogates fine cortical gyration, Sylvian opercularization, temporal symmetry, hippocampal rotation, parenchymal lamination, basal ganglia, and ventricles. Scoring this 7-parameter CCA Score yields 1/7 ( < 3 threshold!)\u2014proving completely normal 30w sulcation, opercularization, hippocampi, and lamination alongside stable 11.5 mm colpocephaly! Note also the mandatory MRI motion limitation: fetal extremities and heart cannot be cleared by brain MRI.", "impression": "Correlative 30w 4d 1.5T Fetal Brain MRI confirms isolated complete agenesis of the corpus callosum with normal cortical maturation ( CCA score 1/7 < 3 , favorable isolated neurodevelopmental profile).", "workup": "All antenatal genetic ( CMA + Trio WES ) and MRI parenchymal staging complete; routine 36w growth check; standard term vaginal delivery; postnatal Pediatric Neurology developmental follow-up. MDT: Yes (Fetal Medicine, Fetal MRI, Pediatric Neurology).", "takeaway": "Pairing negative CMA + Trio WES with a 30\u201332w MRI CCA score < 3 transforms frightening callosal imaging into reassuringly hopeful, evidence-grounded counseling."}]}, {"id": "ch16-evidence", "chapter": "Ch 16 \u00b7 60-Second Evidence Verification Workflow", "chapterShort": "Ch 16: Evidence", "img": "ch16_evidence_library", "sfx": "<24 WORDS!", "narration": "Fetal medicine evolves faster than any printed book (Valaciclovir for CMV, Solomon laser, Garbhini-GA2, SMFM soft markers). Verify any cutoff between patients in under 60 seconds without veterinary blogs or adult neurology noise by dodging Google's hidden 32-word truncation bug!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Never cram 20 site: operators into Google \u2014 it silently drops everything past word 32! Keep queries under 24 words using ONE focused 5\u20138 domain Site Pack, and pair with exact-match [tiab] PubMed formulas!"}], "cards": [{"title": "16.1 Four Curated Site Packs (Always Keep Query < 24 Words!)", "items": ["1. Core Fetal Medicine & Society Guidelines: isuog.org, obgyn.onlinelibrary.wiley.com, fetalmedicine.org, rcog.org.uk, smfm.org, ajog.org, pubmed.ncbi.nlm.nih.gov \u2014 anomaly scans, FGR/Doppler staging, TTTS/TAPS, FMF protocols.", "2. Indian Tertiary Standards: societyoffetalmedicine.org, fogsi.org, iria.org.in, iamg.in, journals.lww.com/jofm, ijri.org \u2014 SFM India TIFFA/Echo/Neurocon, IRIA-Samrakshan, FOGSI-ICOG GCPRs, ICMR/SIAMG CMA-WES, Indian medico-legal frameworks.", "3. Radiology, Fetal MRI & Differential Diagnosis: radiopaedia.org, pubs.rsna.org, ajronline.org, ncbi.nlm.nih.gov/books \u2014 US-to-MRI protocols, PAS MRI signs, rare skeletal/thoracic mimics.", "4. Fetal Cardiology & Clinical Trials: ahajournals.org, clinicaltrials.gov \u2014 AHA fetal arrhythmia/echo statements, PLUTO/TRUFFLE/MOMS trial endpoints, active fetal therapy protocols.", "Clean Query Discipline: Replace shorthand cleanly ('absent cavum septi pellucidi' -> 'fetal cavum septi pellucidi agenesis', avoiding messy multi-word OR chains), and append 'fetal' only when no prenatal/obstetric word already exists."]}, {"title": "16.2 Strict [tiab] PubMed Formula & 3-Tier Clinical Evidence Hierarchy", "items": ["PubMed Exact Formula: \"<exact condition or measurement>\"[tiab] AND (fetal[tiab] OR prenatal[tiab] OR fetus[tiab] OR antenatal[tiab]). Example: \"fourth ventricle index\"[tiab] AND (fetal[tiab] OR prenatal[tiab]) -> instant primary Haratz validation data with zero adult stroke noise!", "Tier 1 (Actionable Standard of Care): Official society practice guidelines (ISUOG, SMFM, RCOG, SFM India, FOGSI-ICOG, ICMR/SIAMG, AHA) & landmark RCTs (TRUFFLE, ASPRE, PLUTO, Eurofetus, MOMS).", "Tier 2 (Population Validation & Meta-Analyses): Large prospective cohorts (INTERGROWTH-21st, GARBH-Ini, IRIA-Samrakshan, Agathokleous LR meta-analysis, Narayani Indian NB).", "Tier 3 (Hypothesis-Generating Only): Single-center case series, small retrospective notes, non-peer-reviewed preprints \u2014 NEVER alter termination or invasive counseling solely from Tier 3 without Tier 1/2 corroboration or Tertiary MDT consensus!"]}]}, {"id": "appendix-library", "chapter": "Appendix \u00b7 Cloud Textbook, Video & Portal Library", "chapterShort": "Appendix Library", "img": "ch16_evidence_library", "sfx": "30 PDFs + 9 VIDs!", "narration": "Every direct cloud link from Pages 77\u201380 \u2014 bookmark the Live Filtered Fetal Medicine Evidence Search Engine, tap any of the 30 full cloud textbooks/guidelines, stream all 9 video masterclasses, or jump straight to official society portals with zero local file dependencies!", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "You now hold the complete Nomogram Atlas, all 60 clinical vignettes, the 60-second evidence workflow, and 30+ textbooks right in your pocket. Ready whenever you want Volumes 3 or 4 to complete the 5-volume set!"}], "linksSections": [{"title": "High-Yield Reference Portals & Live Search Engine", "items": [{"title": "Custom Filtered Search Engine (Bookmark!)", "meta": "Direct Portal", "url": "https://medicoforever.github.io/fetal-medicine-evidence-search/", "desc": ""}, {"title": "Primary Telegram Library Channel", "meta": "Direct Portal", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr", "desc": ""}, {"title": "Fetal Medicine Foundation (FMF)", "meta": "Direct Portal", "url": "https://fetalmedicine.org/", "desc": ""}, {"title": "ISUOG Practice Guidelines", "meta": "Direct Portal", "url": "https://www.isuog.org/clinical-resources/isuog-guidelines/practice-guidelines.html", "desc": ""}, {"title": "Society of Fetal Medicine (SFM India)", "meta": "Direct Portal", "url": "https://www.societyoffetalmedicine.org/", "desc": ""}, {"title": "FOGSI\u2013ICOG GCPRs", "meta": "Direct Portal", "url": "https://www.fogsi.org/good-clinical-practice-recommendations/", "desc": ""}, {"title": "IRIA Samrakshan", "meta": "Direct Portal", "url": "https://www.iria.org.in/", "desc": ""}, {"title": "SIAMG / ICMR Medical Genetics", "meta": "Direct Portal", "url": "https://iamg.in/", "desc": ""}, {"title": "RCOG Green-top Guidelines", "meta": "Direct Portal", "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/", "desc": ""}, {"title": "SMFM Clinical Publications", "meta": "Direct Portal", "url": "https://www.smfm.org/publications", "desc": ""}]}, {"title": "A. Complete Cloud Textbook & Guideline Library (All 30 PDFs)", "items": [{"title": "RCOG Green-top Guideline No. 51: Monochorionic Twins", "meta": "Guideline \u00b7 0.9 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6895", "desc": "TTTS, sFGR, TAPS, TRAP & twin delivery timing."}, {"title": "Placenta Accreta Spectrum Management Update (2025)", "meta": "Guideline \u00b7 4.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6897", "desc": "Ultrasound descriptors, MRI staging & MDT delivery planning."}, {"title": "Abuhamad & Chaoui Fetal Echocardiography (3rd Ed.)", "meta": "Fetal Cardiology \u00b7 118.0 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6902", "desc": "Segmental cardiac sweeps, color Doppler, CHD diagnosis & pitfalls."}, {"title": "Abuhamad & Chaoui First-Trimester Ultrasound", "meta": "1st-Trimester \u00b7 46.6 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/3758", "desc": "11\u201314w neuro, cardiac, and early lethal malformation recognition."}, {"title": "IRIA Comprehensive Textbook of Clinical Radiology", "meta": "Indian Radiology \u00b7 77.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6889", "desc": "Indian national radiology curriculum covering obstetric & fetal imaging."}, {"title": "Benacerraf Ultrasound of Fetal Syndromes", "meta": "Syndromes \u00b7 22.6 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/3252", "desc": "Genetic sonogram & dysmorphic syndrome clustering."}, {"title": "Callen's Ultrasonography in Obstetrics and Gynecology (6th Ed.)", "meta": "Core OB-USG \u00b7 89.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/1647", "desc": "Foundational trimester anatomy, GI, GU, placenta, cervix, and biometry."}, {"title": "Creasy & Resnik's Maternal-Fetal Medicine", "meta": "MFM Reference \u00b7 77.8 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6891", "desc": "High-risk obstetrics, preeclampsia, FGR, diabetes, alloimmunization & infections."}, {"title": "Fellowship in Fetal Medicine Curriculum Flyer", "meta": "Overview \u00b7 67.0 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6901", "desc": "Program overview summary."}, {"title": "Ratha & Khurana Fetal Medicine", "meta": "Indian Tertiary \u00b7 18.7 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6898", "desc": "Indian tertiary practice workflows, screening & Doppler protocols."}, {"title": "Bianchi's Fetology: Diagnosis & Management (2nd Ed.)", "meta": "Anomalies & MFM \u00b7 30.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6890", "desc": "Natural history, counselling statistics, genetics, surgery & prognosis."}, {"title": "IRIA PCPNDT Act & Compliance Binder", "meta": "Indian Law \u00b7 20.0 MB", "url": "https://t.me/radiologyvibes/15683", "desc": "PCPNDT Act, Rules, Form F compliance & audit safeguards."}, {"title": "IRIA Samrakshan-2 Fetal Doppler Protocol", "meta": "IRIA Samrakshan \u00b7 29.9 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6899", "desc": "Stage-based 11\u201314w preeclampsia & FGR Doppler screening in India."}, {"title": "ISUOG Practice Guideline: Fetal MRI (2023)", "meta": "Guideline \u00b7 17.1 MB", "url": "https://t.me/TheFOCSAcademicsDiscussion/5475", "desc": "1.5T/3T fetal MRI safety, indications & 24\u201332w neuro protocol."}, {"title": "ISUOG Practice Guideline: Third-Trimester Ultrasound (2024)", "meta": "Guideline \u00b7 16.3 MB", "url": "https://t.me/TheFOCSAcademicsDiscussion/7501", "desc": "Late-onset anomalies, growth, Doppler & placental reassessment."}, {"title": "Kilby Fetal Therapy (2nd Ed.)", "meta": "Fetal Therapy \u00b7 34.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6900", "desc": "Fetoscopic laser, IUT, FETO, thoraco-amniotic shunts & fetal surgery."}, {"title": "Materno-Fetal Conclave Compendium (2026)", "meta": "Conclave \u00b7 87.5 MB", "url": "https://t.me/TheFOCSAcademicsDiscussion/11962", "desc": "Conference clinical pearls booklet."}, {"title": "Maulik Doppler Ultrasound in Obstetrics & Gynecology", "meta": "Doppler Physics \u00b7 20.7 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6612", "desc": "Hemodynamics, angle correction & venous Doppler interpretation."}, {"title": "Paladini Fourth Ventricle & Posterior Fossa", "meta": "CNS Monograph \u00b7 7.8 MB", "url": "https://t.me/TheFOCSAcademicsDiscussion/5576", "desc": "Focused anatomical landmarks separating BPC, VH & DWM."}, {"title": "Paladini & Volpe Ultrasound of Congenital Fetal Anomalies", "meta": "Anomaly & MRI \u00b7 108.4 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/2521", "desc": "Multiplanar ultrasound & fetal MRI correlation across organ systems."}, {"title": "Placental-Fetal Growth Restriction", "meta": "Placenta & FGR \u00b7 23.0 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/2461", "desc": "Early vs late FGR pathophysiology & longitudinal Doppler staging."}, {"title": "Practical Genetics in Obstetrics (2026)", "meta": "Genetics \u00b7 3.1 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6896", "desc": "Quick genetics workup summary."}, {"title": "Ramamurthy: Imaging of the Fetal Brain and Spine", "meta": "Indian Fetal CNS \u00b7 61.0 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/1987", "desc": "Targeted TA/TVS neurosonography, CSP, posterior fossa & spinal dysraphism."}, {"title": "Rumack's Diagnostic Ultrasound (5th Ed.)", "meta": "Core Radiology \u00b7 198.9 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/3805", "desc": "Vol. 2 OB/Fetal imaging principles, radiology workflow & pitfalls."}, {"title": "Twining's Textbook of Fetal Abnormalities", "meta": "Fetal Anomalies \u00b7 234.3 MB", "url": "https://t.me/TheFOCSAcademicsDiscussion/8862", "desc": "System-by-system fetal malformations & perinatal surgical outcomes."}, {"title": "Woodward Diagnostic Imaging: Obstetrics (4th Ed.)", "meta": "Imaging Atlas \u00b7 275.9 MB", "url": "https://t.me/radiography123/4130", "desc": "High-resolution imaging planes & fetal anomaly pattern atlas."}, {"title": "Woodward ExpertDDx: Obstetrics", "meta": "DDx Manual \u00b7 66.5 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/5383", "desc": "Sign-based differential diagnosis reference for rapid reporting."}, {"title": "Indian Tertiary Fetal Nomograms Compendium (47 Tables)", "meta": "Hospital Nomograms \u00b7 1.5 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6892", "desc": "Indian nasal bone, GROW-T, 1st-tri CNS, visceral, skeletal & Doppler charts."}, {"title": "SFM India Fetal Echocardiography Manual", "meta": "SFM India Echo \u00b7 8.2 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6893", "desc": "31-lesion differential matrix & 11 first-trimester CHD pitfalls."}, {"title": "SFM India FetalNeurocon 2024 Compendium", "meta": "SFM India CNS \u00b7 28.7 MB", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6894", "desc": "4VI < 1, Chervenak microcephaly rescan & Vinals optic chiasm."}]}, {"title": "B. Video Masterclasses (All 9 Lectures)", "items": [{"title": "First Trimester Anatomic Scan \u2014 Katherine Fong", "meta": "55.0 MB \u00b7 @ultrasound_videos", "url": "https://t.me/ultrasound_videos/1442", "desc": ""}, {"title": "ISUOG 2022 1st Trimester Anomaly Scan \u2014 Oliver Kagan", "meta": "68.3 MB \u00b7 @TheFOCSAcademicsDiscussion", "url": "https://t.me/TheFOCSAcademicsDiscussion/5899", "desc": ""}, {"title": "Fetal Echocardiography \u2014 T Dubinsky", "meta": "72.5 MB \u00b7 @ultrasound_videos", "url": "https://t.me/ultrasound_videos/1434", "desc": ""}, {"title": "Fetal Heart Screening Guidelines \u2014 Dolores Pretorius", "meta": "52.1 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6907", "desc": ""}, {"title": "Fetal GI Tract \u2014 Barbara Hertzberg", "meta": "51.2 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6906", "desc": ""}, {"title": "Fetal Hydronephrosis Update", "meta": "16.2 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6904", "desc": ""}, {"title": "Fetal Thoracic Abnormalities \u2014 D Nyberg (pair w/ Carol Benson)", "meta": "13.1 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6903", "desc": ""}, {"title": "Fetal Thorax \u2014 Carol Benson", "meta": "99.1 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6908", "desc": ""}, {"title": "Imaging Placenta Accreta \u2014 Anne Kennedy", "meta": "48.7 MB \u00b7 @ygvdrhhrvdffvvrbddecbhhfedr", "url": "https://t.me/ygvdrhhrvdffvvrbddecbhhfedr/6905", "desc": ""}]}]}];
+const GLOSSARY = [["CRL & MSD", "Crown-Rump Length (head-to-rump baby length, +/-3d dating gold standard at 7\u201310w) and Mean Sac Diameter (gestational sac size; yolk sac must appear by 8\u201310 mm)."], ["Pooled LR (Likelihood Ratio)", "How much a single ultrasound soft marker multiplies baseline Down syndrome odds: <1.0 (like EIF 0.95) barely changes risk; unossified nasal bone (6.58) multiplies risk ~6.6x."], ["Garbhini-GA2 & Narayani NB", "Indian population-validated ultrasound charts: Garbhini-GA2 cuts late-booking dating error >3-fold vs Hadlock; Narayani Indian Nasal Bone charts prevent false-positive hypoplasia calls."], ["CPR & Mari MCA-PSV", "Cerebroplacental Ratio (MCA-PI / UA-PI) detects subtle brain-sparing hypoxia; Mari MCA-PSV (cm/s) measures blood speed in the brain \u2014 >=1.50 MoM flags severe fetal anemia needing transfusion."], ["100 mGy Radiation Floor", "ACOG's cardinal radiation rule: virtually every single diagnostic X-ray or CT falls far below 100 mGy fetal dose \u2014 termination is NEVER medically justified below 100 mGy."], ["MCA-PI Pseudo-Normalization", "The deadliest Doppler trap in obstetrics: when a severely hypoxic fetus's brain-sparing MCA-PI suddenly 'rises back to normal' alongside UA REDF & absent DV, it signals terminal vascular collapse, NOT recovery!"], ["Left Portal Vein DV Mimic", "A slow (~15\u201325 cm/s) vein sitting millimeters beside the bright color-aliased Ductus Venosus inlet \u2014 accidentally sampling it creates a fake 'Stage IV reversed DV' emergency!"], ["TAPS & Starry-Sky Liver", "Twin Anemia-Polycythemia Sequence (~15% post-Solomon laser): tiny leftover vessels quietly drain blood from one twin (MCA-PSV >1.5 MoM) into the other (<0.8 MoM, bright 'starry-sky' liver) WITHOUT fluid imbalance."], ["7-Parameter CCA MRI Score", "A 30\u201332w Fetal MRI checklist (gyration, Sylvian opercularization, temporal symmetry, hippocampi, lamination, basal ganglia, ventricles): a score <3 predicts favorable isolated cACC neurodevelopment."], ["[tiab] & 32-Word Google Cap", "Google silently drops search words past 32 words \u2014 use focused 5\u20138 domain Site Packs (<24 words) and PubMed '\"phrase\"[tiab] AND (fetal[tiab] OR prenatal[tiab])' to eliminate adult/animal noise."]];
+
+let currentIndex = 0;
+let viewMode = "card";
+let soundOn = false;
+let audioCtx = null;
+
+const stage = document.getElementById("stage");
+const bottomNav = document.getElementById("bottomNav");
+const topChapter = document.getElementById("topChapter");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+const btnMode = document.getElementById("btnMode");
+const btnSound = document.getElementById("btnSound");
+const btnMenu = document.getElementById("btnMenu");
+const btnGlossary = document.getElementById("btnGlossary");
+const menuDrawer = document.getElementById("menuDrawer");
+const glossaryDrawer = document.getElementById("glossaryDrawer");
+const tocList = document.getElementById("tocList");
+const glossaryList = document.getElementById("glossaryList");
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.28;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function playTurnSfx() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.06);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+function setSound(enable) {
+  soundOn = enable;
+  if (soundOn) {
+    bgMusic.play().catch(() => {});
+    btnSound.textContent = "Sound On";
+    btnSound.classList.add("active");
+  } else {
+    bgMusic.pause();
+    btnSound.textContent = "Sound Off";
+    btnSound.classList.remove("active");
+  }
+}
+
+window.togglePanelCases = function(panelId, btn) {
+  const container = document.getElementById(panelId);
+  if (!container) return;
+  const items = Array.from(container.querySelectorAll("details.case-acc"));
+  const anyClosed = items.some(d => !d.open);
+  items.forEach(d => { d.open = anyClosed; });
+  btn.textContent = anyClosed ? "Collapse All" : "Expand All";
+};
+
+function buildPanelHtml(p, idx, isCard) {
+  const sfxHtml = p.sfx ? `<div class="sfx-stamp">${escapeHtml(p.sfx)}</div>` : "";
+  let bodyParts = [];
+
+  if (p.isCover) {
+    bodyParts.push(`<div><h1 class="cover-title">${escapeHtml(p.title)}</h1><div class="cover-sub">${escapeHtml(p.subtitle)}</div></div>`);
+    bodyParts.push(`<p class="cover-hook">${escapeHtml(p.hook)}</p>`);
+    bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    if (isCard) {
+      bodyParts.push(`<button class="start-btn" type="button" onclick="startReading()">Start Reading Volume 5 (with Soundtrack) →</button>`);
+    }
+    if (p.seriesMap) {
+      const rows = p.seriesMap.map((r, i) => `
+        <div class="series-row ${i === 4 ? 'current' : ''}">
+          <span class="series-badge">${escapeHtml(r[0])}</span>
+          <span>${escapeHtml(r[1])}</span>
+        </div>`).join("");
+      bodyParts.push(`<div class="beat-card"><div class="beat-title">5-Volume Zero-Omission Series Plan (All 80 Pages)</div><div class="series-list">${rows}</div></div>`);
+    }
+  } else {
+    if (p.title) {
+      bodyParts.push(`<h2 class="cover-title" style="font-size:20px">${escapeHtml(p.title)}</h2>`);
+    }
+    if (p.narration) {
+      bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    }
+    if (p.bubbles && p.bubbles.length) {
+      const bHtml = p.bubbles.map(b => `
+        <div class="bubble ${b.side === 'right' ? 'right' : 'left'}">
+          <div class="speaker-pill">${escapeHtml(b.speaker)}</div>
+          <div>${escapeHtml(b.text)}</div>
+        </div>`).join("");
+      bodyParts.push(`<div class="bubbles-wrap">${bHtml}</div>`);
+    }
+    if (p.tables && p.tables.length) {
+      p.tables.forEach(t => {
+        const ths = t.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+        const trs = t.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+        bodyParts.push(`
+          <div class="beat-card">
+            <div class="beat-title">${escapeHtml(t.title)}</div>
+            <div class="table-scroll"><table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
+          </div>`);
+      });
+    }
+    if (p.cards && p.cards.length) {
+      p.cards.forEach(c => {
+        const items = c.items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+        bodyParts.push(`<div class="beat-card ${c.type === 'alert' ? 'alert' : ''}"><div class="beat-title">${escapeHtml(c.title)}</div><ul class="beat-list">${items}</ul></div>`);
+      });
+    }
+    if (p.vignettes && p.vignettes.length) {
+      const panelDomId = `panel-${idx}`;
+      bodyParts.push(`
+        <div class="cases-header">
+          <span class="cases-heading">Worked Vignettes (${p.vignettes.length} Cases · Tap to Open)</span>
+          <button class="toggle-all-btn" type="button" onclick="togglePanelCases('${panelDomId}', this)">Expand All</button>
+        </div>`);
+      p.vignettes.forEach((v, vi) => {
+        const openAttr = vi === 0 ? " open" : "";
+        bodyParts.push(`
+          <details class="case-acc"${openAttr}>
+            <summary class="case-summary">
+              <span class="case-num">Case #${v.num}</span>
+              <span>${escapeHtml(v.title)}</span>
+            </summary>
+            <div class="case-body">
+              <div class="case-row"><div class="case-label">Patient Scenario</div><div>${escapeHtml(v.scenario)}</div></div>
+              <div class="case-row"><div class="case-label">Radiologist's Thought Process</div><div>${escapeHtml(v.thought)}</div></div>
+              <div class="case-row case-impression"><div class="case-label">Report-Ready Impression</div><div>${escapeHtml(v.impression)}</div></div>
+              <div class="case-row"><div class="case-label">Workup, Follow-Up, Genetics & MDT</div><div>${escapeHtml(v.workup)}</div></div>
+              <div class="case-row case-takeaway"><div class="case-label">Counselling Takeaway</div><div>${escapeHtml(v.takeaway)}</div></div>
+            </div>
+          </details>`);
+      });
+    }
+    if (p.linksSections && p.linksSections.length) {
+      p.linksSections.forEach(sec => {
+        const linksHtml = sec.items.map(it => `
+          <a class="link-card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="link-title">${escapeHtml(it.title)} ↗</div>
+            <div class="link-meta">${escapeHtml(it.meta)}</div>
+            ${it.desc ? `<div class="link-desc">${escapeHtml(it.desc)}</div>` : ""}
+          </a>`).join("");
+        bodyParts.push(`<div class="beat-card"><div class="beat-title">${escapeHtml(sec.title)}</div><div class="link-list">${linksHtml}</div></div>`);
+      });
+    }
+  }
+
+  return `
+    <article class="panel ${isCard ? 'card-anim' : ''}" id="panel-${idx}">
+      <div class="panel-header">
+        <span>${escapeHtml(p.chapter)}</span>
+        <span>${idx + 1} / ${PANELS.length}</span>
+      </div>
+      <div class="panel-art-wrap">
+        <img class="panel-art" decoding="async" src="${IMG_URIS[p.img]}" alt="${escapeHtml(p.chapter)} illustration" loading="${idx < 2 ? 'eager' : 'lazy'}">
+        ${sfxHtml}
+      </div>
+      <div class="panel-body">
+        ${bodyParts.join("")}
+      </div>
+    </article>
+  `;
+}
+
+function updateHeader() {
+  const p = PANELS[currentIndex];
+  topChapter.textContent = p.chapterShort;
+  const pct = ((currentIndex + 1) / PANELS.length) * 100;
+  progressFill.style.width = pct.toFixed(1) + "%";
+  progressLabel.textContent = `${currentIndex + 1} / ${PANELS.length}`;
+  btnPrev.disabled = currentIndex === 0;
+  btnNext.textContent = currentIndex === PANELS.length - 1 ? "Restart ↺" : "Next →";
+}
+
+function render() {
+  if (viewMode === "card") {
+    bottomNav.classList.remove("hidden");
+    btnMode.textContent = "Scroll";
+    btnMode.classList.remove("active");
+    stage.innerHTML = buildPanelHtml(PANELS[currentIndex], currentIndex, true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    bottomNav.classList.add("hidden");
+    btnMode.textContent = "Cards";
+    btnMode.classList.add("active");
+    stage.innerHTML = PANELS.map((p, i) => buildPanelHtml(p, i, false)).join("");
+    const target = document.getElementById(`panel-${currentIndex}`);
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  updateHeader();
+}
+
+function goTo(index) {
+  currentIndex = Math.max(0, Math.min(PANELS.length - 1, index));
+  playTurnSfx();
+  render();
+}
+
+window.startReading = function() {
+  setSound(true);
+  goTo(1);
+};
+
+btnPrev.addEventListener("click", () => {
+  if (currentIndex > 0) goTo(currentIndex - 1);
+});
+
+btnNext.addEventListener("click", () => {
+  if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  else goTo(0);
+});
+
+btnMode.addEventListener("click", () => {
+  viewMode = viewMode === "card" ? "scroll" : "card";
+  render();
+});
+
+btnSound.addEventListener("click", () => setSound(!soundOn));
+
+function renderToc() {
+  tocList.innerHTML = PANELS.map((p, i) => `
+    <button class="toc-item ${i === currentIndex ? 'current' : ''}" type="button" onclick="jumpFromMenu(${i})">
+      <span>${i + 1}. ${escapeHtml(p.chapter)}</span>
+      <span style="font-size:11.5px;color:#435059;white-space:nowrap">${escapeHtml(p.chapterShort)}</span>
+    </button>`).join("");
+}
+
+window.jumpFromMenu = function(i) {
+  menuDrawer.classList.add("hidden");
+  goTo(i);
+};
+
+btnMenu.addEventListener("click", () => {
+  renderToc();
+  menuDrawer.classList.remove("hidden");
+});
+
+document.getElementById("closeMenu").addEventListener("click", () => menuDrawer.classList.add("hidden"));
+menuDrawer.addEventListener("click", (e) => { if (e.target === menuDrawer) menuDrawer.classList.add("hidden"); });
+
+glossaryList.innerHTML = GLOSSARY.map(([t, d]) => `
+  <div class="glossary-card">
+    <div class="glossary-term">${escapeHtml(t)}</div>
+    <div class="glossary-def">${escapeHtml(d)}</div>
+  </div>`).join("");
+
+btnGlossary.addEventListener("click", () => glossaryDrawer.classList.remove("hidden"));
+document.getElementById("closeGlossary").addEventListener("click", () => glossaryDrawer.classList.add("hidden"));
+glossaryDrawer.addEventListener("click", (e) => { if (e.target === glossaryDrawer) glossaryDrawer.classList.add("hidden"); });
+
+let touchStartX = 0;
+let touchStartY = 0;
+stage.addEventListener("touchstart", (e) => {
+  if (viewMode !== "card" || e.touches.length !== 1) return;
+  if (e.target.closest(".table-scroll")) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+stage.addEventListener("touchend", (e) => {
+  if (viewMode !== "card" || e.changedTouches.length !== 1) return;
+  if (e.target.closest(".table-scroll")) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+    else if (dx > 0 && currentIndex > 0) goTo(currentIndex - 1);
+  }
+}, { passive: true });
+
+document.addEventListener("keydown", (e) => {
+  if (viewMode !== "card") return;
+  if (!menuDrawer.classList.contains("hidden") || !glossaryDrawer.classList.contains("hidden")) {
+    if (e.key === "Escape") {
+      menuDrawer.classList.add("hidden");
+      glossaryDrawer.classList.add("hidden");
+    }
+    return;
+  }
+  if (e.key === "ArrowRight") {
+    if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  } else if (e.key === "ArrowLeft") {
+    if (currentIndex > 0) goTo(currentIndex - 1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

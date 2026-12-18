@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fetal Medicine Companion — Vol 8: Fetal Interventions, 3D/4D & ALARA</title>
+<style>
+  :root {
+    --paper: #FBF9F4;
+    --paper-deep: #F2EDE2;
+    --surface: #FFFFFF;
+    --ink: #1A2228;
+    --ink-soft: #435059;
+    --teal: #0E6B74;
+    --teal-dark: #094D54;
+    --teal-soft: #E5F3F4;
+    --amber-bg: #FDF3D7;
+    --amber-border: #D49B2A;
+    --coral: #C84B31;
+    --coral-bg: #FDF0EC;
+    --border: #D9D2C5;
+    --shadow: 0 4px 18px rgba(26, 34, 40, 0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1B242A;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(0,0,0,0.35);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px 8px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .icon-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+  .icon-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .progress-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--paper-deep);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-width: 44px;
+    text-align: right;
+  }
+
+  .stage {
+    flex: 1;
+    padding: 12px 12px 84px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .panel.card-anim {
+    animation: panelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes panelEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .panel-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .panel-art-wrap {
+    position: relative;
+    background: #142026;
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+
+  .panel-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .sfx-stamp {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--coral);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    transform: rotate(4deg);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .panel-body {
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cover-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 2px 0 0;
+  }
+
+  .cover-hook {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--teal);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .start-btn:hover { background: var(--teal-dark); }
+
+  .narration-box {
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-border);
+    border-left: 4px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  .bubbles-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bubble {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.48;
+    position: relative;
+    max-width: 94%;
+    box-shadow: 2px 2px 0 rgba(26,34,40,0.12);
+  }
+
+  .bubble.left { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .bubble.right { align-self: flex-end; border-bottom-right-radius: 3px; background: var(--teal-soft); }
+
+  .speaker-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--teal);
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .bubble.right .speaker-pill { background: var(--ink); }
+
+  .beat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+
+  .beat-card.alert {
+    background: var(--coral-bg);
+    border-color: #E7BFB4;
+    border-top-color: var(--coral);
+  }
+
+  .beat-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 0 0 8px;
+  }
+
+  .beat-card.alert .beat-title { color: var(--coral); }
+
+  .beat-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .beat-list li::marker { color: var(--teal); font-weight: 700; }
+  .beat-card.alert .beat-list li::marker { color: var(--coral); }
+
+  .series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .series-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+  }
+
+  .series-row.current {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .series-badge {
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .series-row.current .series-badge { background: var(--teal); }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(251, 249, 244, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .nav-btn.primary {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hidden { display: none !important; }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 33, 0.55);
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    padding: 14px 16px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 17px;
+  }
+
+  .drawer-close {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    padding: 12px 14px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toc-item {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .toc-item.current {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+
+  .glossary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .glossary-term {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--teal-dark);
+    margin-bottom: 3px;
+  }
+
+  .glossary-def {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel.card-anim { animation: none; }
+    .progress-fill { transition: none; }
+  }
+
+  /* Series navigation injected cleanly */
+  .series-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.78rem;
+  }
+  .series-bar a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(14, 107, 116, 0.22);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .series-bar a:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+  .series-bar a.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .series-bar .vol-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .series-bar .vol-tag {
+    color: var(--ink-soft);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .series-bar .vol-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="series-bar"><a href="../../">← All Volumes</a><span class="vol-tag">Volume 8 of 8 · 6 Panels</span><div class="vol-switch"><a href="../vol-07/">‹ Vol 7</a><span style="opacity:.35;font-weight:600;padding:3px 6px;">Next ›</span></div></div>
+    <div class="topbar-row">
+      <div class="brand-title" id="topChapter">Fetal Medicine · Vol 8</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnGlossary" type="button" title="Plain-English Decoder">Decoder</button>
+        <button class="icon-btn" id="btnMode" type="button" title="Switch Card / Webtoon Scroll">Scroll</button>
+        <button class="icon-btn" id="btnSound" type="button" title="Toggle Soundtrack & SFX">Sound Off</button>
+        <button class="icon-btn" id="btnMenu" type="button" title="Jump to Chapter">Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 6</div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Panel navigation">
+    <button class="nav-btn" id="btnPrev" type="button">← Back</button>
+    <button class="nav-btn primary" id="btnNext" type="button">Next →</button>
+  </nav>
+</div>
+
+<div class="drawer-backdrop hidden" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Chapters">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 8 Chapters (6 Panels)</h2>
+      <button class="drawer-close" id="closeMenu" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+  </div>
+</div>
+
+<div class="drawer-backdrop hidden" id="glossaryDrawer" role="dialog" aria-modal="true" aria-label="Plain-English Decoder">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2>Volume 8 Quick Decoder</h2>
+      <button class="drawer-close" id="closeGlossary" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="glossaryList"></div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none" src="../../assets/audio/bg-music.mp3"></audio>
+
+<script>
+const IMG_URIS = {"vol8_cover": "../../assets/images/vol-08/vol8_cover.jpg", "ch21_invasive": "../../assets/images/vol-08/ch21_invasive.jpg", "ch22_artifacts": "../../assets/images/vol-08/ch22_artifacts.jpg"};
+const PANELS = [{"id": "vol8-cover", "chapter": "Volume 8 · Cover", "chapterShort": "Vol 8 Cover", "img": "vol8_cover", "isCover": true, "title": "Fetal Medicine: A Radiologist's Companion", "subtitle": "Volume 8 (Extra Part X) · Chapters 21–22: Fetal Interventions, 3D/4D Mastery & ALARA Safety", "hook": "Master in-plane invasive needle mechanics, fetoscopic rescues, clinical 3D/4D ultrasound, acoustic artifact traps, and thermal safety indices.", "narration": "What this final extra volume covers: Dr. Meera and Dr. Arjun complete the Extended Edition with Part X (Chapters 21–22) — hands-on invasive procedures (amnio, CVS, shunts, laser, RFA), Indian Anti-D & Form F discipline, clinical 3D/4D tools (TUI, OmniView, STIC), acoustic artifact traps, and ISUOG/BMUS ALARA thermal safety.", "seriesMap": [["Vols 1–5 (Done)", "Original 80-Page Companion (pp. 1–80): Prologue, Parts I–VII, Nomogram Atlas & All 60 Vignettes"], ["Vol 6 (Extra)", "Part VIII (Ch 17–18): Fetal MRI Mastery + Fetal Hydrops, Rh/Kell Alloimmunization & IUT"], ["Vol 7 (Extra)", "Part IX (Ch 19–20): Fetal Arrhythmias (M-Mode/PR/Antiarrhythmics) + Fetal Tumors, VGAM & EXIT"], ["Vol 8 (Extra)", "Part X (Ch 21–22): Invasive & Fetoscopic Procedures + 3D/4D Ultrasound, Artifacts & ALARA Safety"]]}, {"id": "ch21-1", "chapter": "Ch 21.1 · In-Plane Needle Mechanics: Amnio & CVS", "chapterShort": "Ch 21: Amnio & CVS", "img": "ch21_invasive", "sfx": "IN-PLANE!", "narration": "Think of the ultrasound beam as a razor-thin sheet of light (about 1–2 mm thick). If your needle enters diagonally across the sheet, you only see a confusing white dot — never knowing where the true tip is. Stay 100% IN-PLANE.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "What are the exact gestational windows and real-world miscarriage risks I should quote to anxious Indian parents before Amnio or CVS?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Modern meta-analyses (Salomon / ISUOG) show procedure-related loss is far lower than old textbooks claimed: roughly 0.1–0.3% (1 in 300 to 1 in 1,000) in experienced hands!"}], "cards": [{"title": "Amniocentesis vs CVS Precision Rules", "items": ["Amniocentesis (>=15+0 weeks): 20–22G spinal needle, freehand in-plane entry into a cord-free amniotic pocket (avoid transplacental entry if avoidable; discard first 1–2 mL to prevent maternal cell contamination). Never before 15w (higher talipes & fluid leak risk).", "Transabdominal CVS (11+0 to 13+6 weeks): 18–20G needle parallel to the chorion frondosum. NEVER perform <10+0 weeks (transverse limb-reduction defect risk!).", "Twin Mapping Rule (Indian PCPNDT Safe): Label Twin A / Twin B strictly by placental location (anterior/posterior, right/left) and membrane topology — NEVER by fetal sex! Use dual-entry sampling to prevent cross-contamination."]}]}, {"id": "ch21-2", "chapter": "Ch 21.2 · Shunts, Fetoscopic Laser & The Never-KCl Law", "chapterShort": "Ch 21: Fetal Therapy", "img": "ch21_invasive", "sfx": "NEVER KCl!", "narration": "Modern fetal radiology isn't just watching — it intervenes when a single mechanical bottleneck threatens healthy lungs, kidneys, or a twin's survival.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Memorize one ironclad law for monochorionic twins: NEVER inject intracardiac KCl for selective reduction in a shared placenta! The potassium crosses intertwin anastomoses in seconds and kills the healthy co-twin. Use Radiofrequency Ablation (RFA) or Bipolar Cord Coagulation instead."}], "cards": [{"title": "Core Minimally Invasive Fetal Interventions", "type": "alert", "items": ["Thoracoamniotic Shunt (Harrison / Somatex pigtail): For macrocystic CPAM (CVR >1.6 or hydrops) or primary fetal hydrothorax causing mediastinal shift.", "Vesicoamniotic Shunt (VAS): For LUTO (posterior urethral valves) with megacystis, anhydramnios, normal karyotype/CMA, and favorable fetal urine electrolytes (Na+ <100 mEq/L, Cl- <90 mEq/L, Osm <200 mOsm/L, beta-2 microglobulin <6 mg/L).", "Fetoscopic Laser (Solomon Technique): Gold standard for TTTS Stage II–IV (16–26w) — coagulates all anastomoses plus connects dots across the vascular equator.", "Indian Post-Procedure Checklist: Rh-negative unsensitized mothers MUST receive Anti-D 300 mcg (1500 IU) IM within 72 hours; log PCPNDT Form F + signed consent + red-flag return precautions (fever, fluid leak, contractions)."]}]}, {"id": "ch22-1", "chapter": "Ch 22.1 · Clinical 3D/4D Ultrasound (Beyond Keepsake Faces)", "chapterShort": "Ch 22: 3D/4D Mastery", "img": "vol8_cover", "sfx": "3D VOLUME!", "narration": "Many clinics treat 3D ultrasound as a souvenir baby-face photo booth. In tertiary fetal medicine, a single 3D volume sweep is a diagnostic time-capsule you can slice in any plane after the patient walks out.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Which 3D/4D tools actually change my diagnosis on tough anomaly scans?"}, {"speaker": "Dr. Meera", "side": "left", "text": "Four game-changers: OmniView for tricky corpus callosum and cerebellar vermis planes, Maximum-Mode for ribs/spine/sutures, Reverse-Face view for secondary cleft palate, and STIC for 4D fetal heart sweeps!"}], "cards": [{"title": "High-Yield Clinical 3D/4D Toolbox", "items": ["Multiplanar Orthogonal Navigation (A/B/C planes) + TUI (Tomographic Ultrasound Imaging): Displays parallel CT-like slices through the fetal brain, spine, or heart.", "OmniView / Curved MPR: Draws a straight or curved trace directly through a flexed corpus callosum, cerebellar vermis, or facial palate.", "Maximum-Mode (Skeletal Rendering): Isolates bright bone to count ribs, spot hemivertebrae, map craniosynostosis sutures, and check facial clefts ('flipped-face' / reverse-face view).", "STIC (Spatio-Temporal Image Correlation) & VOCAL: Reconstructs a beating 4D fetal heart volume offline; VOCAL calculates precise fetal lung or SCT tumor volumes."]}]}, {"id": "ch22-2", "chapter": "Ch 22.2 · Acoustic Artifacts That Fake Fetal Pathology", "chapterShort": "Ch 22: Artifacts", "img": "ch22_artifacts", "sfx": "MIRAGE!", "narration": "Ultrasound assumes sound travels in a straight line at exactly 1,540 m/s and bounces only once. Whenever real tissue breaks those rules, acoustic mirages appear — fooling even experienced eyes.", "bubbles": [{"speaker": "Dr. Meera", "side": "left", "text": "Before you ruin a family's day by calling a ventricular septal defect, a spinal gap, or echogenic bowel — change your probe angle by 30 degrees! Real anatomy stays put; acoustic mirages vanish."}], "cards": [{"title": "Top 5 Obstetric Ultrasound Artifact Traps & Instant Fixes", "items": ["Acoustic Shadowing / Drop-Out: A fetal rib shadow or an ultrasound beam running parallel to the ventricular septum creates a fake 'VSD' (septal drop-out). Fix: Insonate perpendicular to the septum + confirm bidirectional flow on Color Doppler!", "Slice-Thickness / Side-Lobe Artifact: Fake echoes smeared inside a fluid-filled gallbladder (pseudo-sludge) or bladder, or artificially bright bowel. Fix: Adjust focal zone, lower gain, switch to 3.5 MHz with THI OFF.", "Reverberation / Multipath: Fake parallel lines inside ovarian/abdominal cysts mimicking complex septations.", "Mirror-Image Artifact: Curved uterine wall or diaphragm reflects a ghost duplicate structure.", "Doppler Cosine Angle Error: Above 30°, cos(θ) drops sharply — underestimating MCA-PSV and missing severe fetal anemia! Always stay <15°."]}]}, {"id": "ch22-3", "chapter": "Ch 22.3 · Bioeffects, TIB vs TIS & ALARA Safety Governance", "chapterShort": "Ch 22: ALARA Safety", "img": "ch22_artifacts", "sfx": "TI <= 0.7!", "narration": "Ultrasound has zero ionizing radiation, yet it still delivers real physical energy: heat (Thermal Index, TI) and microscopic bubble vibration (Mechanical Index, MI). Every obstetric radiologist must watch the top-right corner of the screen.", "bubbles": [{"speaker": "Dr. Arjun", "side": "right", "text": "Is it okay to turn on audible Pulsed-Wave Doppler at 7 weeks so excited parents can hear the baby's heartbeat?"}, {"speaker": "Dr. Meera", "side": "left", "text": "ABSOLUTELY NOT! Spectral Pulsed-Wave Doppler packs far higher focused acoustic energy than B-mode or M-mode. In the 1st trimester (<11w), always document heart rate with M-mode — NEVER routine Pulsed-Wave Doppler!"}], "cards": [{"title": "ISUOG / BMUS Obstetric Ultrasound Safety Rules (ALARA)", "type": "alert", "items": ["Display the Right Index: Use TIS (Soft Tissue) in 1st trimester (<10w), and switch to TIB (Bone — higher heating risk near ossified fetal skull/spine!) in 2nd & 3rd trimesters.", "Safe Thermal Ceilings: Keep TI <=0.7 for unrestricted routine scanning. TI 0.7–1.0 -> limit to <60 min; TI 1.0–1.5 -> <30 min; TI 1.5–2.0 -> <15 min; TI >3.0 is NEVER permitted in obstetrics.", "1st-Trimester Doppler Ban: Avoid routine Spectral PW & Color Doppler before 11w; use M-mode for embryonic heart rate. At 11–14w (e.g., ductus venosus/tricuspid), keep TI <=1.0 and exposure <5–10 minutes.", "Mechanical Index (MI): Keep MI <1.0 (cavitating gas bodies are absent in fetal lungs/bowel, so thermal bioeffects are the primary obstetric hazard)."]}, {"title": "Series Complete — All 8 Volumes + Extended Edition PDF!", "items": ["Volumes 1–5 cover every page (pp. 1–80) of your original Companion.", "Volumes 6–8 (Parts VIII–X, Chapters 17–22) expand the Companion into Fetal MRI, Hydrops/IUT, Arrhythmias, Tumors/EXIT, Invasive Procedures, 3D/4D, Artifacts & ALARA — and are also appended as matching textbook pages to your Extended Edition PDF!"]}]}];
+const GLOSSARY = [["In-Plane Longitudinal Needle Technique", "Aligning the biopsy needle 100% parallel to the thin ultrasound slice so you see the entire bright shaft and exact needle tip continuously from skin to target."], ["CVS (Chorionic Villus Sampling)", "Sampling tiny placental villi at 11+0 to 13+6 weeks for early genetic diagnosis. Never done before 10+0 weeks because early disruption risks fetal limb-reduction defects."], ["Solomon Fetoscopic Laser", "In Twin-to-Twin Transfusion Syndrome (TTTS), after sealing every visible connecting blood vessel between twins, the surgeon draws a continuous laser line across the placental equator so zero microscopic bridges remain."], ["Never-KCl Rule in Monochorionic Twins", "In identical twins sharing one placenta, injecting potassium chloride (KCl) into one twin would travel straight through shared blood vessels and kill the healthy co-twin — vascular occlusion (RFA or bipolar coagulation) is mandatory instead."], ["STIC (Spatio-Temporal Image Correlation)", "A 4D ultrasound sweep that records a full beating fetal heart volume over 7–12 seconds so you can spin and slice any cardiac plane offline like a virtual heart model."], ["Acoustic Shadowing vs Mirror Artifact", "Sound waves bounce off dense ribs (casting dark shadows that can fake a heart hole) or bounce off curved smooth surfaces like a funhouse mirror (creating a ghost twin image). Always confirm in 2 planes!"], ["TIB vs TIS & ALARA", "Thermal Index for Bone (TIB — mandatory in 2nd/3rd trimester once bone ossifies) vs Soft Tissue (TIS — 1st trimester <10w). ALARA means 'As Low As Reasonably Achievable': keep TI <=0.7 and avoid routine pulsed-wave Doppler before 11 weeks."]];
+
+let currentIndex = 0;
+let viewMode = "card";
+let soundOn = false;
+let audioCtx = null;
+
+const stage = document.getElementById("stage");
+const bottomNav = document.getElementById("bottomNav");
+const topChapter = document.getElementById("topChapter");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+const btnMode = document.getElementById("btnMode");
+const btnSound = document.getElementById("btnSound");
+const btnMenu = document.getElementById("btnMenu");
+const btnGlossary = document.getElementById("btnGlossary");
+const menuDrawer = document.getElementById("menuDrawer");
+const glossaryDrawer = document.getElementById("glossaryDrawer");
+const tocList = document.getElementById("tocList");
+const glossaryList = document.getElementById("glossaryList");
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.28;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function playTurnSfx() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.06);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+function setSound(enable) {
+  soundOn = enable;
+  if (soundOn) {
+    bgMusic.play().catch(() => {});
+    btnSound.textContent = "Sound On";
+    btnSound.classList.add("active");
+  } else {
+    bgMusic.pause();
+    btnSound.textContent = "Sound Off";
+    btnSound.classList.remove("active");
+  }
+}
+
+function buildPanelHtml(p, idx, isCard) {
+  const sfxHtml = p.sfx ? `<div class="sfx-stamp">${escapeHtml(p.sfx)}</div>` : "";
+  let bodyParts = [];
+
+  if (p.isCover) {
+    bodyParts.push(`<div><h1 class="cover-title">${escapeHtml(p.title)}</h1><div class="cover-sub">${escapeHtml(p.subtitle)}</div></div>`);
+    bodyParts.push(`<p class="cover-hook">${escapeHtml(p.hook)}</p>`);
+    bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    if (isCard) {
+      bodyParts.push(`<button class="start-btn" type="button" onclick="startReading()">Start Reading Volume 8 (with Soundtrack) →</button>`);
+    }
+    if (p.seriesMap) {
+      const rows = p.seriesMap.map((r, i) => `
+        <div class="series-row ${i === 3 ? 'current' : ''}">
+          <span class="series-badge">${escapeHtml(r[0])}</span>
+          <span>${escapeHtml(r[1])}</span>
+        </div>`).join("");
+      bodyParts.push(`<div class="beat-card"><div class="beat-title">8-Volume Extended Series Map (Original 80 pp. + Extra Parts VIII–X)</div><div class="series-list">${rows}</div></div>`);
+    }
+  } else {
+    if (p.title) {
+      bodyParts.push(`<h2 class="cover-title" style="font-size:20px">${escapeHtml(p.title)}</h2>`);
+    }
+    if (p.narration) {
+      bodyParts.push(`<div class="narration-box">${escapeHtml(p.narration)}</div>`);
+    }
+    if (p.bubbles && p.bubbles.length) {
+      const bHtml = p.bubbles.map(b => `
+        <div class="bubble ${b.side === 'right' ? 'right' : 'left'}">
+          <div class="speaker-pill">${escapeHtml(b.speaker)}</div>
+          <div>${escapeHtml(b.text)}</div>
+        </div>`).join("");
+      bodyParts.push(`<div class="bubbles-wrap">${bHtml}</div>`);
+    }
+    if (p.cards && p.cards.length) {
+      p.cards.forEach(c => {
+        const items = c.items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+        bodyParts.push(`<div class="beat-card ${c.type === 'alert' ? 'alert' : ''}"><div class="beat-title">${escapeHtml(c.title)}</div><ul class="beat-list">${items}</ul></div>`);
+      });
+    }
+  }
+
+  return `
+    <article class="panel ${isCard ? 'card-anim' : ''}" id="panel-${idx}">
+      <div class="panel-header">
+        <span>${escapeHtml(p.chapter)}</span>
+        <span>${idx + 1} / ${PANELS.length}</span>
+      </div>
+      <div class="panel-art-wrap">
+        <img class="panel-art" decoding="async" src="${IMG_URIS[p.img]}" alt="${escapeHtml(p.chapter)} illustration" loading="${idx < 2 ? 'eager' : 'lazy'}">
+        ${sfxHtml}
+      </div>
+      <div class="panel-body">
+        ${bodyParts.join("")}
+      </div>
+    </article>
+  `;
+}
+
+function updateHeader() {
+  const p = PANELS[currentIndex];
+  topChapter.textContent = p.chapterShort;
+  const pct = ((currentIndex + 1) / PANELS.length) * 100;
+  progressFill.style.width = pct.toFixed(1) + "%";
+  progressLabel.textContent = `${currentIndex + 1} / ${PANELS.length}`;
+  btnPrev.disabled = currentIndex === 0;
+  btnNext.textContent = currentIndex === PANELS.length - 1 ? "Restart ↺" : "Next →";
+}
+
+function render() {
+  if (viewMode === "card") {
+    bottomNav.classList.remove("hidden");
+    btnMode.textContent = "Scroll";
+    btnMode.classList.remove("active");
+    stage.innerHTML = buildPanelHtml(PANELS[currentIndex], currentIndex, true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    bottomNav.classList.add("hidden");
+    btnMode.textContent = "Cards";
+    btnMode.classList.add("active");
+    stage.innerHTML = PANELS.map((p, i) => buildPanelHtml(p, i, false)).join("");
+    const target = document.getElementById(`panel-${currentIndex}`);
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  updateHeader();
+}
+
+function goTo(index) {
+  currentIndex = Math.max(0, Math.min(PANELS.length - 1, index));
+  playTurnSfx();
+  render();
+}
+
+window.startReading = function() {
+  setSound(true);
+  goTo(1);
+};
+
+btnPrev.addEventListener("click", () => {
+  if (currentIndex > 0) goTo(currentIndex - 1);
+});
+
+btnNext.addEventListener("click", () => {
+  if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  else goTo(0);
+});
+
+btnMode.addEventListener("click", () => {
+  viewMode = viewMode === "card" ? "scroll" : "card";
+  render();
+});
+
+btnSound.addEventListener("click", () => setSound(!soundOn));
+
+function renderToc() {
+  tocList.innerHTML = PANELS.map((p, i) => `
+    <button class="toc-item ${i === currentIndex ? 'current' : ''}" type="button" onclick="jumpFromMenu(${i})">
+      <span>${i + 1}. ${escapeHtml(p.chapter)}</span>
+      <span style="font-size:12px;color:#435059">${escapeHtml(p.chapterShort)}</span>
+    </button>`).join("");
+}
+
+window.jumpFromMenu = function(i) {
+  menuDrawer.classList.add("hidden");
+  goTo(i);
+};
+
+btnMenu.addEventListener("click", () => {
+  renderToc();
+  menuDrawer.classList.remove("hidden");
+});
+
+document.getElementById("closeMenu").addEventListener("click", () => menuDrawer.classList.add("hidden"));
+menuDrawer.addEventListener("click", (e) => { if (e.target === menuDrawer) menuDrawer.classList.add("hidden"); });
+
+glossaryList.innerHTML = GLOSSARY.map(([t, d]) => `
+  <div class="glossary-card">
+    <div class="glossary-term">${escapeHtml(t)}</div>
+    <div class="glossary-def">${escapeHtml(d)}</div>
+  </div>`).join("");
+
+btnGlossary.addEventListener("click", () => glossaryDrawer.classList.remove("hidden"));
+document.getElementById("closeGlossary").addEventListener("click", () => glossaryDrawer.classList.add("hidden"));
+glossaryDrawer.addEventListener("click", (e) => { if (e.target === glossaryDrawer) glossaryDrawer.classList.add("hidden"); });
+
+let touchStartX = 0;
+let touchStartY = 0;
+stage.addEventListener("touchstart", (e) => {
+  if (viewMode !== "card" || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+stage.addEventListener("touchend", (e) => {
+  if (viewMode !== "card" || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+    else if (dx > 0 && currentIndex > 0) goTo(currentIndex - 1);
+  }
+}, { passive: true });
+
+document.addEventListener("keydown", (e) => {
+  if (viewMode !== "card") return;
+  if (!menuDrawer.classList.contains("hidden") || !glossaryDrawer.classList.contains("hidden")) {
+    if (e.key === "Escape") {
+      menuDrawer.classList.add("hidden");
+      glossaryDrawer.classList.add("hidden");
+    }
+    return;
+  }
+  if (e.key === "ArrowRight") {
+    if (currentIndex < PANELS.length - 1) goTo(currentIndex + 1);
+  } else if (e.key === "ArrowLeft") {
+    if (currentIndex > 0) goTo(currentIndex - 1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
