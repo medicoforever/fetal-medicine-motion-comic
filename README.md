@@ -4,6 +4,12 @@ A fast, deduplicated, volume-wise static GitHub Pages library for the **Fetal Me
 
 **Live Site:** https://medicoforever.github.io/fetal-medicine-motion-comic/
 
+## Complete Source Textbook (PDF)
+
+- **[View / Download Extended Edition PDF (87 pages · 4.78 MB)](https://medicoforever.github.io/fetal-medicine-motion-comic/assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf)**
+- Covers the **Prologue**, **Chapters 1–16** (Core Parts I–VII, pp. 1–80), **Appendix** (30 cloud textbooks + 9 video masterclasses + 10 portals), and **Chapters 17–22** (Extended Parts VIII–X, pp. 81–87).
+- **Parity audit vs Volumes 1–8:** All 60/60 clinical vignettes, 236/236 distinct quantitative cutoffs, and 49/49 unique URLs from the PDF are present across Volumes 1–8.
+
 ## Volumes
 
 | Volume | Edition | Title & Direct Link | Panels | Plates | Page HTML Size |
@@ -25,6 +31,8 @@ A fast, deduplicated, volume-wise static GitHub Pages library for the **Fetal Me
 ├── .nojekyll                   # Bypass Jekyll processing on GitHub Pages
 ├── README.md
 ├── assets/
+│   ├── docs/
+│   │   └── Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf
 │   ├── audio/
 │   │   └── bg-music.mp3        # Single deduplicated background track (cached across all volumes, lazy-loaded)
 │   └── images/

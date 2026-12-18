@@ -389,6 +389,83 @@
       color: var(--ink-soft);
       text-align: center;
     }
+    .pdf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 22px 0 6px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #E5F3F4 100%);
+      border: 1px solid rgba(14, 107, 116, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(14, 107, 116, 0.08);
+    }
+    .pdf-banner-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1 1 320px;
+    }
+    .pdf-icon {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(200, 75, 49, 0.28);
+    }
+    .pdf-banner h2 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+    .pdf-banner p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+    .pdf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pdf-btn-primary, .pdf-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pdf-btn-primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    .pdf-btn-primary:hover { background: var(--teal-dark); }
+    .pdf-btn-secondary {
+      background: #fff;
+      color: var(--teal-dark);
+      border: 1px solid rgba(14, 107, 116, 0.35);
+    }
+    .pdf-btn-secondary:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
     @media (max-width: 600px) {
       .hero { padding: 28px 0 22px; }
       .grid { grid-template-columns: 1fr; }
@@ -410,6 +487,22 @@
         <div class="stat"><strong>110</strong>Story &amp; Clinical Panels</div>
         <div class="stat"><strong>59</strong>Unique Plates</div>
         <div class="stat"><strong>1</strong>Shared Cached Audio Track</div>
+      </div>
+      <div class="pdf-banner" id="source-pdf">
+        <div class="pdf-banner-info">
+          <div class="pdf-icon" aria-hidden="true">PDF</div>
+          <div>
+            <h2>Complete Source Textbook — Extended Edition (87 Pages · 4.8 MB)</h2>
+            <p>
+              Full original companion PDF covering Prologue, Chapters 1–22 (Core Parts I–VII + Extended Parts VIII–X),
+              Nomogram Atlas, all 60 Clinical Vignettes, and the 49-link Cloud Reference Library.
+            </p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-btn-primary" href="./assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf" target="_blank" rel="noopener">View PDF Online →</a>
+          <a class="pdf-btn-secondary" href="./assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf" download>Download PDF (4.8 MB)</a>
+        </div>
       </div>
     </div>
   </header>
