@@ -6,9 +6,14 @@ A fast, deduplicated, volume-wise static GitHub Pages library for the **Fetal Me
 
 ## Complete Source Textbook (PDF)
 
-- **[View / Download Extended Edition PDF (87 pages · 4.78 MB)](https://medicoforever.github.io/fetal-medicine-motion-comic/assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf)**
+- **[View / Download Extended Edition PDF (87 pages · 4.43 MB · 112 bookmarks · 109 links)](https://medicoforever.github.io/fetal-medicine-motion-comic/assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf)**
 - Covers the **Prologue**, **Chapters 1–16** (Core Parts I–VII, pp. 1–80), **Appendix** (30 cloud textbooks + 9 video masterclasses + 10 portals), and **Chapters 17–22** (Extended Parts VIII–X, pp. 81–87).
 - **Parity audit vs Volumes 1–8:** All 60/60 clinical vignettes, 236/236 distinct quantitative cutoffs, and 49/49 unique URLs from the PDF are present across Volumes 1–8.
+
+
+## Student Quick-Start Sheet
+
+- **[Open Beginner Quick-Start →](https://medicoforever.github.io/fetal-medicine-motion-comic/quick-start/)** — 3-pass reading guide, Top 15 everyday numbers, interactive 20-plane anomaly scan checklist (`localStorage`), and 4 copy-paste PCPNDT-neutral normal report templates.
 
 ## Volumes
 
@@ -28,6 +33,7 @@ A fast, deduplicated, volume-wise static GitHub Pages library for the **Fetal Me
 ```text
 .
 ├── index.html                  # Lightweight Series Library Hub (search & edition filters)
+├── quick-start/index.html      # Top 15 numbers, 20-plane checklist & 4 report templates
 ├── .nojekyll                   # Bypass Jekyll processing on GitHub Pages
 ├── README.md
 ├── assets/

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beginner Quick-Start · Top 15 Numbers, Scan Checklist &amp; Report Templates</title>
+  <meta name="description" content="Student quick-start sheet for Fetal Medicine: A Radiologist's Companion. Top 15 everyday numbers, interactive 20-plane anomaly scan checklist, and 4 PCPNDT-compliant normal report templates.">
+  <style>
+    :root {
+      --paper: #FBF9F4;
+      --paper-deep: #F2EDE2;
+      --surface: #FFFFFF;
+      --ink: #1A2228;
+      --ink-soft: #4A5963;
+      --teal: #0E6B74;
+      --teal-dark: #094D54;
+      --teal-soft: #E5F3F4;
+      --amber-bg: #FDF3D7;
+      --amber-border: #D49B2A;
+      --amber-ink: #6D4A06;
+      --coral: #C84B31;
+      --coral-bg: #FDF0EC;
+      --border: #DDD6C8;
+      --shadow: 0 6px 22px rgba(26, 34, 40, 0.07);
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #EDE7DA;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      max-width: 920px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 8px 36px rgba(26, 34, 40, 0.12);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 249, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-link {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid rgba(14, 107, 116, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+    .pill-link.ghost {
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-color: var(--border);
+    }
+    .pill-link.ghost:hover {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal);
+    }
+    .hero {
+      padding: 32px 24px 26px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(14, 107, 116, 0.12), transparent 40%),
+        linear-gradient(180deg, #F5EFE3 0%, var(--paper) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-ink);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      line-height: 1.18;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    main {
+      padding: 24px 24px 48px;
+    }
+    section {
+      margin-bottom: 36px;
+      scroll-margin-top: 76px;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      color: var(--teal-dark);
+      border-bottom: 2px solid var(--teal-soft);
+      padding-bottom: 6px;
+    }
+    .section-lead {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+    }
+    /* Roadmap cards */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .step-card.amber { border-top-color: var(--amber-border); }
+    .step-card.coral { border-top-color: var(--coral); }
+    .step-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+    .step-card.amber .step-tag { color: var(--amber-ink); }
+    .step-card.coral .step-tag { color: var(--coral); }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    /* Top 15 flashcard grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+    .num-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 11px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 10px rgba(26, 34, 40, 0.04);
+    }
+    .num-card.alert { border-left-color: var(--coral); background: #FFFCFB; }
+    .num-card.law { border-left-color: var(--amber-border); background: #FFFEFA; }
+    .num-idx {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .num-val {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin: 3px 0 4px;
+    }
+    .num-card.alert .num-val { color: var(--coral); }
+    .num-card.law .num-val { color: var(--amber-ink); }
+    .num-note {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      margin: 0;
+    }
+    /* Checklist */
+    .check-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(14, 107, 116, 0.25);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .check-progress {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--teal-dark);
+    }
+    .reset-btn {
+      appearance: none;
+      border: 1px solid rgba(14, 107, 116, 0.4);
+      background: #fff;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--teal); color: #fff; }
+    .check-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .check-group h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .check-item:hover { background: var(--paper-deep); }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+      opacity: 0.78;
+    }
+    /* Templates */
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 14px rgba(26, 34, 40, 0.05);
+    }
+    .tpl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--paper-deep);
+      border-bottom: 1px solid var(--border);
+    }
+    .tpl-title {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tpl-sub {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--teal-dark); }
+    .copy-btn.copied { background: #1E7A46; }
+    .tpl-pre {
+      margin: 0;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--ink);
+      background: #FFFDF9;
+    }
+    .disclaimer {
+      background: var(--amber-bg);
+      border: 1px solid rgba(212, 155, 42, 0.5);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #5C4007;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--paper-deep);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 600px) {
+      .hero, main { padding-left: 16px; padding-right: 16px; }
+      .topbar { padding: 10px 14px; }
+      .num-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="nav-group">
+        <a class="pill-link" href="../">← All Volumes</a>
+        <a class="pill-link ghost" href="../assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf" target="_blank" rel="noopener">Source PDF (87 pp)</a>
+      </div>
+      <div class="nav-group">
+        <a class="pill-link ghost" href="../volumes/vol-01/">Start Vol 1</a>
+        <a class="pill-link ghost" href="../volumes/vol-05/">Open Vol 5 Atlas</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <span class="eyebrow">Student Companion · 1-Page Study Aid</span>
+      <h1>Beginner Quick-Start &amp; Normal Report Templates</h1>
+      <p>
+        Start here if the full 8 volumes or 87-page PDF feel packed with numbers. Master these
+        <strong>15 everyday cutoffs</strong>, practice with the <strong>interactive 20-plane scan checklist</strong>,
+        and use the <strong>4 PCPNDT-neutral normal report templates</strong> while learning at the console.
+      </p>
+      <div class="jump-bar">
+        <a class="pill-link" href="#roadmap">1. How to Study</a>
+        <a class="pill-link" href="#top15">2. Top 15 Numbers</a>
+        <a class="pill-link" href="#checklist">3. 20-Plane Checklist</a>
+        <a class="pill-link" href="#templates">4. Report Templates</a>
+      </div>
+    </div>
+
+    <main>
+      <section id="roadmap">
+        <h2>1. How to Read Without Number Overload (3-Pass Method)</h2>
+        <p class="section-lead">Don't memorize Volume 5 tables on day one. Learn the <em>story and physics</em> first, then look up numbers when you need them.</p>
+        <div class="roadmap">
+          <div class="step-card">
+            <div class="step-tag">Pass 1 · Concept First</div>
+            <h3>Read Vols 1–4 &amp; 6–8 Stories</h3>
+            <p>Read only the amber narration boxes and Dr. Meera / Dr. Arjun dialogue. Focus on <em>why</em> signs happen (fluid pressure, flow, timing) and skip memorizing long lists.</p>
+          </div>
+          <div class="step-card amber">
+            <div class="step-tag">Pass 2 · Everyday Practice</div>
+            <h3>Use This Page Daily</h3>
+            <p>Memorize only the <strong>Top 15 numbers</strong> below and tick off the <strong>20-plane checklist</strong> on every supervised NT or anomaly scan you watch or perform.</p>
+          </div>
+          <div class="step-card coral">
+            <div class="step-tag">Pass 3 · Lookup Only</div>
+            <h3>Keep Vol 5 &amp; PDF Chair-Side</h3>
+            <p>Never read Vol 5 straight through. Use the new <strong>Week Lookup slider</strong> for GA-specific centiles and search the 60 vignettes or PDF bookmarks case-by-case.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="top15">
+        <h2>2. Top 15 Everyday Must-Know Numbers</h2>
+        <p class="section-lead">Master these 15 core benchmarks before touching full weekly nomogram charts. Every value matches your companion series.</p>
+        <div class="num-grid">
+          <div class="num-card">
+            <div class="num-idx">#1 · Dating Lock</div>
+            <div class="num-val">CRL 7–10 wk (±3d)</div>
+            <p class="num-note">Once early CRL locks EDD, never re-date from later biometry.</p>
+          </div>
+          <div class="num-card alert">
+            <div class="num-idx">#2 · Miscarriage Safety Cutoffs</div>
+            <div class="num-val">CRL ≥7 mm · MSD ≥25 mm</div>
+            <p class="num-note">No cardiac activity at CRL ≥7 mm or empty sac at MSD ≥25 mm confirms failure (TVUS).</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#3 · First-Trimester NT Gate</div>
+            <div class="num-val">NT ≥3.5 mm</div>
+            <p class="num-note">Above 99th centile regardless of CRL → direct diagnostic testing (CVS/CMA) + fetal echo.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#4 · Fetal Heart Rate (FHR)</div>
+            <div class="num-val">110 – 160 bpm</div>
+            <p class="num-note">Sustained &gt;180 bpm = tachyarrhythmia; &lt;100–110 bpm = evaluate for heart block.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#5 · Lateral Ventricular Atrium</div>
+            <div class="num-val">&lt;10.0 mm normal</div>
+            <p class="num-note">Constant 14–40w (inner-to-inner). 10–12 mild · 12.1–15 moderate · &gt;15 severe VM.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#6 · Cisterna Magna (CM)</div>
+            <div class="num-val">2 – 10 mm</div>
+            <p class="num-note">Measure axial transcerebellar plane. &gt;10 mm = mega CM / check vermis &amp; 4th ventricle.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#7 · Nuchal Fold (16–22w)</div>
+            <div class="num-val">&lt;6 mm</div>
+            <p class="num-note">Measured on transcerebellar view from outer skull to outer skin edge.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#8 · Renal Pelvis (UTD)</div>
+            <div class="num-val">&lt;4 mm (16–27w) · &lt;7 mm (≥28w)</div>
+            <p class="num-note">AP diameter on transverse kidney view. ≥4 mm (mid-tri) or ≥7 mm (3rd-tri) → classify UTD.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#9 · Amniotic Fluid (SDP / AFI)</div>
+            <div class="num-val">SDP 2–8 cm · AFI 5–24 cm</div>
+            <p class="num-note">Single deepest pocket &lt;2 cm = oligohydramnios; &gt;8 cm = polyhydramnios.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#10 · Cervical Length (TVS)</div>
+            <div class="num-val">≥25 mm</div>
+            <p class="num-note">Empty bladder, minimal probe pressure. &lt;25 mm (or funneling) flags preterm risk.</p>
+          </div>
+          <div class="num-card alert">
+            <div class="num-idx">#11 · Low-Lying Placenta</div>
+            <div class="num-val">&lt;20 mm from os</div>
+            <p class="num-note">Avoid labeling "placenta previa" before 14w; re-check low-lying edge at 32w (TVS).</p>
+          </div>
+          <div class="num-card alert">
+            <div class="num-idx">#12 · Fetal Anemia Cutoff</div>
+            <div class="num-val">MCA-PSV &gt;1.50 MoM</div>
+            <p class="num-note">Keep Doppler angle near 0° (strictly &lt;30°) on proximal MCA; compare to Mari chart.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#13 · Doppler Safety (ALARA)</div>
+            <div class="num-val">TI ≤1.0 (&lt;5–10 min)</div>
+            <p class="num-note">Avoid routine pulsed Doppler before 11w. Keep dwell time brief during 11–14w checks.</p>
+          </div>
+          <div class="num-card">
+            <div class="num-idx">#14 · Radiation Safety (ACOG)</div>
+            <div class="num-val">&lt;50–100 mGy safe</div>
+            <p class="num-note">Deterministic fetal risk threshold is 50–100+ mGy; routine diagnostic XR/CT is usually lower.</p>
+          </div>
+          <div class="num-card law">
+            <div class="num-idx">#15 · Indian Statutory Limits</div>
+            <div class="num-val">PCPNDT + MTP (24w / Board)</div>
+            <p class="num-note">Zero sex disclosure ever (Form F mandatory). Substantial fetal anomaly beyond 24w needs Medical Board review.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>3. Interactive 20-Plane Antenatal / Anomaly Scan Checklist</h2>
+        <p class="section-lead">Tick off each standard plane as you practice. Progress saves automatically in your browser.</p>
+        <div class="check-toolbar">
+          <span class="check-progress" id="checkProgress">0 / 20 planes checked</span>
+          <button type="button" class="reset-btn" id="resetChecklist">Reset Checklist</button>
+        </div>
+
+        <div class="check-group">
+          <h3>Head &amp; Brain (4 Planes)</h3>
+          <label class="check-item"><input type="checkbox" data-key="p1"><span><strong>1. Transthalamic plane</strong> — BPD &amp; HC, midline falx, thalami, cavum septi pellucidi (CSP)</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p2"><span><strong>2. Transventricular plane</strong> — Lateral ventricular atrium (&lt;10 mm), choroid plexus filling</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p3"><span><strong>3. Transcerebellar plane</strong> — Cerebellar hemispheres, vermis, cisterna magna (2–10 mm), nuchal fold (&lt;6 mm)</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p4"><span><strong>4. Skull contour &amp; ossification</strong> — Intact oval calvarium, no lemon/defect</span></label>
+        </div>
+
+        <div class="check-group">
+          <h3>Face &amp; Neck (3 Planes)</h3>
+          <label class="check-item"><input type="checkbox" data-key="p5"><span><strong>5. Coronal nose &amp; upper lip</strong> — Intact upper lip, symmetric nostrils (no cleft)</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p6"><span><strong>6. Sagittal facial profile</strong> — Forehead, nasal bone, maxilla, mandible (no micrognathia)</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p7"><span><strong>7. Axial orbits &amp; neck</strong> — Both orbits/lenses, symmetric interorbital space, no neck mass</span></label>
+        </div>
+
+        <div class="check-group">
+          <h3>Heart &amp; Thorax (5 Planes)</h3>
+          <label class="check-item"><input type="checkbox" data-key="p8"><span><strong>8. Situs &amp; axis</strong> — Stomach on left, heart apex on left, descending aorta &amp; IVC position</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p9"><span><strong>9. Four-chamber (4CH) view</strong> — Symmetry, crux, offset AV valves, intact septum, 1/3 thorax area</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p10"><span><strong>10. LVOT view</strong> — Septo-aortic continuity, aorta arising from LV</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p11"><span><strong>11. RVOT &amp; crossing</strong> — Pulmonary artery bifurcating, crossing aorta at ~90°</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p12"><span><strong>12. 3VV / 3VT + Lungs</strong> — Three-vessel trachea confluence, homogeneous lung fields, intact diaphragm</span></label>
+        </div>
+
+        <div class="check-group">
+          <h3>Abdomen, GI &amp; Urinary Tract (4 Planes)</h3>
+          <label class="check-item"><input type="checkbox" data-key="p13"><span><strong>13. Abdominal circumference (AC)</strong> — Stomach bubble, J-shaped umbilical vein, single rib arc</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p14"><span><strong>14. Ventral cord insertion</strong> — Intact anterior abdominal wall (no omphalocele/gastroschisis)</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p15"><span><strong>15. Kidneys (coronal &amp; axial)</strong> — Bilateral kidneys present, AP renal pelvis diameter measured</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p16"><span><strong>16. Urinary bladder &amp; 3-vessel cord</strong> — Bladder + 2 flanking umbilical arteries (color Doppler)</span></label>
+        </div>
+
+        <div class="check-group">
+          <h3>Spine, Limbs &amp; Maternal-Placental (4 Planes)</h3>
+          <label class="check-item"><input type="checkbox" data-key="p17"><span><strong>17. Spine (sagittal, axial, coronal)</strong> — Full cervical-to-sacral ossification, intact overlying skin line</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p18"><span><strong>18. Upper &amp; lower extremities</strong> — Femur/tibia/fibula, humerus/radius/ulna, open hands, plantigrade feet</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p19"><span><strong>19. Placenta &amp; amniotic fluid</strong> — Site, cord insertion, distance from internal os, SDP / AFI</span></label>
+          <label class="check-item"><input type="checkbox" data-key="p20"><span><strong>20. Cervix &amp; presentation / FHR</strong> — Closed internal os, cervical length (TVS if indicated), lie &amp; FHR</span></label>
+        </div>
+      </section>
+
+      <section id="templates">
+        <h2>4. Ready-to-Dictate Normal Report Templates</h2>
+        <p class="section-lead">All templates are clean, structured, and strictly <strong>PCPNDT-neutral</strong> (no sex disclosure language). Replace bracketed fields <code>[ ]</code> before signing.</p>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <div>
+              <div class="tpl-title">Template 1 — Early Pregnancy Viability &amp; Dating Scan (6–10 Weeks)</div>
+              <div class="tpl-sub">Transvaginal / Transabdominal · Locks EDD</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="tpl1">Copy Template</button>
+          </div>
+          <pre class="tpl-pre" id="tpl1">EARLY PREGNANCY VIABILITY &amp; DATING ULTRASOUND
+
+Indication: [Amenorrhea / Dating / Spotting / Follow-up]
+LMP: [Date] (GA by LMP: [X]w [Y]d) | Route: [TVUS / TAS]
+
+FINDINGS:
+- Uterus: Single live intrauterine gestational sac with normal decidual reaction. No subchorionic hematoma seen.
+- Yolk sac: Present, normal morphology ([X] mm).
+- Embryo / Fetal pole: Single live embryo; Crown-Rump Length (CRL) = [XX.X] mm (corresponds to [X]w [Y]d).
+- Cardiac activity: Regular cardiac pulsation documented; FHR = [XXX] bpm (M-mode).
+- Adnexa: Bilateral ovaries appear normal. No adnexal mass or free fluid in pouch of Douglas.
+
+IMPRESSION:
+Single live intrauterine pregnancy corresponding to [X]w [Y]d by CRL.
+Estimated Date of Delivery (EDD) locked by CRL: [DD/MM/YYYY].
+Recommended next scan: 11–13+6 week NT/NB &amp; mini-anomaly screen.</pre>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <div>
+              <div class="tpl-title">Template 2 — First-Trimester NT + Mini-Anomaly &amp; PE Screen (11–13+6 Weeks)</div>
+              <div class="tpl-sub">CRL 45–84 mm · FMF-aligned</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="tpl2">Copy Template</button>
+          </div>
+          <pre class="tpl-pre" id="tpl2">FIRST-TRIMESTER (11–13+6 WEEK) NT, MINI-ANOMALY &amp; PE SCREEN
+
+Locked EDD: [DD/MM/YYYY] | Scan GA: [X]w [Y]d | Route: [TAS / TVUS]
+
+FINDINGS:
+- Singleton live fetus. Cardiac activity regular; FHR = [XXX] bpm.
+- Biometry: CRL = [XX.X] mm (midsagittal neutral position).
+- Aneuploidy markers:
+  • Nuchal Translucency (NT) = [X.X] mm (normal; &lt;95th centile for CRL)
+  • Nasal bone: Present and ossified
+  • Ductus venosus: Positive a-wave | Tricuspid valve: No regurgitation
+- Early anatomical survey: Intact calvarium with butterfly choroid plexus, stomach bubble, anterior abdominal wall cord insertion, urinary bladder, four extremities, and intact posterior fossa translucency (IT).
+- Placenta: [Anterior / Posterior / Fundal], developing normally (do not label low-lying previa &lt;14w).
+- Maternal uterine artery Doppler: Mean UtA-PI = [X.XX] (Right: [X.XX], Left: [X.XX]).
+- Cervix: Closed internal os.
+
+IMPRESSION:
+Single live intrauterine fetus at [X]w [Y]d with normal NT ([X.X] mm), ossified nasal bone, and unremarkable early structural survey.
+[Integrate with first-trimester combined biochemistry / PE risk calculator as indicated.]
+Recommended next scan: Detailed 18–22 week Anomaly Scan (TIFFA).</pre>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <div>
+              <div class="tpl-title">Template 3 — Second-Trimester Detailed Anomaly Scan (TIFFA, 18–22 Weeks)</div>
+              <div class="tpl-sub">Systematic 20-Plane Survey · PCPNDT-Neutral</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="tpl3">Copy Template</button>
+          </div>
+          <pre class="tpl-pre" id="tpl3">SECOND-TRIMESTER DETAILED ANOMALY SCAN (TIFFA)
+
+Locked EDD: [DD/MM/YYYY] | Scan GA: [X]w [Y]d | Presentation: [Cephalic / Breech / Variable]
+
+BIOMETRY &amp; GROWTH:
+- BPD: [XX] mm | HC: [XXX] mm | AC: [XXX] mm | FL: [XX] mm
+- Estimated Fetal Weight (Hadlock): [XXX] g ([XX]th centile) | FHR: [XXX] bpm (regular)
+
+SYSTEMATIC ANATOMY (20 PLANES):
+- Head &amp; Brain: Normal oval calvarium, midline falx, thalami, CSP present. Lateral ventricle atrium = [X.X] mm (&lt;10 mm). Cerebellum normal (TCD = [XX] mm), vermis intact, cisterna magna = [X.X] mm (2–10 mm). Nuchal fold = [X.X] mm (&lt;6 mm).
+- Face &amp; Neck: Intact upper lip and nostrils on coronal view; normal sagittal profile and ossified nasal bone; bilateral symmetric orbits. No neck mass.
+- Heart &amp; Thorax: Normal situs solitus and cardiac axis. Symmetric 4CH, normal LVOT, RVOT crossing, and 3VV/3VT views. Homogeneous lung fields; intact diaphragm.
+- Abdomen &amp; GU: Left-sided stomach bubble, normal liver/bowel echogenicity, intact ventral cord insertion. Bilateral normal kidneys (AP pelvis R: [X.X] mm, L: [X.X] mm). Normal urinary bladder with 3-vessel umbilical cord.
+- Spine &amp; Limbs: Intact cervical-to-sacral spine with intact overlying skin line. All four extremities present with normal proportions, open hands, and normal foot alignment.
+
+PLACENTA, FLUID &amp; CERVIX:
+- Placenta: [Anterior / Posterior / Fundal], [normal / &gt;20 mm from internal os].
+- Amniotic fluid: Adequate (SDP = [X.X] cm).
+- Cervical length: [XX] mm (closed internal os).
+
+IMPRESSION:
+Single live intrauterine fetus at [X]w [Y]d with appropriate interval growth and no major structural anomaly detected on today's targeted survey.
+(Note: Ultrasound does not detect all chromosomal, genetic, or evolving late-onset anomalies.)
+[Add PCPNDT Form F compliance line per institutional requirement.]</pre>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <div>
+              <div class="tpl-title">Template 4 — Third-Trimester Growth, Fluid &amp; Doppler Scan (28–36 Weeks)</div>
+              <div class="tpl-sub">Interval Growth + UtA / UA / MCA / CPR</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="tpl4">Copy Template</button>
+          </div>
+          <pre class="tpl-pre" id="tpl4">THIRD-TRIMESTER GROWTH, AMNIOTIC FLUID &amp; DOPPLER SCAN
+
+Locked EDD: [DD/MM/YYYY] | Scan GA: [X]w [Y]d | Lie / Presentation: [Longitudinal / Cephalic]
+
+BIOMETRY &amp; INTERVAL GROWTH:
+- BPD: [XX] mm | HC: [XXX] mm | AC: [XXX] mm ([XX]th centile) | FL: [XX] mm
+- Estimated Fetal Weight (Hadlock): [X,XXX] g ([XX]th centile) | FHR: [XXX] bpm (regular)
+- Interval growth trajectory: [Appropriate / Accelerated / Decelerating vs prior scan]
+
+AMNIOTIC FLUID, PLACENTA &amp; CERVIX:
+- Amniotic fluid: Normal — SDP = [X.X] cm | AFI = [XX.X] cm.
+- Placenta: [Anterior / Posterior / Fundal], [clear of internal os; distance X mm if low-lying previously].
+
+DOPPLER HEMODYNAMICS (Angle &lt;30°, quiet fetus):
+- Mean UtA-PI: [X.XX] ([normal / &gt;95th centile])
+- Umbilical Artery (UA) PI: [X.XX] (positive end-diastolic flow)
+- Middle Cerebral Artery (MCA) PI: [X.XX] | PSV: [XX.X] cm/s ([X.XX] MoM)
+- Cerebroplacental Ratio (CPR): [X.XX] ([normal / &lt;5th centile])
+
+IMPRESSION:
+Single live intrauterine fetus at [X]w [Y]d, [cephalic], appropriate growth (EFW [X,XXX] g, [XX]th centile), adequate amniotic fluid, and normal fetoplacental Dopplers.
+Clinical correlation and routine obstetric follow-up advised.</pre>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Educational &amp; Statutory Notice:</strong> These checklists and templates are synthetic teaching aids to help students build structured habits. Always adapt wording to local clinical findings, institutional guidelines, ISUOG/SFM standards, and mandatory Indian statutory requirements under the <strong>PCPNDT Act (1994)</strong> and <strong>MTP Amendment Act (2021)</strong>.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Fetal Medicine: A Radiologist's Companion · Beginner Quick-Start Sheet · <a href="../" style="color:var(--teal-dark);font-weight:600;">Back to All 8 Volumes</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Checklist persistence
+      const boxes = Array.from(document.querySelectorAll('.check-item input[type="checkbox"]'));
+      const prog = document.getElementById('checkProgress');
+      const resetBtn = document.getElementById('resetChecklist');
+      const KEY = 'fetalmed_20plane_checklist';
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+          boxes.forEach(cb => {
+            cb.checked = !!saved[cb.dataset.key];
+            cb.closest('.check-item').classList.toggle('done', cb.checked);
+          });
+        } catch (_) {}
+        updateCount();
+      }
+      function save() {
+        const out = {};
+        boxes.forEach(cb => { if (cb.checked) out[cb.dataset.key] = 1; });
+        try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (_) {}
+      }
+      function updateCount() {
+        const done = boxes.filter(cb => cb.checked).length;
+        prog.textContent = `${done} / ${boxes.length} planes checked` + (done === boxes.length ? ' — Complete!' : '');
+      }
+      boxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+          save();
+          updateCount();
+        });
+      });
+      resetBtn.addEventListener('click', () => {
+        boxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.check-item').classList.remove('done');
+        });
+        save();
+        updateCount();
+      });
+      load();
+
+      // Copy template buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const pre = document.getElementById(btn.dataset.copy);
+          if (!pre) return;
+          const text = pre.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

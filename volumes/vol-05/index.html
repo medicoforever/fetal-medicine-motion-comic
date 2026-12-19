@@ -942,12 +942,147 @@
     }
   }
   /* === End Readability Enhancement === */
+
+  /* === Student Table Readability: Sticky First Column + GA Week Lookup === */
+  .table-swipe-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin: 2px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .data-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .data-table th:first-child,
+  .data-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-right: 2px solid var(--border);
+    box-shadow: 2px 0 6px rgba(26, 34, 40, 0.06);
+  }
+  .data-table th:first-child {
+    z-index: 3;
+    background: var(--teal-dark);
+    color: #fff;
+  }
+  .data-table td:first-child {
+    background: #FFFFFF;
+    font-weight: 700;
+    color: var(--teal-dark);
+    white-space: nowrap;
+  }
+  .data-table tr:nth-child(even) td:first-child {
+    background: #F4EFE3;
+  }
+  .ga-lookup {
+    background: linear-gradient(180deg, #F4F9F9 0%, #FFFFFF 100%);
+    border: 1.5px solid rgba(14, 107, 116, 0.35);
+    border-radius: 10px;
+    padding: 12px 13px;
+    margin: 6px 0 10px;
+  }
+  .ga-lookup-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .ga-lookup-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ga-lookup-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ga-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .ga-pill {
+    appearance: none;
+    border: 1px solid rgba(14, 107, 116, 0.3);
+    background: #FFFFFF;
+    color: var(--teal-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .ga-pill:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+  }
+  .ga-pill.active {
+    background: var(--teal);
+    color: #FFFFFF;
+    border-color: var(--teal);
+  }
+  .ga-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .ga-metric {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .ga-metric-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .ga-metric-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .ga-sub-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    padding: 1px 0;
+    border-bottom: 1px dashed rgba(217, 210, 197, 0.7);
+  }
+  .ga-sub-row:last-child { border-bottom: none; }
+  .ga-sub-k { color: var(--muted); font-weight: 600; }
+  .ga-sub-v { color: var(--ink); font-weight: 700; }
+  .ga-full-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 6px 0 3px;
+  }
+  /* === End Student Table Readability === */
 </style>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <div class="series-bar"><div style="display:flex;align-items:center;gap:6px;"><a href="../../">← All Volumes</a><a href="../../assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf" target="_blank" rel="noopener" title="Open complete 87-page Source PDF">PDF</a></div><span class="vol-tag">Volume 5 of 8 · 23 Panels</span><div class="vol-switch"><a href="../vol-04/">‹ Vol 4</a><a href="../vol-06/">Vol 6 ›</a></div></div>
+    <div class="series-bar"><div style="display:flex;align-items:center;gap:6px;"><a href="../../">← All Volumes</a><a href="../../quick-start/" title="Top 15 Numbers, 20-Plane Checklist &amp; Templates">Quick Start</a><a href="../../assets/docs/Fetal_Medicine_Radiologist_Companion_Extended_Edition.pdf" target="_blank" rel="noopener" title="Open complete 87-page Source PDF">PDF</a></div><span class="vol-tag">Volume 5 of 8 · 23 Panels</span><div class="vol-switch"><a href="../vol-04/">‹ Vol 4</a><a href="../vol-06/">Vol 6 ›</a></div></div>
     <div class="topbar-row">
       <div class="brand-title" id="topChapter">Fetal Medicine · Vol 5</div>
       <div class="top-actions">
@@ -1105,12 +1240,35 @@ function buildPanelHtml(p, idx, isCard) {
       bodyParts.push(`<div class="bubbles-wrap">${bHtml}</div>`);
     }
     if (p.tables && p.tables.length) {
-      p.tables.forEach(t => {
+      p.tables.forEach((t, ti) => {
         const ths = t.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
         const trs = t.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+        const isGaTable = t.headers.length >= 6 && /^\s*GA\b/i.test(t.headers[0]) && t.rows.every(r => /^\d{1,2}(\s*w)?$/i.test(String(r[0]).trim()));
+        let lookupHtml = "";
+        if (isGaTable) {
+          const widgetId = `ga-lookup-${escapeHtml(p.id)}-${ti}`;
+          const weeks = t.rows.map(r => String(r[0]).trim());
+          const defaultIdx = Math.max(0, weeks.indexOf("28") >= 0 ? weeks.indexOf("28") : (weeks.indexOf("24") >= 0 ? weeks.indexOf("24") : Math.floor(weeks.length / 2)));
+          const pills = weeks.map((w, ri) => `<button type="button" class="ga-pill${ri === defaultIdx ? ' active' : ''}" data-ga-target="${widgetId}" data-ga-panel="${escapeHtml(p.id)}" data-ga-table="${ti}" data-ga-row="${ri}">${escapeHtml(w)}w</button>`).join("");
+          lookupHtml = `
+            <div class="ga-lookup" id="${widgetId}">
+              <div class="ga-lookup-head">
+                <span class="ga-lookup-title">Student Week Lookup — Pick a GA</span>
+                <span class="ga-lookup-sub">Unpacks slash-separated values into plain labels</span>
+              </div>
+              <div class="ga-pills">${pills}</div>
+              <div class="ga-cards" id="${widgetId}-cards">${renderGaCards(t, defaultIdx)}</div>
+            </div>
+            <div class="ga-full-label">Full Reference Table (scroll sideways; GA column stays pinned)</div>`;
+        }
+        const swipeHint = (!isGaTable && t.headers.length >= 5)
+          ? `<div class="table-swipe-hint">↔ Swipe table sideways on mobile to view all columns</div>`
+          : "";
         bodyParts.push(`
           <div class="beat-card">
             <div class="beat-title">${escapeHtml(t.title)}</div>
+            ${lookupHtml}
+            ${swipeHint}
             <div class="table-scroll"><table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
           </div>`);
       });
@@ -1299,6 +1457,61 @@ document.addEventListener("keydown", (e) => {
 });
 
 render();
+
+/* === Student GA Lookup Unpacker === */
+function parseSlashMetric(header, rawVal) {
+  const val = String(rawVal || "").trim();
+  if (!val || val === "—" || val === "-") return `<div class="ga-metric-val" style="color:var(--muted);font-weight:500;">Not applicable at this GA</div>`;
+  const parts = val.split("/").map(s => s.trim());
+  if (parts.length < 2) return `<div class="ga-metric-val">${escapeHtml(val)}</div>`;
+  let labels = null;
+  if (/BPD\/HC\/AC\/FL/i.test(header) && parts.length === 4) {
+    labels = ["BPD (50th)", "HC (50th)", "AC (50th)", "FL (50th)"];
+  } else if (/1\.0\/1\.29\/1\.50/i.test(header) && parts.length === 3) {
+    labels = ["1.0 MoM (median)", "1.29 MoM (mild)", "1.50 MoM (cutoff)"];
+  } else if (/10\/50\/90/i.test(header) && parts.length === 3) {
+    labels = ["10th centile", "50th centile", "90th centile"];
+  } else if (/2\.5\/50\/97\.5/i.test(header) && parts.length === 3) {
+    labels = ["2.5th centile", "50th centile", "97.5th centile"];
+  } else if (/5\/50\/95/i.test(header) && parts.length === 3) {
+    labels = ["5th centile", "50th centile", "95th centile"];
+  } else if (/50\/95/i.test(header) && parts.length === 2) {
+    labels = ["50th centile", "95th centile"];
+  } else if (/50\/5th/i.test(header) && parts.length === 2) {
+    labels = ["50th centile", "5th centile"];
+  }
+  if (!labels) return `<div class="ga-metric-val">${escapeHtml(val)}</div>`;
+  return parts.map((p, i) => `<div class="ga-sub-row"><span class="ga-sub-k">${escapeHtml(labels[i])}</span><span class="ga-sub-v">${escapeHtml(p)}</span></div>`).join("");
+}
+
+function renderGaCards(table, rowIdx) {
+  const row = table.rows[rowIdx] || [];
+  let html = "";
+  for (let ci = 1; ci < table.headers.length; ci++) {
+    const h = table.headers[ci];
+    const cleanTitle = h.replace(/\s*(5\/50\/95|2\.5\/50\/97\.5|10\/50\/90|50\/95|50\/5th|1\.0\/1\.29\/1\.50 MoM|BPD\/HC\/AC\/FL 50th)/i, "").trim();
+    html += `<div class="ga-metric"><div class="ga-metric-label">${escapeHtml(cleanTitle || h)}</div>${parseSlashMetric(h, row[ci])}</div>`;
+  }
+  return html;
+}
+
+stage.addEventListener("click", (e) => {
+  const btn = e.target.closest(".ga-pill");
+  if (!btn) return;
+  const targetId = btn.dataset.gaTarget;
+  const panelId = btn.dataset.gaPanel;
+  const ti = Number(btn.dataset.gaTable);
+  const ri = Number(btn.dataset.gaRow);
+  const panel = PANELS.find(x => x.id === panelId);
+  if (!panel || !panel.tables || !panel.tables[ti]) return;
+  const wrap = document.getElementById(targetId);
+  if (!wrap) return;
+  wrap.querySelectorAll(".ga-pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const cardsEl = document.getElementById(`${targetId}-cards`);
+  if (cardsEl) cardsEl.innerHTML = renderGaCards(panel.tables[ti], ri);
+});
+/* === End Student GA Lookup Unpacker === */
 </script>
 </body>
 </html>
